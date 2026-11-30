@@ -75,7 +75,7 @@ namespace berezin
     }
     const long double pivot_x = pivot.x;
     const long double pivot_y = pivot.y;
-    for (Shape* shape: shapes)
+    for (Shape* shape : shapes)
     {
       const point_t center = shape->getFrameRect().pos;
       const long double target_x = pivot_x + factor * (center.x - pivot_x);
@@ -130,7 +130,7 @@ namespace berezin
   static void printReport(std::ostream& output, const char* heading, const report_t& report)
   {
     output << heading << '\n';
-    for (const shape_measurements_t& figure: report.figures)
+    for (const shape_measurements_t& figure : report.figures)
     {
       printMeasurements(output, figure);
     }
@@ -161,7 +161,12 @@ namespace berezin
     Circle second_circle(second_circle_radius, second_circle_center);
     Triangle second_triangle(second_vertices[0], second_vertices[1], second_vertices[2]);
     const shape_array_t shapes{
-      &rectangle, &circle, &triangle, &second_rectangle, &second_circle, &second_triangle,
+        &rectangle,
+        &circle,
+        &triangle,
+        &second_rectangle,
+        &second_circle,
+        &second_triangle,
     };
 
     const report_t before = measureShapes(shapes);
