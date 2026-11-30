@@ -4,7 +4,7 @@
 namespace shulzhenko
 {
   Rectangle::Rectangle(double width, double height, const point_t &center):
-      frame_{width, height, center}
+    frame_{width, height, center}
   {
     if (width <= 0.0 || height <= 0.0)
     {

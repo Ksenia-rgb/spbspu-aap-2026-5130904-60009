@@ -6,7 +6,8 @@ namespace shulzhenko
 
   constexpr double pi = 3.14159265;
 
-  Ellipse::Ellipse(double radius_x, double radius_y, const point_t &center) : frame_{2 * radius_x, 2 * radius_y, center}
+  Ellipse::Ellipse(double radius_x, double radius_y, const point_t &center):
+    frame_{2 * radius_x, 2 * radius_y, center}
   {
     if (radius_x <= 0.0 || radius_y <= 0.0)
     {
@@ -37,7 +38,7 @@ namespace shulzhenko
 
   void Ellipse::scale(double factor)
   {
-    if (factor <= 0.0f)
+    if (factor <= 0.0)
     {
       throw std::invalid_argument("Invalid scale factor");
     }
