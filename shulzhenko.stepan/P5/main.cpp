@@ -51,7 +51,6 @@ namespace shulzhenko
     out << '\n';
   }
 
-  // Читаем только 3 числа: x, y, factor
   void readParameters(std::istream &in, point_t &pivot, double &factor)
   {
     if (!(in >> pivot.x >> pivot.y >> factor))
@@ -82,8 +81,7 @@ namespace shulzhenko
     // Сначала масштабируем фигуру
     shape.scale(factor);
 
-    // Затем перемещаем её центр в нужную точку
-    point_t current_center = shape.getFrameRect().pos;
+    // Затем перемещаем её центр в нужную точку (убрана неиспользуемая переменная)
     shape.move({new_x, new_y});
 
     printState(out, "after scale", shape);
