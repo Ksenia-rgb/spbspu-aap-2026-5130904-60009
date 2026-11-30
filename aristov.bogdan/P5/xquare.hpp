@@ -5,7 +5,7 @@
 
 namespace aristov
 {
-  class Xquare : public Shape
+  class Xquare: public Shape
   {
   public:
     Xquare(double diagonal, const point_t& position);

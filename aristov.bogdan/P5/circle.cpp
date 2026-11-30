@@ -4,6 +4,11 @@
 
 namespace aristov
 {
+  namespace
+  {
+    constexpr double two = 2.0;
+  }
+
   Circle::Circle(double radius, const point_t& position):
     radius_(radius),
     position_(position)
@@ -22,7 +27,7 @@ namespace aristov
 
   rectangle_t Circle::getFrameRect() const
   {
-    return {2.0 * radius_, 2.0 * radius_, position_};
+    return {two * radius_, two * radius_, position_};
   }
 
   void Circle::move(const point_t& point)

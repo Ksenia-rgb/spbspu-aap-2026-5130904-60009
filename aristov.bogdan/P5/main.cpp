@@ -10,86 +10,91 @@
 
 namespace aristov
 {
-  void printShapes(const std::array<Shape*, 3>& shapes)
+  namespace
   {
-    double totalArea = 0.0;
+    constexpr double half = 0.5;
+    constexpr double rectangle_width = 4.0;
+    constexpr double rectangle_height = 2.0;
+    constexpr double rectangle_x = 1.0;
+    constexpr double rectangle_y = 2.0;
+    constexpr double xquare_diagonal = 3.0;
+    constexpr double xquare_x = 4.0;
+    constexpr double xquare_y = 3.0;
+    constexpr double circle_radius = 2.0;
+    constexpr double circle_x = -2.0;
+    constexpr double circle_y = 1.0;
+    constexpr std::size_t shape_count = 3;
+  }
 
-    double minX = 0.0;
-    double maxX = 0.0;
-    double minY = 0.0;
-    double maxY = 0.0;
+  void printShapes(const std::array< Shape*, shape_count >& shapes)
+  {
+    double total_area = 0.0;
+
+    double min_x = 0.0;
+    double max_x = 0.0;
+    double min_y = 0.0;
+    double max_y = 0.0;
 
     for (std::size_t i = 0; i < shapes.size(); ++i)
     {
       const double area = shapes[i]->getArea();
       const rectangle_t frame = shapes[i]->getFrameRect();
 
-      totalArea += area;
+      total_area += area;
 
-      const double left = frame.pos.x - frame.width / 2.0;
-      const double right = frame.pos.x + frame.width / 2.0;
-      const double bottom = frame.pos.y - frame.height / 2.0;
-      const double top = frame.pos.y + frame.height / 2.0;
+      const double left = frame.pos.x - frame.width * half;
+      const double right = frame.pos.x + frame.width * half;
+      const double bottom = frame.pos.y - frame.height * half;
+      const double top = frame.pos.y + frame.height * half;
 
       if (i == 0)
       {
-        minX = left;
-        maxX = right;
-        minY = bottom;
-        maxY = top;
+        min_x = left;
+        max_x = right;
+        min_y = bottom;
+        max_y = top;
       }
       else
       {
-        minX = std::min(minX, left);
-        maxX = std::max(maxX, right);
-        minY = std::min(minY, bottom);
-        maxY = std::max(maxY, top);
+        min_x = std::min(min_x, left);
+        max_x = std::max(max_x, right);
+        min_y = std::min(min_y, bottom);
+        max_y = std::max(max_y, top);
       }
 
       std::cout << "Shape " << i + 1 << " area: " << area << '\n';
-      std::cout << "Frame rectangle: "
-                << frame.width << " x " << frame.height
-                << ", center: (" << frame.pos.x
-                << ", " << frame.pos.y << ")\n";
+      std::cout << "Frame rectangle: " << frame.width << " x " << frame.height << ", center: (" << frame.pos.x << ", "
+                << frame.pos.y << ")\n";
     }
 
-    std::cout << "Total area: " << totalArea << '\n';
-    std::cout << "Common frame rectangle: "
-              << maxX - minX << " x " << maxY - minY
-              << ", center: ("
-              << (minX + maxX) / 2.0 << ", "
-              << (minY + maxY) / 2.0 << ")\n";
+    std::cout << "Total area: " << total_area << '\n';
+    std::cout << "Common frame rectangle: " << max_x - min_x << " x " << max_y - min_y << ", center: ("
+              << (min_x + max_x) * half << ", " << (min_y + max_y) * half << ")\n";
   }
 
   void scaleAroundPoint(Shape& shape, const point_t& point, double coefficient)
   {
     const rectangle_t frame = shape.getFrameRect();
-    const point_t oldPosition = frame.pos;
+    const point_t old_position = frame.pos;
 
     shape.move(point);
     shape.scale(coefficient);
 
-    const point_t newPosition = {
-      point.x + (oldPosition.x - point.x) * coefficient,
-      point.y + (oldPosition.y - point.y) * coefficient
-    };
+    const point_t new_position
+        = {point.x + (old_position.x - point.x) * coefficient, point.y + (old_position.y - point.y) * coefficient};
 
-    shape.move(newPosition);
+    shape.move(new_position);
   }
 
   int run()
   {
     try
     {
-      Rectangle rectangle(4.0, 2.0, {1.0, 2.0});
-      Xquare xquare(3.0, {4.0, 3.0});
-      Circle circle(2.0, {-2.0, 1.0});
+      Rectangle rectangle(rectangle_width, rectangle_height, {rectangle_x, rectangle_y});
+      Xquare xquare(xquare_diagonal, {xquare_x, xquare_y});
+      Circle circle(circle_radius, {circle_x, circle_y});
 
-      std::array<Shape*, 3> shapes = {
-        &rectangle,
-        &xquare,
-        &circle
-      };
+      const std::array< Shape*, shape_count > shapes = {&rectangle, &xquare, &circle};
 
       std::cout << std::fixed << std::setprecision(2);
 
@@ -109,9 +114,7 @@ namespace aristov
 
       std::cout << "Enter scaling coefficient: ";
 
-      if (!(std::cin >> coefficient)
-          || !std::isfinite(coefficient)
-          || coefficient <= 0.0)
+      if (!(std::cin >> coefficient) || !std::isfinite(coefficient) || coefficient <= 0.0)
       {
         std::cerr << "Invalid scaling coefficient\n";
         return 1;
@@ -123,7 +126,7 @@ namespace aristov
         return 1;
       }
 
-      for (Shape* shape : shapes)
+      for (Shape* const shape : shapes)
       {
         scaleAroundPoint(*shape, point, coefficient);
       }

@@ -4,6 +4,11 @@
 
 namespace aristov
 {
+  namespace
+  {
+    constexpr double two = 2.0;
+  }
+
   Xquare::Xquare(double diagonal, const point_t& position):
     diagonal_(diagonal),
     position_(position)
@@ -16,7 +21,7 @@ namespace aristov
 
   double Xquare::getArea() const
   {
-    return diagonal_ * diagonal_ / 2.0;
+    return diagonal_ * diagonal_ / two;
   }
 
   rectangle_t Xquare::getFrameRect() const
