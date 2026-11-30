@@ -38,8 +38,10 @@ namespace shulzhenko
 
   void printFrame(std::ostream &out, const rectangle_t &frame)
   {
-    out << "frame: center (" << frame.pos.x << ", " << frame.pos.y << "), "
-        << "width " << frame.width << ", height " << frame.height;
+    out << "frame: center (" << frame.pos.x << ", "
+        << frame.pos.y << "), "
+        << "width " << frame.width << ", "
+        << "height " << frame.height;
   }
 
   void printState(std::ostream &out, const char *label, const Shape &shape)
@@ -70,18 +72,15 @@ namespace shulzhenko
     }
   }
 
-  void scaleShape(std::ostream &out, Shape &shape, const point_t &pivot, double factor)
+  void scaleShape(std::ostream &out, Shape &shape,
+                  const point_t &pivot, double factor)
   {
     point_t old_center = shape.getFrameRect().pos;
 
-    // Вычисляем новую позицию центра относительно пивота
     double new_x = pivot.x + (old_center.x - pivot.x) * factor;
     double new_y = pivot.y + (old_center.y - pivot.y) * factor;
 
-    // Сначала масштабируем фигуру
     shape.scale(factor);
-
-    // Затем перемещаем её центр в нужную точку (убрана неиспользуемая переменная)
     shape.move({new_x, new_y});
 
     printState(out, "after scale", shape);
@@ -94,8 +93,11 @@ namespace shulzhenko
     Rectangle rectangle2(rect2_width, rect2_height, rect2_center);
     Ellipse ellipse1(ellipse1_radius_x, ellipse1_radius_y, ellipse1_center);
     Ellipse ellipse2(ellipse2_radius_x, ellipse2_radius_y, ellipse2_center);
-    Concave concave1(concave1_p1, concave1_p2, concave1_p3, concave1_p4);
-    Concave concave2(concave2_p1, concave2_p2, concave2_p3, concave2_p4);
+
+    Concave concave1(
+        concave1_p1, concave1_p2, concave1_p3, concave1_p4);
+    Concave concave2(
+        concave2_p1, concave2_p2, concave2_p3, concave2_p4);
 
     printState(std::cout, "initial state", rectangle1);
     printState(std::cout, "initial state", rectangle2);
