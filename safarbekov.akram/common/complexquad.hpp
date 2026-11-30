@@ -1,15 +1,14 @@
-#ifndef REGULAR_HPP
-#define REGULAR_HPP
+#ifndef COMPLEXQUAD_HPP
+#define COMPLEXQUAD_HPP
 
-#include <cstddef>
-#include "..common/shape.hpp"
+#include "../shape.hpp"
 
 namespace safarbekov
 {
-  class Regular: public Shape
+  class Complexquad: public Shape
   {
   public:
-    Regular(const point_t & center, const point_t & vertex, size_t count);
+    Complexquad(const point_t & a, const point_t & b, const point_t & c, const point_t & d);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t & pos) override;
@@ -17,10 +16,8 @@ namespace safarbekov
     void scale(double k) override;
 
   private:
+    point_t vertices_[4];
     point_t center_;
-    point_t vertex_;
-    size_t count_;
-    double getRadius() const;
   };
 }
 
