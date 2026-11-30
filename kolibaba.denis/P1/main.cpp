@@ -18,7 +18,7 @@ int main() {
         } else {
             after_max++;
         }
-        if (n >= 2 && (long long)a + b == x)
+        if (n >= 2 && static_cast<long long>(a) + b == x)
             sum_dup++;
         a = b;
         b = x;
