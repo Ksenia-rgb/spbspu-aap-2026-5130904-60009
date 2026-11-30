@@ -10,14 +10,6 @@
 
 namespace shulzhenko
 {
-  struct Transform
-  {
-    point_t new_center;
-    double dx;
-    double dy;
-    double factor;
-  };
-
   constexpr double rect1_width = 4.0;
   constexpr double rect1_height = 2.0;
   constexpr point_t rect1_center = {0.0, 0.0};
@@ -59,12 +51,12 @@ namespace shulzhenko
     out << '\n';
   }
 
-  Transform readTransform(std::istream &in)
+  // Читаем только 3 числа: x, y, factor
+  void readParameters(std::istream &in, point_t &pivot, double &factor)
   {
-    Transform t;
-    if (!(in >> t.new_center.x >> t.new_center.y >> t.dx >> t.dy >> t.factor))
+    if (!(in >> pivot.x >> pivot.y >> factor))
     {
-      throw std::invalid_argument("Expected 5 numbers for transformation");
+      throw std::invalid_argument("Expected 3 numbers: x, y, factor");
     }
 
     char extra;
@@ -73,28 +65,28 @@ namespace shulzhenko
       throw std::invalid_argument("Unexpected characters after input");
     }
 
-    if (t.factor <= 0.0)
+    if (factor <= 0.0)
     {
       throw std::invalid_argument("Scale factor must be positive");
     }
-
-    return t;
   }
 
-  void applyTransform(std::ostream &out, Shape &shape, const Transform &t)
+  void scaleShape(std::ostream &out, Shape &shape, const point_t &pivot, double factor)
   {
-    shape.move(t.new_center);
-    out << "  move(point): center to (" << t.new_center.x << ", " << t.new_center.y << ")\n";
-    printState(out, "after move(point)", shape);
+    point_t old_center = shape.getFrameRect().pos;
 
-    shape.move(t.dx, t.dy);
-    out << "  move(dx, dy): by (" << t.dx << ", " << t.dy << ")\n";
-    printState(out, "after move(dx, dy)", shape);
+    // Вычисляем новую позицию центра относительно пивота
+    double new_x = pivot.x + (old_center.x - pivot.x) * factor;
+    double new_y = pivot.y + (old_center.y - pivot.y) * factor;
 
-    shape.scale(t.factor);
-    out << "  scale(factor): factor " << t.factor << '\n';
+    // Сначала масштабируем фигуру
+    shape.scale(factor);
+
+    // Затем перемещаем её центр в нужную точку
+    point_t current_center = shape.getFrameRect().pos;
+    shape.move({new_x, new_y});
+
     printState(out, "after scale", shape);
-
     out << '\n';
   }
 
@@ -115,14 +107,16 @@ namespace shulzhenko
     printState(std::cout, "initial state", concave2);
     std::cout << '\n';
 
-    Transform t = readTransform(std::cin);
+    point_t pivot;
+    double factor;
+    readParameters(std::cin, pivot, factor);
 
-    applyTransform(std::cout, rectangle1, t);
-    applyTransform(std::cout, rectangle2, t);
-    applyTransform(std::cout, ellipse1, t);
-    applyTransform(std::cout, ellipse2, t);
-    applyTransform(std::cout, concave1, t);
-    applyTransform(std::cout, concave2, t);
+    scaleShape(std::cout, rectangle1, pivot, factor);
+    scaleShape(std::cout, rectangle2, pivot, factor);
+    scaleShape(std::cout, ellipse1, pivot, factor);
+    scaleShape(std::cout, ellipse2, pivot, factor);
+    scaleShape(std::cout, concave1, pivot, factor);
+    scaleShape(std::cout, concave2, pivot, factor);
 
     return 0;
   }
