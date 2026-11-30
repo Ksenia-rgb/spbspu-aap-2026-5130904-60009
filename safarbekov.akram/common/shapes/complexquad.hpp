@@ -1,7 +1,7 @@
 #ifndef COMPLEXQUAD_HPP
 #define COMPLEXQUAD_HPP
 
-#include "../shape.hpp"
+#include "..common/shape.hpp"
 
 namespace safarbekov
 {

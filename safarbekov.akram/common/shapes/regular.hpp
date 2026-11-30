@@ -2,7 +2,7 @@
 #define REGULAR_HPP
 
 #include <cstddef>
-#include "../shape.hpp"
+#include "..common/shape.hpp"
 
 namespace safarbekov
 {
