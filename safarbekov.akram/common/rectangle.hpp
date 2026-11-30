@@ -16,7 +16,7 @@ namespace safarbekov
     void scale(double coefficient) override;
 
   private:
-    point_t pos;
+    point_t pos_;
     double width_;
     double height_;
   };
