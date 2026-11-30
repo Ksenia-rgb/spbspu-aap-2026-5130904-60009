@@ -84,7 +84,7 @@ int main()
   try
   {
     shapes[0] = new Rectangle({1.0, 1.0}, 4.0, 2.0);
-    shapes[1] = new Rectangle({-3.0, -2.0}, {-1.0, 0.0});
+    shapes[1] = new Rectangle({-2.0, -1.0}, 2.0, 2.0);
     shapes[2] = new Complexquad({0.0, 0.0}, {4.0, 4.0}, {4.0, 0.0}, {0.0, 4.0});
     shapes[3] = new Regular({5.0, 5.0}, {5.0, 7.0}, 6);
   }
