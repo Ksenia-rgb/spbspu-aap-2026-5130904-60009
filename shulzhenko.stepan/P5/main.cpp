@@ -38,17 +38,15 @@ namespace shulzhenko
 
   void printFrame(std::ostream &out, const rectangle_t &frame)
   {
-    out << "frame: center (" << frame.pos.x << ", "
-        << frame.pos.y << "), "
-        << "width " << frame.width << ", "
-        << "height " << frame.height;
+    out << "frame: center (" << frame.pos.x << ", " << frame.pos.y << ")";
+    out << ", width " << frame.width << ", height " << frame.height;
   }
 
   void printState(std::ostream &out, const char *label, const Shape &shape)
   {
-    out << "  " << label << ":\n";
-    out << "    area: " << shape.getArea() << '\n';
-    out << "    ";
+    out << label << ":\n";
+    out << "  area: " << shape.getArea() << '\n';
+    out << "  ";
     printFrame(out, shape.getFrameRect());
     out << '\n';
   }
@@ -60,7 +58,7 @@ namespace shulzhenko
       throw std::invalid_argument("Expected 3 numbers: x, y, factor");
     }
 
-    char extra;
+    char extra = 0;
     if (in >> extra)
     {
       throw std::invalid_argument("Unexpected characters after input");
@@ -72,19 +70,23 @@ namespace shulzhenko
     }
   }
 
-  void scaleShape(std::ostream &out, Shape &shape,
-                  const point_t &pivot, double factor)
+  // Изотропное масштабирование относительно точки pivot через интерфейс Shape.
+  // Центром фигуры считается не обязательно центр её ограничивающего
+  // прямоугольника (у Concave это вогнутая вершина), поэтому:
+  // 1) переносим центр фигуры в pivot и смотрим, как сместилась рамка;
+  // 2) масштабируем фигуру относительно её центра;
+  // 3) возвращаем фигуру на расстояние factor * (исходное расстояние до pivot).
+  void scaleShape(Shape &shape, const point_t &pivot, double factor)
   {
-    point_t old_center = shape.getFrameRect().pos;
+    const point_t before = shape.getFrameRect().pos;
+    shape.move(pivot);
+    const point_t after = shape.getFrameRect().pos;
 
-    double new_x = pivot.x + (old_center.x - pivot.x) * factor;
-    double new_y = pivot.y + (old_center.y - pivot.y) * factor;
+    const double dx = (before.x - after.x) * factor;
+    const double dy = (before.y - after.y) * factor;
 
     shape.scale(factor);
-    shape.move({new_x, new_y});
-
-    printState(out, "after scale", shape);
-    out << '\n';
+    shape.move(dx, dy);
   }
 
   int run()
@@ -93,30 +95,34 @@ namespace shulzhenko
     Rectangle rectangle2(rect2_width, rect2_height, rect2_center);
     Ellipse ellipse1(ellipse1_radius_x, ellipse1_radius_y, ellipse1_center);
     Ellipse ellipse2(ellipse2_radius_x, ellipse2_radius_y, ellipse2_center);
+    Concave concave1(concave1_p1, concave1_p2, concave1_p3, concave1_p4);
+    Concave concave2(concave2_p1, concave2_p2, concave2_p3, concave2_p4);
 
-    Concave concave1(
-        concave1_p1, concave1_p2, concave1_p3, concave1_p4);
-    Concave concave2(
-        concave2_p1, concave2_p2, concave2_p3, concave2_p4);
-
-    printState(std::cout, "initial state", rectangle1);
-    printState(std::cout, "initial state", rectangle2);
-    printState(std::cout, "initial state", ellipse1);
-    printState(std::cout, "initial state", ellipse2);
-    printState(std::cout, "initial state", concave1);
-    printState(std::cout, "initial state", concave2);
+    printState(std::cout, "rectangle1, initial state", rectangle1);
+    printState(std::cout, "rectangle2, initial state", rectangle2);
+    printState(std::cout, "ellipse1, initial state", ellipse1);
+    printState(std::cout, "ellipse2, initial state", ellipse2);
+    printState(std::cout, "concave1, initial state", concave1);
+    printState(std::cout, "concave2, initial state", concave2);
     std::cout << '\n';
 
-    point_t pivot;
-    double factor;
+    point_t pivot = {0.0, 0.0};
+    double factor = 1.0;
     readParameters(std::cin, pivot, factor);
 
-    scaleShape(std::cout, rectangle1, pivot, factor);
-    scaleShape(std::cout, rectangle2, pivot, factor);
-    scaleShape(std::cout, ellipse1, pivot, factor);
-    scaleShape(std::cout, ellipse2, pivot, factor);
-    scaleShape(std::cout, concave1, pivot, factor);
-    scaleShape(std::cout, concave2, pivot, factor);
+    scaleShape(rectangle1, pivot, factor);
+    scaleShape(rectangle2, pivot, factor);
+    scaleShape(ellipse1, pivot, factor);
+    scaleShape(ellipse2, pivot, factor);
+    scaleShape(concave1, pivot, factor);
+    scaleShape(concave2, pivot, factor);
+
+    printState(std::cout, "rectangle1, after scale", rectangle1);
+    printState(std::cout, "rectangle2, after scale", rectangle2);
+    printState(std::cout, "ellipse1, after scale", ellipse1);
+    printState(std::cout, "ellipse2, after scale", ellipse2);
+    printState(std::cout, "concave1, after scale", concave1);
+    printState(std::cout, "concave2, after scale", concave2);
 
     return 0;
   }

@@ -5,7 +5,7 @@
 
 namespace shulzhenko
 {
-  class Concave : public Shape
+  class Concave: public Shape
   {
   public:
     Concave(const point_t &p1, const point_t &p2, const point_t &p3, const point_t &p4);

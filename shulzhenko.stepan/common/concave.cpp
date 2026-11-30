@@ -65,19 +65,14 @@ namespace shulzhenko
 
   double Concave::getArea() const
   {
-    const double dx1 = p_[1].x - p_[0].x;
-    const double dy1 = p_[1].y - p_[0].y;
-    const double dx2 = p_[2].x - p_[0].x;
-    const double dy2 = p_[2].y - p_[0].y;
-    const double a1 = 0.5 * std::abs(dx1 * dy2 - dx2 * dy1);
-
-    const double dx3 = p_[2].x - p_[0].x;
-    const double dy3 = p_[2].y - p_[0].y;
-    const double dx4 = p_[3].x - p_[0].x;
-    const double dy4 = p_[3].y - p_[0].y;
-    const double a2 = 0.5 * std::abs(dx3 * dy4 - dx4 * dy3);
-
-    return a1 + a2;
+    double sum = 0.0;
+    for (int i = 0; i < 4; ++i)
+    {
+      const point_t &a = p_[i];
+      const point_t &b = p_[(i + 1) % 4];
+      sum += a.x * b.y - b.x * a.y;
+    }
+    return std::abs(sum) / 2;
   }
 
   rectangle_t Concave::getFrameRect() const
@@ -90,8 +85,8 @@ namespace shulzhenko
     rectangle_t frame = {};
     frame.width = max_x - min_x;
     frame.height = max_y - min_y;
-    frame.pos.x = min_x + frame.width / 2.0;
-    frame.pos.y = min_y + frame.height / 2.0;
+    frame.pos.x = min_x + frame.width / 2;
+    frame.pos.y = min_y + frame.height / 2;
     return frame;
   }
 
