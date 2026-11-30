@@ -32,7 +32,7 @@ namespace shulzhenko
   constexpr point_t ellipse1_center = {1.0, 1.0};
   constexpr Transform ellipse1_transform = {{-4.0, 0.0}, 2.0, 2.0, 3.0};
 
-  constexpr double ellipse2_radius_x = 1.0; // круг
+  constexpr double ellipse2_radius_x = 1.0;
   constexpr double ellipse2_radius_y = 1.0;
   constexpr point_t ellipse2_center = {0.0, 0.0};
   constexpr Transform ellipse2_transform = {{2.0, -2.0}, -2.0, 1.0, 0.25};
