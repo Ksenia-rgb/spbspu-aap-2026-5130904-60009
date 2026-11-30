@@ -5,7 +5,7 @@
 namespace berezin
 {
   constexpr double diameter_factor = 2.0;
-  constexpr long double pi = std::acos(-1.0L);
+  const long double pi = std::acos(-1.0L);
 }
 
 berezin::Circle::Circle(double radius, const point_t& pos):
