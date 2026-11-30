@@ -3,9 +3,9 @@
 
 #include "shape.hpp"
 
-namespace safarbekov 
+namespace safarbekov
 {
-  class Rectangle : public Shape 
+  class Rectangle : public Shape
   {
   public:
     Rectangle(const point_t& pos, double width, double height);

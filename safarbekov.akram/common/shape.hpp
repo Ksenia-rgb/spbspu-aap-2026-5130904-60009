@@ -3,9 +3,9 @@
 
 #include <base-types.hpp>
 
-namespace safarbekov 
+namespace safarbekov
 {
-  class Shape 
+  class Shape
   {
   public:
     virtual ~Shape() = default;

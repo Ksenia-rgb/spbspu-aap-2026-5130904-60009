@@ -1,7 +1,7 @@
 #ifndef BASE_TYPES_HPP
 #define BASE_TYPES_HPP
 
-namespace safarbekov 
+namespace safarbekov
 {
   struct point_t
   {
@@ -9,7 +9,7 @@ namespace safarbekov
     double y;
   };
 
-  struct rectangle_t 
+  struct rectangle_t
   {
     double width;
     double height;
