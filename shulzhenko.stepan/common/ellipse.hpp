@@ -4,10 +4,10 @@
 
 namespace shulzhenko
 {
-  class Ellipse : public Shape
+  class Ellipse final: public Shape
   {
   public:
-    Ellipse(double width, double height, const point_t &center);
+    Ellipse(double radius_x, double radius_y, const point_t &center);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &pos) override;
