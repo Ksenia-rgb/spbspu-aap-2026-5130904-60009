@@ -110,7 +110,7 @@ namespace stamboliyski
   }
 }
 
-int main(int argc, char **argv)
+int main(char **argv)
 {
   size_t rows;
   size_t cols;
