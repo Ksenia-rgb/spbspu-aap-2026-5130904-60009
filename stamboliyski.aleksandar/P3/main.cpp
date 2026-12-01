@@ -199,7 +199,7 @@ int main(int argc, char **argv)
     int **matrix = new int *[rows];
     try
     {
-      for (size_t i; i < rows; i++)
+      for (size_t i = 0; i < rows; i++)
       {
         matrix[i] = new int[cols];
       }
