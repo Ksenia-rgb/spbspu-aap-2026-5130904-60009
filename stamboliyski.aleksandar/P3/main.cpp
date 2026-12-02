@@ -2,11 +2,11 @@
 #include <fstream>
 #include <stdexcept>
 
-#define matrix_size 100
+#define MATRIX_SIZE 100
 
 namespace stamboliyski
 {
-  int sedelementmodeone(const size_t rows, const size_t cols, int arr[matrix_size][matrix_size])
+  int sedelementmodeone(const size_t rows, const size_t cols, int arr[MATRIX_SIZE][MATRIX_SIZE])
   {
     int countsedl = 0;
     for (size_t i = 0; i < rows; i++)
@@ -62,7 +62,7 @@ namespace stamboliyski
     }
     return countsedl;
   }
-  int equalcolumnnumone(const size_t rows, const size_t cols, int arr[matrix_size][matrix_size])
+  int equalcolumnnumone(const size_t rows, const size_t cols, int arr[MATRIX_SIZE][MATRIX_SIZE])
   {
     int colnum = 0;
     for (size_t i = 0; i < cols; i++)
@@ -164,7 +164,7 @@ int main(int argc, char **argv)
 
   if (mode[0] == '1')
   {
-    int matrix[matrix_size][matrix_size];
+    int matrix[MATRIX_SIZE][MATRIX_SIZE];
     try
     {
       for (size_t i = 0; i < rows; i++)
