@@ -155,6 +155,10 @@ int main(int argc, char **argv)
     {
       throw std::invalid_argument("invalid row/col input");
     }
+    if (cols == 0)
+    {
+      throw std::invalid_argument("invalid row/col input");
+    }
   }
   catch (const std::invalid_argument &e)
   {
