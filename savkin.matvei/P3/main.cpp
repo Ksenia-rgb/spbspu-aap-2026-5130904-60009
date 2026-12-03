@@ -7,10 +7,10 @@ namespace savkin {
   constexpr int invalid_arg_code = 1;
   constexpr int internal_error_code = 2;
   constexpr int evil_magic_crutch_number = 10000;
-  bool fillMatrix(int *const a, size_t sized, std::istream &input);
-  int solve(int *const a, size_t n, size_t m, std::istream &input, std::ostream &output);
-  long int maxSumSdg(const int *const a, size_t n, size_t m);
-  long int minSumSdg(const int *const a, size_t n, size_t m);
+  bool fillMatrix(int *a, size_t sized, std::istream &input);
+  int solve(int *a, size_t n, size_t m, std::istream &input, std::ostream &output);
+  long int maxSumSdg(const int *a, size_t n, size_t m);
+  long int minSumSdg(const int *a, size_t n, size_t m);
   int labrun(int argc, char *argv[]);
   int labrun(int argc, char *argv[])
   {
@@ -36,6 +36,9 @@ namespace savkin {
       size_t m = 0;
       input >> n >> m;
       if (!input || n == 0 || m == 0 || m > (std::numeric_limits< std::size_t >::max() / n)) {
+        if (n == 0 && m == 0 && input) {
+          return success_code;
+        }
         std::cerr << "Wrong matrix size input\n";
         return internal_error_code;
       }
@@ -71,7 +74,7 @@ namespace savkin {
     return success_code;
   }
 
-  int solve(int *const a, size_t n, size_t m, std::istream &input, std::ostream &output)
+  int solve(int *a, size_t n, size_t m, std::istream &input, std::ostream &output)
   {
     if (!fillMatrix(a, n * m, input)) {
       std::cerr << "Wrong matrix value input\n";
@@ -87,7 +90,7 @@ namespace savkin {
     return success_code;
   }
 
-  bool fillMatrix(int *const a, size_t sized, std::istream &input)
+  bool fillMatrix(int *a, size_t sized, std::istream &input)
   {
     for (size_t i = 0; i < sized; i++) {
       if (!(input >> a[i])) {
@@ -97,7 +100,7 @@ namespace savkin {
     return true;
   }
 
-  long int maxSumSdg(const int *const a, size_t n, size_t m)
+  long int maxSumSdg(const int *a, size_t n, size_t m)
   {
     long int max = std::numeric_limits< long int >::min();
     size_t square_side = n;
@@ -116,7 +119,7 @@ namespace savkin {
     return max;
   }
 
-  long int minSumSdg(const int *const a, size_t n, size_t m)
+  long int minSumSdg(const int *a, size_t n, size_t m)
   {
     long int min = std::numeric_limits< long int >::max();
     size_t square_side = n;
