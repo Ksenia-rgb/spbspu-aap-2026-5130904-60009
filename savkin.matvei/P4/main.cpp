@@ -133,7 +133,7 @@ namespace savkin {
     return success_code;
   }
 }
-int main(int argc, char *argv[])
+int main()
 {
   return savkin::labRun();
 }
