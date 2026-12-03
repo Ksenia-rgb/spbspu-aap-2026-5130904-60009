@@ -3,6 +3,12 @@
 #include <stdexcept>
 
 namespace savkin {
+
+  constexpr int success_code = 0;
+  constexpr int invalid_arg_code = 1;
+  constexpr int internal_error_code = 2;
+  constexpr int evil_magic_crutch_number = 256;
+  constexpr int crutch_number_unicode = 512;
   size_t strlength(const char *str)
   {
     size_t count = 0;
@@ -11,13 +17,13 @@ namespace savkin {
     }
     return count;
   }
-  int cmnsym(const char *str1, const char *str2)
+  void cmnsym(const char *str1, const char *str2)
   {
     size_t len1 = strlength(str1);
     size_t len2 = strlength(str2);
-    bool *existsInStr1 = new bool[256];
+    bool *exists_in_str1 = new bool[crutch_number_unicode];
     for (size_t i = 0; i < len1; i++) {
-      existsInStr1[static_cast< unsigned char >(str1[i])] = true;
+      exists_in_str1[static_cast< unsigned char >(str1[i])] = true;
     }
     size_t minimum = len2;
     if (len2 > len1) {
@@ -26,27 +32,26 @@ namespace savkin {
     char *str3 = new char[minimum];
     size_t counter = 0;
 
-    bool *existsInStr2 = new bool[256];
+    bool *exists_in_str2 = new bool[crutch_number_unicode];
     for (size_t i = 0; i < len2; i++) {
       unsigned char ch = static_cast< unsigned char >(str2[i]);
-      if (existsInStr1[ch] && !existsInStr2[ch]) {
+      if (exists_in_str1[ch] && !exists_in_str2[ch]) {
         str3[counter] = str2[i];
-        existsInStr2[ch] = true;
+        exists_in_str2[ch] = true;
         counter += 1;
       }
     }
     std::cout << str3 << "\n";
     delete[] str3;
-    delete[] existsInStr2;
-    delete[] existsInStr1;
-    return 0;
+    delete[] exists_in_str2;
+    delete[] exists_in_str1;
   }
 
-  int unitwo(const char *str1, const char *str2)
+  void unitwo(const char *str1, const char *str2)
   {
     size_t len1 = strlength(str1);
     size_t len2 = strlength(str2);
-    char *str3 = new char[len1 + len2];
+    char *const str3 = new char[len1 + len2];
     size_t maximum = len1;
     if (len2 > len1) {
       maximum = len2;
@@ -64,11 +69,10 @@ namespace savkin {
     }
     std::cout << str3 << "\n";
     delete[] str3;
-    return 0;
   }
   void readLine(std::istream &input, char *&line)
   {
-    size_t capacity = 128;
+    size_t capacity = evil_magic_crutch_number;
     size_t length = 0;
     line = new char[capacity];
     if (line == nullptr) {
@@ -113,22 +117,23 @@ namespace savkin {
     try {
       char *str1 = nullptr;
       savkin::readLine(std::cin, str1);
-      const char *str2 = "abc 123 hello";
+      const char *const str2 = "abc 123 hello";
       savkin::cmnsym(str1, str2);
       savkin::unitwo(str1, str2);
 
     } catch (const std::invalid_argument &e) {
       std::cerr << e.what();
-      return 1;
+      return invalid_arg_code;
     } catch (const std::bad_alloc &e) {
       std::cerr << e.what();
-      return 2;
+      return internal_error_code;
     } catch (...) {
-      return 2;
+      return internal_error_code;
     }
-    return 0;
+    return success_code;
   }
-  int main()
-  {
-    return savkin::labRun();
-  }
+}
+int main(int argc, char *argv[])
+{
+  return savkin::labRun();
+}
