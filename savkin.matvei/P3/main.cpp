@@ -6,6 +6,7 @@ namespace savkin {
   constexpr int success_code = 0;
   constexpr int invalid_arg_code = 1;
   constexpr int internal_error_code = 2;
+  constexpr int evil_magic_crutch_number = 10000;
   bool fillMatrix(int *a, size_t sized, std::istream &input);
   int solve(int *a, size_t n, size_t m, std::istream &input, std::ostream &output);
   long int maxSumSdg(int *a, size_t n, size_t m);
@@ -20,11 +21,11 @@ namespace savkin {
       if (argc > 4) {
         throw std::invalid_argument("Too many arguments\n");
       }
-      char *memType = argv[1];
-      char *inputName = argv[2];
-      char *outputName = argv[3];
-      std::ifstream input{inputName};
-      std::ofstream output{outputName};
+      const char *mem_type = argv[1];
+      const char *input_name = argv[2];
+      const char *output_name = argv[3];
+      std::ifstream input{input_name};
+      std::ofstream output{output_name};
       if (!input) {
         throw std::invalid_argument("Bad input file argument\n");
       }
@@ -37,25 +38,25 @@ namespace savkin {
         std::cerr << "Wrong matrix size input\n";
         return internal_error_code;
       }
-      if (memType[1] != '\0') {
+      if (mem_type[1] != '\0') {
         throw std::invalid_argument("First parameter is not a number\n");
       }
-      if (memType[0] != '1' && memType[0] != '2') {
+      if (mem_type[0] != '1' && mem_type[0] != '2') {
         throw std::invalid_argument("First parameter is out of range\n");
       }
-      if (memType[0] == '1') {
-        int matrixed[10000] = {};
+      if (mem_type[0] == '1') {
+        int matrixed[evil_magic_crutch_number] = {};
         return solve(matrixed, n, m, input, output);
       } else {
         if (n > std::numeric_limits< size_t >::max() / m) {
           std::cerr << "Matrix size input is too large\n";
           return internal_error_code;
         }
-        size_t sized = n * m;
-        int *matrixed = new int[sized];
-        int retVal = solve(matrixed, n, m, input, output);
+        const size_t sized = n * m;
+        const int *matrixed = new int[sized];
+        const int ret_val = solve(matrixed, n, m, input, output);
         delete[] matrixed;
-        return retVal;
+        return ret_val;
       }
     } catch (const std::invalid_argument &e) {
       std::cerr << e.what();
@@ -95,17 +96,17 @@ namespace savkin {
     return true;
   }
 
-  long int maxSumSdg(int *a, size_t n, size_t m)
+  long int maxSumSdg(const int *a, size_t n, size_t m)
   {
     long int max = std::numeric_limits< long int >::min();
-    size_t squareSide = n;
-    if (squareSide > m) {
-      squareSide = m;
+    size_t square_side = n;
+    if (square_side > m) {
+      square_side = m;
     }
-    for (size_t i = 0; i < squareSide; i++) {
+    for (size_t i = 0; i < square_side; i++) {
       long int summed = 0;
-      for (size_t j = 0; j < squareSide; j++) {
-        summed += a[j * m + (i + j) % squareSide];
+      for (size_t j = 0; j < square_side; j++) {
+        summed += a[j * m + (i + j) % square_side];
       }
       if (max > summed) {
         max = summed;
@@ -114,17 +115,17 @@ namespace savkin {
     return max;
   }
 
-  long int minSumSdg(int *a, size_t n, size_t m)
+  long int minSumSdg(const int *a, size_t n, size_t m)
   {
     long int min = std::numeric_limits< long int >::max();
-    size_t squareSide = n;
-    if (squareSide > m) {
-      squareSide = m;
+    size_t square_side = n;
+    if (square_side > m) {
+      square_side = m;
     }
-    for (size_t i = 0; i < squareSide; i++) {
+    for (size_t i = 0; i < square_side; i++) {
       long int summed = 0;
-      for (size_t j = 0; j < squareSide; j++) {
-        summed += a[j * m + (i + j) % squareSide];
+      for (size_t j = 0; j < square_side; j++) {
+        summed += a[j * m + (i + j) % square_side];
       }
       if (min > summed) {
         min = summed;
