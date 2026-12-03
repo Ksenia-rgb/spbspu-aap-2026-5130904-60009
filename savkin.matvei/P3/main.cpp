@@ -9,8 +9,8 @@ namespace savkin {
   constexpr int evil_magic_crutch_number = 10000;
   bool fillMatrix(int *a, size_t sized, std::istream &input);
   int solve(int *a, size_t n, size_t m, std::istream &input, std::ostream &output);
-  long int maxSumSdg(int *a, size_t n, size_t m);
-  long int minSumSdg(int *a, size_t n, size_t m);
+  long int maxSumSdg(const int *a, size_t n, size_t m);
+  long int minSumSdg(const int *a, size_t n, size_t m);
   int labrun(int argc, char *argv[]);
   int labrun(int argc, char *argv[])
   {
@@ -53,7 +53,7 @@ namespace savkin {
           return internal_error_code;
         }
         const size_t sized = n * m;
-        const int *matrixed = new int[sized];
+        int *matrixed = new int[sized];
         const int ret_val = solve(matrixed, n, m, input, output);
         delete[] matrixed;
         return ret_val;
