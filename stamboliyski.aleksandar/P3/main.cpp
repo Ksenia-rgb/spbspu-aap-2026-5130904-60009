@@ -203,7 +203,7 @@ int main(int argc, char **argv)
   }
   if (mode[0] == '2')
   {
-    int **matrix = new int *[rows];
+    int **const matrix = new int *[rows];
     try
     {
       for (size_t i = 0; i < rows; i++)
