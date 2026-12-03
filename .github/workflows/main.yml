@@ -42,7 +42,7 @@ jobs:
         run: $TEST_DIR/validate-student.sh
         shell: bash
   build:
-    needs: [content, author, branch]
+    needs: [content, author]
     runs-on: ubuntu-latest
     container:
       image: caseyrgb/rgb-tested:clang20
