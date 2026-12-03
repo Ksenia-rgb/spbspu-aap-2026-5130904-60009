@@ -52,7 +52,7 @@ namespace savkin {
       }
     }
 
-    str3[minimum] = '\0';
+    str3[counter] = '\0';
     std::cout << str3 << "\n";
     delete[] str3;
     delete[] exists_in_str2;
