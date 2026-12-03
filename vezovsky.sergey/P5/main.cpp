@@ -2,15 +2,15 @@
 #include <iostream>
 #include <stdexcept>
 
-#include "../common/shapes/circle.hpp"
-#include "../common/shapes/rectangle.hpp"
-#include "../common/shapes/square.hpp"
+#include "../common/circle.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/square.hpp"
 
 using vezovsky::point_t;
 using vezovsky::rectangle_t;
 using vezovsky::Shape;
 
-// Ограничивающий прямоугольник сразу для всех фигур
+
 rectangle_t getTotalFrame(const Shape *const *shapes, size_t n)
 {
   rectangle_t first = shapes[0]->getFrameRect();
@@ -63,14 +63,14 @@ void printShapes(const Shape *const *shapes, const char *const *names, size_t n)
   printFrame(getTotalFrame(shapes, n));
 }
 
-// Изотропное масштабирование всех фигур относительно точки p
+
 void scaleAll(Shape *const *shapes, size_t n, point_t p, double k)
 {
   for (size_t i = 0; i < n; i++) {
     point_t c = shapes[i]->getFrameRect().pos;
-    // сначала масштабируем относительно собственного центра
+    
     shapes[i]->scale(k);
-    // потом сдвигаем: новый центр = p + (c - p) * k
+
     double dx = (p.x - c.x) * (1.0 - k);
     double dy = (p.y - c.y) * (1.0 - k);
     shapes[i]->move(dx, dy);
