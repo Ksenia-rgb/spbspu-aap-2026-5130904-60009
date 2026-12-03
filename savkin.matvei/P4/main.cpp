@@ -37,7 +37,6 @@ namespace savkin {
       delete[] str3;
       throw std::bad_alloc();
     }
-    str3[minimum] = '\0';
     size_t counter = 0;
 
     bool *const exists_in_str2 = new bool[crutch_number_unicode];
@@ -52,6 +51,8 @@ namespace savkin {
         counter += 1;
       }
     }
+
+    str3[minimum] = '\0';
     std::cout << str3 << "\n";
     delete[] str3;
     delete[] exists_in_str2;
@@ -62,12 +63,12 @@ namespace savkin {
   {
     const size_t len1 = strlength(str1);
     const size_t len2 = strlength(str2);
-    char *const str3 = new char[len1 + len2+1];
-    str3[len1+len2] = '\0';
+    char *const str3 = new char[len1 + len2 + 1];
     if (str3 == nullptr) {
       delete[] str3;
       throw std::bad_alloc();
     }
+    str3[len1 + len2] = '\0';
 
     size_t maximum = len1;
     if (len2 > len1) {
@@ -110,7 +111,7 @@ namespace savkin {
           throw std::bad_alloc();
         }
         const size_t new_capacity = capacity * 2;
-        char * const expanded = new char[new_capacity];
+        char *const expanded = new char[new_capacity];
         if (expanded == nullptr) {
           throw std::bad_alloc();
         }
