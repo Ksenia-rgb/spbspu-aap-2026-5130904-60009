@@ -32,7 +32,12 @@ namespace savkin {
     if (len2 > len1) {
       minimum = len1;
     }
-    char *const str3 = new char[minimum];
+    char *const str3 = new char[minimum + 1];
+    if (str3 == nullptr) {
+      delete[] str3;
+      throw std::bad_alloc();
+    }
+    str3[minimum] = '\0';
     size_t counter = 0;
 
     bool *const exists_in_str2 = new bool[crutch_number_unicode];
@@ -57,7 +62,13 @@ namespace savkin {
   {
     const size_t len1 = strlength(str1);
     const size_t len2 = strlength(str2);
-    char *const str3 = new char[len1 + len2];
+    char *const str3 = new char[len1 + len2+1];
+    str3[len1+len2] = '\0';
+    if (str3 == nullptr) {
+      delete[] str3;
+      throw std::bad_alloc();
+    }
+
     size_t maximum = len1;
     if (len2 > len1) {
       maximum = len2;
@@ -99,7 +110,7 @@ namespace savkin {
           throw std::bad_alloc();
         }
         const size_t new_capacity = capacity * 2;
-        char *expanded = new char[new_capacity];
+        char * const expanded = new char[new_capacity];
         if (expanded == nullptr) {
           throw std::bad_alloc();
         }
@@ -128,7 +139,7 @@ namespace savkin {
       const char *const str2 = "abc 123 hello";
       savkin::cmnsym(str1, str2);
       savkin::unitwo(str1, str2);
-
+      delete[] str1;
     } catch (const std::invalid_argument &e) {
       std::cerr << e.what();
       return invalid_arg_code;
