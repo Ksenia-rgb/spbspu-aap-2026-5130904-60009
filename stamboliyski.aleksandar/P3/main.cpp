@@ -6,7 +6,7 @@
 
 namespace stamboliyski
 {
-  void matrixdeleter(int **matrix, size_t rows, size_t cols)
+  void matrixdeleter(int **matrix, size_t rows)
   {
     for (size_t i = 0; i < rows; i++)
     {
@@ -221,7 +221,7 @@ int main(int argc, char **argv)
     }
     catch (const std::bad_alloc &e)
     {
-      stamboliyski::matrixdeleter(matrix, rows, cols);
+      stamboliyski::matrixdeleter(matrix, rows);
       std::cerr << "Bad alloc at matrix creation";
       return 2;
     }
@@ -240,7 +240,7 @@ int main(int argc, char **argv)
     }
     catch (const std::invalid_argument &e)
     {
-      stamboliyski::matrixdeleter(matrix, rows, cols);
+      stamboliyski::matrixdeleter(matrix, rows);
       std::cerr << "Invalid input into matrix";
       return 2;
     }
@@ -255,14 +255,14 @@ int main(int argc, char **argv)
     }
     catch (const std::invalid_argument &e)
     {
-      stamboliyski::matrixdeleter(matrix, rows, cols);
+      stamboliyski::matrixdeleter(matrix, rows);
       std::cerr << "Output did not open";
       return 1;
     }
     output << stamboliyski::sedelementmodetwo(rows, cols, matrix) << "\n";
     output << stamboliyski::equalcolumnnumtwo(rows, cols, matrix);
     output.close();
-    stamboliyski::matrixdeleter(matrix, rows, cols);
+    stamboliyski::matrixdeleter(matrix, rows);
   }
   return 0;
 }
