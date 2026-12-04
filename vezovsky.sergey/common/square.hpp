@@ -3,9 +3,11 @@
 
 #include "./shape.hpp"
 
-namespace vezovsky {
-т
-  class Square: public Shape {
+namespace vezovsky
+{
+
+  class Square: public Shape
+  {
   public:
     Square(point_t pos, double side);
 

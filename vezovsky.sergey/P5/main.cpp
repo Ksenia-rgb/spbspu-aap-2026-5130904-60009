@@ -10,9 +10,30 @@ using vezovsky::point_t;
 using vezovsky::rectangle_t;
 using vezovsky::Shape;
 
+const double rect1X = 1.0;
+const double rect1Y = -0.3;
+const double rect1Width = 10.0;
+const double rect1Height = 20.0;
+const double rect2X = 2.7;
+const double rect2Y = -10.5;
+const double rect2Width = 3.0;
+const double rect2Height = 0.5;
+const double circle1X = 0.0;
+const double circle1Y = 0.0;
+const double circle1Radius = 2.0;
+const double circle2X = -5.0;
+const double circle2Y = 4.0;
+const double circle2Radius = 1.5;
+const double square1X = 3.0;
+const double square1Y = 3.0;
+const double square1Side = 4.0;
+const double square2X = -2.0;
+const double square2Y = -6.0;
+const double square2Side = 1.0;
+
 rectangle_t getTotalFrame(const Shape *const *shapes, size_t n)
 {
-  rectangle_t first = shapes[0]->getFrameRect();
+  const rectangle_t first = shapes[0]->getFrameRect();
   double left = first.pos.x - first.width / 2;
   double right = first.pos.x + first.width / 2;
   double bottom = first.pos.y - first.height / 2;
@@ -20,11 +41,11 @@ rectangle_t getTotalFrame(const Shape *const *shapes, size_t n)
 
   for (size_t i = 1; i < n; i++)
   {
-    rectangle_t r = shapes[i]->getFrameRect();
-    double l = r.pos.x - r.width / 2;
-    double rr = r.pos.x + r.width / 2;
-    double b = r.pos.y - r.height / 2;
-    double t = r.pos.y + r.height / 2;
+    const rectangle_t r = shapes[i]->getFrameRect();
+    const double l = r.pos.x - r.width / 2;
+    const double rr = r.pos.x + r.width / 2;
+    const double b = r.pos.y - r.height / 2;
+    const double t = r.pos.y + r.height / 2;
     if (l < left)
     {
       left = l;
@@ -56,7 +77,7 @@ void printShapes(const Shape *const *shapes, const char *const *names, size_t n)
   double total = 0.0;
   for (size_t i = 0; i < n; i++)
   {
-    double area = shapes[i]->getArea();
+    const double area = shapes[i]->getArea();
     total += area;
     std::cout << names[i] << ":\n";
     std::cout << "  area = " << area << "\n";
@@ -72,12 +93,12 @@ void scaleAll(Shape *const *shapes, size_t n, point_t p, double k)
 {
   for (size_t i = 0; i < n; i++)
   {
-    point_t c = shapes[i]->getFrameRect().pos;
+    const point_t c = shapes[i]->getFrameRect().pos;
 
     shapes[i]->scale(k);
 
-    double dx = (p.x - c.x) * (1.0 - k);
-    double dy = (p.y - c.y) * (1.0 - k);
+    const double dx = (p.x - c.x) * (1.0 - k);
+    const double dy = (p.y - c.y) * (1.0 - k);
     shapes[i]->move(dx, dy);
   }
 }
@@ -90,12 +111,12 @@ int main()
 
   try
   {
-    shapes[0] = new vezovsky::Rectangle({1.0, -0.3}, 10.0, 20.0);
-    shapes[1] = new vezovsky::Rectangle({2.7, -10.5}, 3.0, 0.5);
-    shapes[2] = new vezovsky::Circle({0.0, 0.0}, 2.0);
-    shapes[3] = new vezovsky::Circle({-5.0, 4.0}, 1.5);
-    shapes[4] = new vezovsky::Square({3.0, 3.0}, 4.0);
-    shapes[5] = new vezovsky::Square({-2.0, -6.0}, 1.0);
+    shapes[0] = new vezovsky::Rectangle({rect1X, rect1Y}, rect1Width, rect1Height);
+    shapes[1] = new vezovsky::Rectangle({rect2X, rect2Y}, rect2Width, rect2Height);
+    shapes[2] = new vezovsky::Circle({circle1X, circle1Y}, circle1Radius);
+    shapes[3] = new vezovsky::Circle({circle2X, circle2Y}, circle2Radius);
+    shapes[4] = new vezovsky::Square({square1X, square1Y}, square1Side);
+    shapes[n - 1] = new vezovsky::Square({square2X, square2Y}, square2Side);
   }
   catch (const std::exception &e)
   {
@@ -142,4 +163,3 @@ int main()
   }
   return result;
 }
-

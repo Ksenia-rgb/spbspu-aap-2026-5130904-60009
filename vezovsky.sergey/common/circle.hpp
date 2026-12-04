@@ -3,9 +3,11 @@
 
 #include "./shape.hpp"
 
-namespace vezovsky {
+namespace vezovsky
+{
 
-  class Circle: public Shape {
+  class Circle: public Shape
+  {
   public:
     Circle(point_t pos, double radius);
 

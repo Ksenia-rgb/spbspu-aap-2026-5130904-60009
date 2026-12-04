@@ -23,7 +23,8 @@ namespace vezovsky
 
   rectangle_t Circle::getFrameRect() const
   {
-    return {2.0 * radius_, 2.0 * radius_, pos_};
+    const double diameter = radius_ + radius_;
+    return {diameter, diameter, pos_};
   }
 
   void Circle::move(point_t p)

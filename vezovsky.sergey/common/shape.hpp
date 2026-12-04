@@ -3,9 +3,11 @@
 
 #include "base-types.hpp"
 
-namespace vezovsky {
+namespace vezovsky
+{
 
-  class Shape {
+  class Shape
+  {
   public:
     virtual ~Shape() = default;
 
