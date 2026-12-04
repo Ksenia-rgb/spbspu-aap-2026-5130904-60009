@@ -68,7 +68,7 @@ void scaleAll(Shape *const *shapes, size_t n, point_t p, double k)
 {
   for (size_t i = 0; i < n; i++) {
     point_t c = shapes[i]->getFrameRect().pos;
-    
+
     shapes[i]->scale(k);
 
     double dx = (p.x - c.x) * (1.0 - k);
