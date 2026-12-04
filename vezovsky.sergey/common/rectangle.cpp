@@ -2,14 +2,16 @@
 
 #include <stdexcept>
 
-namespace vezovsky {
+namespace vezovsky
+{
 
   Rectangle::Rectangle(point_t pos, double width, double height):
     pos_(pos),
     width_(width),
     height_(height)
   {
-    if (width <= 0.0 || height <= 0.0) {
+    if (width <= 0.0 || height <= 0.0)
+    {
       throw std::invalid_argument("Rectangle: width and height must be positive");
     }
   }
@@ -37,7 +39,8 @@ namespace vezovsky {
 
   void Rectangle::scale(double k)
   {
-    if (k <= 0.0) {
+    if (k <= 0.0)
+    {
       throw std::invalid_argument("Rectangle: scale factor must be positive");
     }
     width_ *= k;

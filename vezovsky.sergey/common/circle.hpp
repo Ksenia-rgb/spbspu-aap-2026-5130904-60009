@@ -7,7 +7,6 @@ namespace vezovsky {
 
   class Circle: public Shape {
   public:
-    // pos - центр окружности, radius > 0
     Circle(point_t pos, double radius);
 
     double getArea() const override;

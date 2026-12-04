@@ -10,7 +10,6 @@ using vezovsky::point_t;
 using vezovsky::rectangle_t;
 using vezovsky::Shape;
 
-
 rectangle_t getTotalFrame(const Shape *const *shapes, size_t n)
 {
   rectangle_t first = shapes[0]->getFrameRect();
@@ -19,22 +18,27 @@ rectangle_t getTotalFrame(const Shape *const *shapes, size_t n)
   double bottom = first.pos.y - first.height / 2;
   double top = first.pos.y + first.height / 2;
 
-  for (size_t i = 1; i < n; i++) {
+  for (size_t i = 1; i < n; i++)
+  {
     rectangle_t r = shapes[i]->getFrameRect();
     double l = r.pos.x - r.width / 2;
     double rr = r.pos.x + r.width / 2;
     double b = r.pos.y - r.height / 2;
     double t = r.pos.y + r.height / 2;
-    if (l < left) {
+    if (l < left)
+    {
       left = l;
     }
-    if (rr > right) {
+    if (rr > right)
+    {
       right = rr;
     }
-    if (b < bottom) {
+    if (b < bottom)
+    {
       bottom = b;
     }
-    if (t > top) {
+    if (t > top)
+    {
       top = t;
     }
   }
@@ -50,7 +54,8 @@ void printFrame(const rectangle_t &r)
 void printShapes(const Shape *const *shapes, const char *const *names, size_t n)
 {
   double total = 0.0;
-  for (size_t i = 0; i < n; i++) {
+  for (size_t i = 0; i < n; i++)
+  {
     double area = shapes[i]->getArea();
     total += area;
     std::cout << names[i] << ":\n";
@@ -63,10 +68,10 @@ void printShapes(const Shape *const *shapes, const char *const *names, size_t n)
   printFrame(getTotalFrame(shapes, n));
 }
 
-
 void scaleAll(Shape *const *shapes, size_t n, point_t p, double k)
 {
-  for (size_t i = 0; i < n; i++) {
+  for (size_t i = 0; i < n; i++)
+  {
     point_t c = shapes[i]->getFrameRect().pos;
 
     shapes[i]->scale(k);
@@ -81,19 +86,22 @@ int main()
 {
   const size_t n = 6;
   Shape *shapes[n] = {nullptr};
-  const char *names[n] = {"Rectangle 1", "Rectangle 2", "Circle 1",
-                          "Circle 2",    "Square 1",    "Square 2"};
+  const char *names[n] = {"Rectangle 1", "Rectangle 2", "Circle 1", "Circle 2", "Square 1", "Square 2"};
 
-  try {
+  try
+  {
     shapes[0] = new vezovsky::Rectangle({1.0, -0.3}, 10.0, 20.0);
     shapes[1] = new vezovsky::Rectangle({2.7, -10.5}, 3.0, 0.5);
     shapes[2] = new vezovsky::Circle({0.0, 0.0}, 2.0);
     shapes[3] = new vezovsky::Circle({-5.0, 4.0}, 1.5);
     shapes[4] = new vezovsky::Square({3.0, 3.0}, 4.0);
     shapes[5] = new vezovsky::Square({-2.0, -6.0}, 1.0);
-  } catch (const std::exception &e) {
+  }
+  catch (const std::exception &e)
+  {
     std::cerr << "Error: " << e.what() << "\n";
-    for (size_t i = 0; i < n; i++) {
+    for (size_t i = 0; i < n; i++)
+    {
       delete shapes[i];
     }
     return 1;
@@ -105,25 +113,31 @@ int main()
   point_t p = {0.0, 0.0};
   double k = 0.0;
   std::cout << "Enter point (x y) and scale factor: ";
-  if (!(std::cin >> p.x >> p.y >> k)) {
+  if (!(std::cin >> p.x >> p.y >> k))
+  {
     std::cerr << "Error: wrong input\n";
-    for (size_t i = 0; i < n; i++) {
+    for (size_t i = 0; i < n; i++)
+    {
       delete shapes[i];
     }
     return 1;
   }
 
   int result = 0;
-  try {
+  try
+  {
     scaleAll(shapes, n, p, k);
     std::cout << "--- After scaling ---\n";
     printShapes(shapes, names, n);
-  } catch (const std::exception &e) {
+  }
+  catch (const std::exception &e)
+  {
     std::cerr << "Error: " << e.what() << "\n";
     result = 1;
   }
 
-  for (size_t i = 0; i < n; i++) {
+  for (size_t i = 0; i < n; i++)
+  {
     delete shapes[i];
   }
   return result;

@@ -3,13 +3,15 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace vezovsky {
+namespace vezovsky
+{
 
   Circle::Circle(point_t pos, double radius):
     pos_(pos),
     radius_(radius)
   {
-    if (radius <= 0.0) {
+    if (radius <= 0.0)
+    {
       throw std::invalid_argument("Circle: radius must be positive");
     }
   }
@@ -37,7 +39,8 @@ namespace vezovsky {
 
   void Circle::scale(double k)
   {
-    if (k <= 0.0) {
+    if (k <= 0.0)
+    {
       throw std::invalid_argument("Circle: scale factor must be positive");
     }
     radius_ *= k;

@@ -7,7 +7,6 @@ namespace vezovsky {
 
   class Rectangle: public Shape {
   public:
-    // pos - центр (пересечение диагоналей)
     Rectangle(point_t pos, double width, double height);
 
     double getArea() const override;

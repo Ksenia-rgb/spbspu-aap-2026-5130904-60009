@@ -2,13 +2,15 @@
 
 #include <stdexcept>
 
-namespace vezovsky {
+namespace vezovsky
+{
 
   Square::Square(point_t pos, double side):
     pos_(pos),
     side_(side)
   {
-    if (side <= 0.0) {
+    if (side <= 0.0)
+    {
       throw std::invalid_argument("Square: side must be positive");
     }
   }
@@ -36,7 +38,8 @@ namespace vezovsky {
 
   void Square::scale(double k)
   {
-    if (k <= 0.0) {
+    if (k <= 0.0)
+    {
       throw std::invalid_argument("Square: scale factor must be positive");
     }
     side_ *= k;

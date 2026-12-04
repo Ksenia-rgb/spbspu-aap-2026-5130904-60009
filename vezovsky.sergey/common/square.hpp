@@ -4,11 +4,9 @@
 #include "./shape.hpp"
 
 namespace vezovsky {
-
-  // Квадрат со сторонами, параллельными осям координат
+т
   class Square: public Shape {
   public:
-    // pos - центр (пересечение диагоналей)
     Square(point_t pos, double side);
 
     double getArea() const override;
