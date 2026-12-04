@@ -5,7 +5,6 @@
 
 namespace vezovsky
 {
-
   class Square: public Shape
   {
   public:
