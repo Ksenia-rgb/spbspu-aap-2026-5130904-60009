@@ -41,7 +41,7 @@ namespace sokolova {
 
       if (eql_ok) {
         if (x == prev) {
-          if (eql_len == std::numeric_limits<size_t>::max()) {
+          if (eql_len == std::numeric_limits< size_t >::max()) {
             eql_ok = false;
           } else {
             eql_len++;
@@ -57,7 +57,7 @@ namespace sokolova {
 
       if (dec_ok) {
         if (x <= prev) {
-          if (dec_len == std::numeric_limits<size_t>::max()) {
+          if (dec_len == std::numeric_limits< size_t >::max()) {
             dec_ok = false;
           } else {
             dec_len++;
