@@ -2,9 +2,19 @@
 #include <fstream>
 #include <stdexcept>
 
+#define MATRIX_SIZE 100
+
 namespace stamboliyski
 {
-  int sedelementmodeone(const size_t rows, const size_t cols, int arr[100][100])
+  void matrixdeleter(int **matrix, size_t rows)
+  {
+    for (size_t i = 0; i < rows; i++)
+    {
+      delete[] matrix[i];
+    }
+    delete[] matrix;
+  }
+  int sedelementmodeone(const size_t rows, const size_t cols, int arr[MATRIX_SIZE][MATRIX_SIZE])
   {
     int countsedl = 0;
     for (size_t i = 0; i < rows; i++)
@@ -60,7 +70,7 @@ namespace stamboliyski
     }
     return countsedl;
   }
-  int equalcolumnnumone(const size_t rows, const size_t cols, int arr[100][100])
+  int equalcolumnnumone(const size_t rows, const size_t cols, int arr[MATRIX_SIZE][MATRIX_SIZE])
   {
     int colnum = 0;
     for (size_t i = 0; i < cols; i++)
@@ -112,9 +122,14 @@ namespace stamboliyski
 
 int main(int argc, char **argv)
 {
-  size_t rows;
-  size_t cols;
-  const char *mode = argv[1];
+  if (argc != 4)
+  {
+    std::cerr << "Invalid number of arguments\n";
+    return 1;
+  }
+  size_t rows = 0;
+  size_t cols = 0;
+  const char *const mode = argv[1];
   try
   {
     if (mode[0] != '1' && mode[0] != '2')
@@ -127,8 +142,8 @@ int main(int argc, char **argv)
     std::cerr << "Invalid mode\n";
     return 1;
   }
-  const char *inputpath = argv[2];
-  const char *outputpath = argv[3];
+  const char *const inputpath = argv[2];
+  const char *const outputpath = argv[3];
   std::ifstream input(inputpath);
   try
   {
@@ -157,7 +172,7 @@ int main(int argc, char **argv)
 
   if (mode[0] == '1')
   {
-    int matrix[100][100];
+    int matrix[MATRIX_SIZE][MATRIX_SIZE];
     try
     {
       for (size_t i = 0; i < rows; i++)
@@ -196,16 +211,17 @@ int main(int argc, char **argv)
   }
   if (mode[0] == '2')
   {
-    int **matrix = new int *[rows];
+    int **const matrix = new int *[rows]();
     try
     {
-      for (size_t i; i < rows; i++)
+      for (size_t i = 0; i < rows; i++)
       {
         matrix[i] = new int[cols];
       }
     }
     catch (const std::bad_alloc &e)
     {
+      stamboliyski::matrixdeleter(matrix, rows);
       std::cerr << "Bad alloc at matrix creation";
       return 2;
     }
@@ -224,6 +240,7 @@ int main(int argc, char **argv)
     }
     catch (const std::invalid_argument &e)
     {
+      stamboliyski::matrixdeleter(matrix, rows);
       std::cerr << "Invalid input into matrix";
       return 2;
     }
@@ -238,17 +255,14 @@ int main(int argc, char **argv)
     }
     catch (const std::invalid_argument &e)
     {
+      stamboliyski::matrixdeleter(matrix, rows);
       std::cerr << "Output did not open";
       return 1;
     }
     output << stamboliyski::sedelementmodetwo(rows, cols, matrix) << "\n";
     output << stamboliyski::equalcolumnnumtwo(rows, cols, matrix);
     output.close();
-    for (size_t i = 0; i < rows; i++)
-    {
-      delete[] matrix[i];
-    }
-    delete[] matrix;
+    stamboliyski::matrixdeleter(matrix, rows);
   }
   return 0;
 }
