@@ -1,128 +1,118 @@
 #include <iostream>
 #include <stdexcept>
-
+#include <limits>
 namespace stamboliyski
 {
-int *EnterNums()
-{
-  int num = 0;
-  std::size_t count = 0;
-  int *p = nullptr;
-
-  if (!(std::cin >> num)) {
-    throw std::invalid_argument("Invalid argument");
-  }
-
-  if (num == 0) {
-    p = new int[1];
-  }
-
-  while (num != 0) {
-    if (p == nullptr) {
-      p = new int[1];
-      p[0] = num;
+  void taskSix(int new_num, int old_num, size_t &local_lenght, size_t &max_lenght, const int lim_check, int &errcheck)
+  {
+    if (local_lenght == 0)
+    {
+      local_lenght++;
     }
-
-    count += 1;
-    int *temp = new int[count];
-
-    for (std::size_t i = 0; i < count; i++) {
-      temp[i] = p[i];
+    if (new_num >= old_num)
+    {
+      if (local_lenght > std::numeric_limits< size_t >::max() - lim_check)
+      {
+        errcheck++;
+      }
+      local_lenght++;
     }
-
-    temp[count - 1] = num;
-    delete[] p;
-    p = new int[count + 1];
-
-    for (std::size_t i = 0; i < count; i++) {
-      p[i] = temp[i];
+    else
+    {
+      local_lenght = 1;
     }
-
-    delete[] temp;
-
-    if (!(std::cin >> num)) {
-      throw std::invalid_argument("ERROR");
+    if (local_lenght > max_lenght)
+    {
+      max_lenght = local_lenght;
     }
   }
-
-  p[count] = 0;
-  return p;
+  void taskSixteen(int new_num, int &smallest_num, size_t &lenght_count, const int lim_check, int &errcheck)
+  {
+    if (new_num < smallest_num)
+    {
+      lenght_count = 1;
+      smallest_num = new_num;
+    }
+    else if (new_num == smallest_num)
+    {
+      if (lenght_count > std::numeric_limits< size_t >::max() - lim_check)
+      {
+        errcheck++;
+      }
+      lenght_count++;
+    }
+  }
 }
-
-int Zad6(const int *p)
-{
-  if (p[0] == 0) {
-    return 0;
-  }
-
-  int count = 0;
-  int countnums = 0;
-  int highnum = 0;
-  int temp = p[0];
-
-  while (p[count] != 0) {
-    if (p[count] >= temp) {
-      countnums++;
-    } else {
-      countnums = 1;
-    }
-
-    temp = p[count];
-    count++;
-
-    if (countnums > highnum) {
-      highnum = countnums;
-    }
-  }
-
-  return highnum;
-}
-
-int Zad16(const int *p)
-{
-  if (p[0] == 0) {
-    return 0;
-  }
-
-  int count = 0;
-  int smallestnum = p[0];
-  int smallestnumcounter = 0;
-
-  while (p[count] != 0) {
-    if (p[count] < smallestnum) {
-      smallestnum = p[count];
-    }
-
-    count++;
-  }
-
-  count = 0;
-
-  while (p[count] != 0) {
-    if (p[count] == smallestnum) {
-      smallestnumcounter++;
-    }
-
-    count++;
-  }
-
-  return smallestnumcounter;
-}
-}  // namespace stamboliyski
-
 int main()
 {
-  int *nums = nullptr;
-
-  try {
-    nums = stamboliyski::EnterNums();
-  } catch (const std::invalid_argument &) {
-    std::cerr << "Program terminated with error code: 1\n";
-    return 1;
+  size_t task_six_local = 0;
+  size_t task_six_longest = 0;
+  int task_sixteen_element = 0;
+  size_t task_sixteen_count = 0;
+  int sequence_num = 0;
+  int old_sequence_number = 0;
+  const int invalid_arg_err = 1;
+  const int logic_err = 2;
+  const int num_lim = 1;
+  int err_one = 0;
+  int err_two = 0;
+  try
+  {
+    if (!(std::cin >> sequence_num))
+    {
+      throw std::invalid_argument("error");
+    }
+    if (sequence_num == 0)
+    {
+      throw std::logic_error("error");
+    }
+    task_sixteen_count = sequence_num;
+    task_sixteen_element = sequence_num;
+    while (sequence_num != 0)
+    {
+      old_sequence_number = sequence_num;
+      if (!(std::cin >> sequence_num))
+      {
+        throw std::invalid_argument("error");
+      }
+      if (sequence_num + task_six_longest == 0)
+      {
+        task_six_longest = 1;
+      }
+      if (sequence_num != 0)
+      {
+        stamboliyski::taskSix(sequence_num, old_sequence_number, task_six_local, task_six_longest, num_lim, err_one);
+        stamboliyski::taskSixteen(sequence_num, task_sixteen_element, task_sixteen_count, num_lim, err_two);
+      }
+    }
   }
-
-  std::cout << "Output from 6.  : " << stamboliyski::Zad6(nums) << "\n";
-  std::cout << "Output from 16. : " << stamboliyski::Zad16(nums) << "\n";
-
+  catch (const std::invalid_argument &e)
+  {
+    std::cerr << "Invalid Input\n";
+    return invalid_arg_err;
+  }
+  catch (const std::logic_error &e)
+  {
+    std::cerr << "Invalid Input / logic error\n";
+    return logic_err;
+  }
+  if (err_one != 0)
+  {
+    std::cerr << "Overflow error\n";
+    return logic_err;
+  }
+  else
+  {
+    std::cout << task_six_longest << "\n";
+  }
+  if (err_two != 0)
+  {
+    std::cerr << "Overflow error\n";
+    return logic_err;
+  }
+  else
+  {
+    std::cout << task_sixteen_count << "\n";
+  }
   return 0;
 }
