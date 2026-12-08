@@ -13,6 +13,11 @@ berezin::Rectangle::Rectangle(double width, double height, const point_t& pos):
   detail::checkedFrameBounds({width_, height_, pos_});
 }
 
+berezin::Shape* berezin::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
+
 double berezin::Rectangle::getArea() const
 {
   return detail::checkedPositiveProduct(width_, height_);

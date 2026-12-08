@@ -10,6 +10,7 @@ namespace berezin
   public:
     Circle(double radius, const point_t& pos);
 
+    Shape* clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const noexcept override;
     void move(const point_t& pos) override;

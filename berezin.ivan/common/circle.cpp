@@ -18,6 +18,11 @@ berezin::Circle::Circle(double radius, const point_t& pos):
   detail::checkedFrameBounds(getFrameRect());
 }
 
+berezin::Shape* berezin::Circle::clone() const
+{
+  return new Circle(*this);
+}
+
 double berezin::Circle::getArea() const
 {
   return checkedArea(radius_);

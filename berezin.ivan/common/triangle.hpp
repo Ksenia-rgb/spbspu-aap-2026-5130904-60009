@@ -10,6 +10,7 @@ namespace berezin
   public:
     Triangle(const point_t& first, const point_t& second, const point_t& third);
 
+    Shape* clone() const override;
     double getArea() const noexcept override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& pos) override;

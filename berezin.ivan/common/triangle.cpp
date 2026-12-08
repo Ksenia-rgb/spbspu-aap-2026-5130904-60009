@@ -38,6 +38,11 @@ berezin::Triangle::Triangle(const point_t& first, const point_t& second, const p
   checkGeometry();
 }
 
+berezin::Shape* berezin::Triangle::clone() const
+{
+  return new Triangle(*this);
+}
+
 double berezin::Triangle::getArea() const noexcept
 {
   return static_cast< double >(calculateArea());
