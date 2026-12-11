@@ -32,8 +32,7 @@ namespace sokolova {
     bool eql_ok = true;
     bool dec_ok = true;
 
-    while (true) 
-    {
+    while (true) {
       if (eql_ok) {
         if (x == prev) {
           if (eql_len == std::numeric_limits< size_t >::max()) {
@@ -49,7 +48,7 @@ namespace sokolova {
           eql_max_len = eql_len;
         }
       }
-       if (!(std::cin >> x)) {
+      if (!(std::cin >> x)) {
         std::cerr << "Input error\n";
         return error;
       }
