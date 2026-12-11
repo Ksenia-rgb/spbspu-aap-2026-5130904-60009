@@ -1,7 +1,7 @@
 #ifndef CIRCLE_HPP
 #define CIRCLE_HPP
 
-#include "./shape.hpp"
+#include "shape.hpp"
 
 namespace vezovsky
 {
@@ -11,6 +11,7 @@ namespace vezovsky
   public:
     Circle(point_t pos, double radius);
 
+    Shape* clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t p) override;

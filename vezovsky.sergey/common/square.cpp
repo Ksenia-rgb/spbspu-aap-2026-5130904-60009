@@ -15,6 +15,11 @@ namespace vezovsky
     }
   }
 
+  Shape* Square::clone() const
+  {
+    return new Square(*this);
+  }
+
   double Square::getArea() const
   {
     return side_ * side_;
