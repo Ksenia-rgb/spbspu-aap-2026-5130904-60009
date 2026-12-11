@@ -5,9 +5,9 @@ namespace sokolova {
 
   int processSequence()
   {
-    constexport int success = 0;
-    constexport int error = 1;
-    constexport int impossible_calculate = 2;
+    constexpr int success = 0;
+    constexpr int error = 1;
+    constexpr int impossible_calculate = 2;
     int x = 0;
 
     if (!(std::cin >> x)) {
