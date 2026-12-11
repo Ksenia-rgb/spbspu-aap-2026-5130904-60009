@@ -5,7 +5,6 @@ namespace sokolova {
 
   int processSequence()
   {
-
     constexport int success = 0;
     constexport int error = 1;
     constexport int impossible_calculate = 2;
@@ -92,7 +91,6 @@ namespace sokolova {
 
     return success;
   }
-
 }
 
 int main()
