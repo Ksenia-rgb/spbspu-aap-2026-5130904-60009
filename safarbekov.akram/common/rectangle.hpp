@@ -5,20 +5,20 @@
 
 namespace safarbekov
 {
-  class Rectangle : public Shape
+  class Rectangle final: public Shape
   {
   public:
     Rectangle(const point_t& pos, double width, double height);
+    Rectangle(const point_t& bottom_left, const point_t& top_right);
+
     double getArea() const override;
     rectangle_t getFrameRect() const override;
+    void move(const point_t& pos) override;
     void move(double dx, double dy) override;
-    void move(const point_t& direction) override;
-    void scale(double coefficient) override;
+    void scale(double factor) override;
 
   private:
-    point_t pos_;
-    double width_;
-    double height_;
+    rectangle_t rect_;
   };
 }
 

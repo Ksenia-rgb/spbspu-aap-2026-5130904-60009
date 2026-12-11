@@ -1,111 +1,98 @@
 #include "complexquad.hpp"
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <stdexcept>
+#include "validation.hpp"
 
-namespace
+namespace safarbekov
 {
-  using safarbekov::point_t;
-
-  double cross(const point_t & a, const point_t & b)
+  static double orient(const point_t& p, const point_t& q, const point_t& r)
   {
-    return a.x * b.y - a.y * b.x;
-  }
-
-  bool findCross(const point_t & a, const point_t & b, const point_t & c, const point_t & d, point_t & result)
-  {
-    const double eps = 1e-12;
-    point_t r = {b.x - a.x, b.y - a.y};
-    point_t s = {d.x - c.x, d.y - c.y};
-    double denom = cross(r, s);
-    if (std::abs(denom) < eps)
-    {
-      return false;
-    }
-    point_t ac = {c.x - a.x, c.y - a.y};
-    double t = cross(ac, s) / denom;
-    double u = cross(ac, r) / denom;
-    if (t <= 0.0 || t >= 1.0 || u <= 0.0 || u >= 1.0)
-    {
-      return false;
-    }
-    result = {a.x + t * r.x, a.y + t * r.y};
-    return true;
-  }
-
-  double triangleArea(const point_t & a, const point_t & b, const point_t & c)
-  {
-    point_t ab = {b.x - a.x, b.y - a.y};
-    point_t ac = {c.x - a.x, c.y - a.y};
-    return std::abs(cross(ab, ac)) / 2.0;
+    return (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
   }
 }
 
-safarbekov::Complexquad::Complexquad(const point_t & a, const point_t & b, const point_t & c, const point_t & d):
+safarbekov::Complexquad::Complexquad(const point_t& a, const point_t& b, const point_t& c, const point_t& d):
   vertices_{a, b, c, d},
   center_{0.0, 0.0}
 {
-  if (findCross(a, b, c, d, center_))
+  checkState();
+  const double d1 = orient(a, b, c);
+  const double d2 = orient(a, b, d);
+  const double d3 = orient(c, d, a);
+  const double d4 = orient(c, d, b);
+  if (!(d1 * d2 < 0.0 && d3 * d4 < 0.0))
   {
-    return;
+    throw std::invalid_argument("sides ab and cd must intersect");
   }
-  if (findCross(b, c, d, a, center_))
-  {
-    vertices_[0] = b;
-    vertices_[1] = c;
-    vertices_[2] = d;
-    vertices_[3] = a;
-    return;
-  }
-  throw std::invalid_argument("Complexquad: sides do not intersect");
+  const double s = d1 / (d1 - d2);
+  center_ = {c.x + s * (d.x - c.x), c.y + s * (d.y - c.y)};
+  checkState();
 }
 
 double safarbekov::Complexquad::getArea() const
 {
-  return triangleArea(center_, vertices_[1], vertices_[2]) + triangleArea(center_, vertices_[3], vertices_[0]);
+  const double first = std::abs(orient(center_, vertices_[1], vertices_[2]));
+  const double second = std::abs(orient(center_, vertices_[3], vertices_[0]));
+  return (first + second) / 2.0;
 }
 
 safarbekov::rectangle_t safarbekov::Complexquad::getFrameRect() const
 {
-  double minX = vertices_[0].x;
-  double maxX = vertices_[0].x;
-  double minY = vertices_[0].y;
-  double maxY = vertices_[0].y;
-  for (size_t i = 1; i < 4; ++i)
+  double min_x = vertices_[0].x;
+  double max_x = vertices_[0].x;
+  double min_y = vertices_[0].y;
+  double max_y = vertices_[0].y;
+  for (std::size_t i = 1; i < 4; ++i)
   {
-    minX = std::min(minX, vertices_[i].x);
-    maxX = std::max(maxX, vertices_[i].x);
-    minY = std::min(minY, vertices_[i].y);
-    maxY = std::max(maxY, vertices_[i].y);
+    min_x = std::min(min_x, vertices_[i].x);
+    max_x = std::max(max_x, vertices_[i].x);
+    min_y = std::min(min_y, vertices_[i].y);
+    max_y = std::max(max_y, vertices_[i].y);
   }
-  return {maxX - minX, maxY - minY, {(minX + maxX) / 2.0, (minY + maxY) / 2.0}};
+  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
 }
 
-void safarbekov::Complexquad::move(const point_t & pos)
+void safarbekov::Complexquad::move(const point_t& pos)
 {
+  validation::checkPoint(pos);
   move(pos.x - center_.x, pos.y - center_.y);
 }
 
 void safarbekov::Complexquad::move(double dx, double dy)
 {
-  for (size_t i = 0; i < 4; ++i)
+  Complexquad moved(*this);
+  for (std::size_t i = 0; i < 4; ++i)
   {
-    vertices_[i].x += dx;
-    vertices_[i].y += dy;
+    moved.vertices_[i].x += dx;
+    moved.vertices_[i].y += dy;
   }
-  center_.x += dx;
-  center_.y += dy;
+  moved.center_.x += dx;
+  moved.center_.y += dy;
+  moved.checkState();
+  *this = moved;
 }
 
-void safarbekov::Complexquad::scale(double k)
+void safarbekov::Complexquad::scale(double factor)
 {
-  if (k <= 0.0)
+  validation::checkScaleFactor(factor);
+  Complexquad scaled(*this);
+  for (std::size_t i = 0; i < 4; ++i)
   {
-    throw std::invalid_argument("Complexquad: scale factor must be positive");
+    scaled.vertices_[i].x = center_.x + factor * (vertices_[i].x - center_.x);
+    scaled.vertices_[i].y = center_.y + factor * (vertices_[i].y - center_.y);
   }
-  for (size_t i = 0; i < 4; ++i)
+  scaled.checkState();
+  *this = scaled;
+}
+
+void safarbekov::Complexquad::checkState() const
+{
+  for (std::size_t i = 0; i < 4; ++i)
   {
-    vertices_[i].x = center_.x + (vertices_[i].x - center_.x) * k;
-    vertices_[i].y = center_.y + (vertices_[i].y - center_.y) * k;
+    validation::checkPoint(vertices_[i]);
   }
+  validation::checkPoint(center_);
+  validation::checkFrame(getFrameRect());
 }

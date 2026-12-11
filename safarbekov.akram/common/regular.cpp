@@ -1,79 +1,85 @@
 #include "regular.hpp"
 #include <algorithm>
 #include <cmath>
-#include <stdexcept>
+#include "validation.hpp"
 
-namespace
+namespace safarbekov
 {
-  const double PI = std::acos(-1.0);
+  const double pi = std::acos(-1.0);
 }
 
-safarbekov::Regular::Regular(const point_t & center, const point_t & vertex, size_t count):
+safarbekov::Regular::Regular(const point_t& center, const point_t& vertex, std::size_t n):
   center_(center),
-  vertex_(vertex),
-  count_(count)
+  radius_(std::hypot(vertex.x - center.x, vertex.y - center.y)),
+  angle_(std::atan2(vertex.y - center.y, vertex.x - center.x)),
+  n_(n)
 {
-  if (count_ < 3)
-  {
-    throw std::invalid_argument("Regular: polygon must have at least 3 vertices");
-  }
-  if (getRadius() <= 0.0)
-  {
-    throw std::invalid_argument("Regular: vertex must not coincide with the center");
-  }
+  validation::checkPoint(vertex);
+  checkState();
 }
 
-double safarbekov::Regular::getRadius() const
+safarbekov::Regular::Regular(const point_t& center, double radius, std::size_t n):
+  center_(center),
+  radius_(radius),
+  angle_(pi / 2.0),
+  n_(n)
 {
-  return std::hypot(vertex_.x - center_.x, vertex_.y - center_.y);
+  checkState();
 }
 
 double safarbekov::Regular::getArea() const
 {
-  double r = getRadius();
-  return count_ * r * r * std::sin(2.0 * PI / count_) / 2.0;
+  const double n = static_cast< double >(n_);
+  return 0.5 * n * std::sin(2.0 * pi / n) * radius_ * radius_;
 }
 
 safarbekov::rectangle_t safarbekov::Regular::getFrameRect() const
 {
-  double r = getRadius();
-  double start = std::atan2(vertex_.y - center_.y, vertex_.x - center_.x);
-  double minX = vertex_.x;
-  double maxX = vertex_.x;
-  double minY = vertex_.y;
-  double maxY = vertex_.y;
-  for (size_t i = 1; i < count_; ++i)
+  const double step = 2.0 * pi / static_cast< double >(n_);
+  double min_x = center_.x + radius_ * std::cos(angle_);
+  double max_x = min_x;
+  double min_y = center_.y + radius_ * std::sin(angle_);
+  double max_y = min_y;
+  for (std::size_t i = 1; i < n_; ++i)
   {
-    double angle = start + 2.0 * PI * i / count_;
-    double x = center_.x + r * std::cos(angle);
-    double y = center_.y + r * std::sin(angle);
-    minX = std::min(minX, x);
-    maxX = std::max(maxX, x);
-    minY = std::min(minY, y);
-    maxY = std::max(maxY, y);
+    const double angle = angle_ + step * static_cast< double >(i);
+    const double x = center_.x + radius_ * std::cos(angle);
+    const double y = center_.y + radius_ * std::sin(angle);
+    min_x = std::min(min_x, x);
+    max_x = std::max(max_x, x);
+    min_y = std::min(min_y, y);
+    max_y = std::max(max_y, y);
   }
-  return {maxX - minX, maxY - minY, {(minX + maxX) / 2.0, (minY + maxY) / 2.0}};
+  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
 }
 
-void safarbekov::Regular::move(const point_t & pos)
+void safarbekov::Regular::move(const point_t& pos)
 {
-  move(pos.x - center_.x, pos.y - center_.y);
+  validation::checkPoint(pos);
+  Regular moved(*this);
+  moved.center_ = pos;
+  moved.checkState();
+  *this = moved;
 }
 
 void safarbekov::Regular::move(double dx, double dy)
 {
-  center_.x += dx;
-  center_.y += dy;
-  vertex_.x += dx;
-  vertex_.y += dy;
+  move(point_t{center_.x + dx, center_.y + dy});
 }
 
-void safarbekov::Regular::scale(double k)
+void safarbekov::Regular::scale(double factor)
 {
-  if (k <= 0.0)
-  {
-    throw std::invalid_argument("Regular: scale factor must be positive");
-  }
-  vertex_.x = center_.x + (vertex_.x - center_.x) * k;
-  vertex_.y = center_.y + (vertex_.y - center_.y) * k;
+  validation::checkScaleFactor(factor);
+  Regular scaled(*this);
+  scaled.radius_ = radius_ * factor;
+  scaled.checkState();
+  *this = scaled;
+}
+
+void safarbekov::Regular::checkState() const
+{
+  validation::checkVertexCount(n_);
+  validation::checkPoint(center_);
+  validation::checkPositive(radius_, "radius must be finite and positive");
+  validation::checkFrame(getFrameRect());
 }
