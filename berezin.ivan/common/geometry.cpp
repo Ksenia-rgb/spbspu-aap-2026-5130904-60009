@@ -1,5 +1,4 @@
 #include "geometry.hpp"
-#include <algorithm>
 #include <limits>
 #include <stdexcept>
 
@@ -8,20 +7,19 @@ namespace berezin
   namespace detail
   {
     constexpr long double half = 0.5L;
+    constexpr long double infinity = std::numeric_limits< long double >::infinity();
     constexpr double double_limit = std::numeric_limits< double >::max();
 
-    bool fitsInDouble(long double value) noexcept;
+    static bool isFinite(long double value) noexcept
+    {
+      return (value == value) && (value != infinity) && (value != -infinity);
+    }
   }
-}
-
-bool berezin::detail::fitsInDouble(long double value) noexcept
-{
-  return (value >= -double_limit) && (value <= double_limit);
 }
 
 void berezin::detail::checkPoint(const point_t& point)
 {
-  if (!fitsInDouble(point.x) || !fitsInDouble(point.y))
+  if (!isFinite(point.x) || !isFinite(point.y))
   {
     throw std::invalid_argument("point coordinates must be finite");
   }
@@ -29,7 +27,7 @@ void berezin::detail::checkPoint(const point_t& point)
 
 void berezin::detail::checkPositive(double value, const char* message)
 {
-  if (!((value > 0.0) && (value <= double_limit)))
+  if (!isFinite(value) || (value <= 0.0))
   {
     throw std::invalid_argument(message);
   }
@@ -42,7 +40,7 @@ void berezin::detail::checkScaleFactor(double factor)
 
 double berezin::detail::convertToDouble(long double value)
 {
-  if (!fitsInDouble(value))
+  if (!isFinite(value) || (value < -double_limit) || (value > double_limit))
   {
     throw std::range_error("geometry is outside the range of double");
   }
@@ -86,10 +84,10 @@ berezin::detail::bounds_t berezin::detail::checkedFrameBounds(const rectangle_t&
 
 void berezin::detail::extendBounds(bounds_t& bounds, long double x, long double y) noexcept
 {
-  bounds.left = std::min(bounds.left, x);
-  bounds.right = std::max(bounds.right, x);
-  bounds.bottom = std::min(bounds.bottom, y);
-  bounds.top = std::max(bounds.top, y);
+  bounds.left = (x < bounds.left) ? x : bounds.left;
+  bounds.right = (x > bounds.right) ? x : bounds.right;
+  bounds.bottom = (y < bounds.bottom) ? y : bounds.bottom;
+  bounds.top = (y > bounds.top) ? y : bounds.top;
 }
 
 berezin::rectangle_t berezin::detail::makeFrame(const bounds_t& bounds)

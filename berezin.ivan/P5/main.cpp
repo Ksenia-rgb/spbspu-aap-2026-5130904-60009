@@ -1,4 +1,3 @@
-#include <algorithm>
 #include <cctype>
 #include <cmath>
 #include <cstddef>
@@ -110,10 +109,8 @@ namespace berezin
       const shape_measurements_t measurements{shape->getArea(), shape->getFrameRect()};
       report.figures[i] = measurements;
       const detail::bounds_t frame_bounds = detail::checkedFrameBounds(measurements.frame);
-      bounds.left = std::min(bounds.left, frame_bounds.left);
-      bounds.right = std::max(bounds.right, frame_bounds.right);
-      bounds.bottom = std::min(bounds.bottom, frame_bounds.bottom);
-      bounds.top = std::max(bounds.top, frame_bounds.top);
+      detail::extendBounds(bounds, frame_bounds.left, frame_bounds.bottom);
+      detail::extendBounds(bounds, frame_bounds.right, frame_bounds.top);
       total_area += measurements.area;
     }
     report.total = {detail::checkedPositiveDouble(total_area), detail::makeFrame(bounds)};
