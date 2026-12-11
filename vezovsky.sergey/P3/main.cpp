@@ -6,7 +6,18 @@
 
 namespace vezovsky
 {
-  const std::size_t limit = 10000;
+  constexpr std::size_t limit = 10000;
+  constexpr int success = 0;
+  constexpr int startup_error = 1;
+  constexpr int data_error = 2;
+  constexpr int expected_argc = 4;
+  constexpr int mode_argument = 1;
+  constexpr int input_argument = 2;
+  constexpr int output_argument = 3;
+  constexpr char fixed_mode = '1';
+  constexpr char dynamic_mode = '2';
+  constexpr int max_element = std::numeric_limits< int >::max();
+  constexpr std::size_t first_increment = 1;
 
   bool readdimensions(std::istream& in, std::size_t& rows, std::size_t& cols)
   {
@@ -45,22 +56,39 @@ namespace vezovsky
     return col;
   }
 
-  void addspiral(int* m, std::size_t rows, std::size_t cols)
+  bool addincrement(int& value, std::size_t step)
+  {
+    const long long remaining = static_cast< long long >(max_element) - value;
+    if (step > static_cast< unsigned long long >(remaining))
+    {
+      return false;
+    }
+    value = static_cast< int >(value + static_cast< long long >(step));
+    return true;
+  }
+
+  bool addspiral(int* m, std::size_t rows, std::size_t cols)
   {
     std::size_t top = 0, left = 0, bottom = rows, right = cols;
-    int add = 1;
+    std::size_t step = first_increment;
     while (top < bottom && left < right)
     {
       for (std::size_t j = left; j < right; j++)
       {
-        m[(bottom - 1) * cols + j] += add++;
+        if (!addincrement(m[(bottom - 1) * cols + j], step++))
+        {
+          return false;
+        }
       }
       bottom--;
       if (top < bottom)
       {
         for (std::size_t i = bottom; i > top; i--)
         {
-          m[(i - 1) * cols + (right - 1)] += add++;
+          if (!addincrement(m[(i - 1) * cols + (right - 1)], step++))
+          {
+            return false;
+          }
         }
         right--;
       }
@@ -68,7 +96,10 @@ namespace vezovsky
       {
         for (std::size_t j = right; j > left; j--)
         {
-          m[top * cols + (j - 1)] += add++;
+          if (!addincrement(m[top * cols + (j - 1)], step++))
+          {
+            return false;
+          }
         }
         top++;
       }
@@ -76,11 +107,15 @@ namespace vezovsky
       {
         for (std::size_t i = top; i < bottom; i++)
         {
-          m[i * cols + left] += add++;
+          if (!addincrement(m[i * cols + left], step++))
+          {
+            return false;
+          }
         }
         left++;
       }
     }
+    return true;
   }
 
   int processmatrix(std::istream& in, std::ostream& out, int* data, std::size_t rows, std::size_t cols)
@@ -90,17 +125,22 @@ namespace vezovsky
       if (!(in >> data[i]))
       {
         std::cerr << "error: invalid matrix data\n";
-        return 2;
+        return data_error;
       }
     }
     char extra = '\0';
     if (in >> extra)
     {
       std::cerr << "error: extra data after matrix\n";
-      return 2;
+      return data_error;
     }
-    out << findcolumnwithlongestrun(data, rows, cols) << '\n';
-    addspiral(data, rows, cols);
+    const std::size_t column = findcolumnwithlongestrun(data, rows, cols);
+    if (!addspiral(data, rows, cols))
+    {
+      std::cerr << "error: matrix element overflow\n";
+      return data_error;
+    }
+    out << column << '\n';
     out << rows << ' ' << cols;
     for (std::size_t i = 0; i < rows * cols; i++)
     {
@@ -110,50 +150,50 @@ namespace vezovsky
     if (!out)
     {
       std::cerr << "error: cannot write in output file\n";
-      return 2;
+      return data_error;
     }
-    return 0;
+    return success;
   }
 
   int runlab(int argc, char** argv)
   {
-    if (argc != 4)
+    if (argc != expected_argc)
     {
       std::cerr << "error: wrong number of arguments\n";
-      return 1;
+      return startup_error;
     }
-    const char* const mode = argv[1];
-    if ((mode[0] != '1' && mode[0] != '2') || mode[1] != '\0')
+    const char* const mode = argv[mode_argument];
+    if ((mode[0] != fixed_mode && mode[0] != dynamic_mode) || mode[1] != '\0')
     {
       std::cerr << "error: first parameter must be 1 or 2\n";
-      return 1;
+      return startup_error;
     }
-    std::ifstream in{argv[2]};
+    std::ifstream in{argv[input_argument]};
     if (!in)
     {
       std::cerr << "error: cannot open input file\n";
-      return 1;
+      return startup_error;
     }
-    std::ofstream out{argv[3]};
+    std::ofstream out{argv[output_argument]};
     if (!out)
     {
       std::cerr << "error: cannot open output file\n";
-      return 1;
+      return startup_error;
     }
     std::size_t rows = 0;
     std::size_t cols = 0;
     if (!readdimensions(in, rows, cols))
     {
       std::cerr << "error: invalid matrix size\n";
-      return 2;
+      return data_error;
     }
     const std::size_t total = rows * cols;
-    if (mode[0] == '1')
+    if (mode[0] == fixed_mode)
     {
       if (total > limit)
       {
         std::cerr << "error: matrix size is bigger than " << limit << "\n";
-        return 2;
+        return data_error;
       }
       int data[limit] = {};
       return processmatrix(in, out, data, rows, cols);
@@ -166,7 +206,7 @@ namespace vezovsky
     catch (const std::bad_alloc&)
     {
       std::cerr << "error: not enough memory\n";
-      return 2;
+      return data_error;
     }
     const int code = processmatrix(in, out, data, rows, cols);
     delete[] data;
