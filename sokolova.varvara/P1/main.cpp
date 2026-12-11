@@ -67,7 +67,7 @@ namespace sokolova {
 
       prev = x;
     }
-    
+
     if (!std::cin) {
       std::cerr << "Input error\n";
       return error;
