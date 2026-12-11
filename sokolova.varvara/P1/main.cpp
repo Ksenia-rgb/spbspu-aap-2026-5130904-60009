@@ -23,8 +23,8 @@ namespace sokolova {
 
     int prev = x;
 
-    size_t eql_len = 1;
-    size_t eql_max_len = 1;
+    size_t eql_len = 0;
+    size_t eql_max_len = 0;
 
     size_t dec_len = 1;
     size_t dec_max_len = 1;
