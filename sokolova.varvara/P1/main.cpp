@@ -5,17 +5,21 @@ namespace sokolova {
 
   int processSequence()
   {
+
+    constexport int success = 0;
+    constexport int error = 1;
+    constexport int impossible_calculate = 2;
     int x = 0;
 
     if (!(std::cin >> x)) {
       std::cerr << "Input error\n";
-      return 1;
+      return error;
     }
 
     if (x == 0) {
       std::cout << 0 << std::endl;
       std::cout << 0 << std::endl;
-      return 0;
+      return success;
     }
 
     int prev = x;
@@ -29,16 +33,8 @@ namespace sokolova {
     bool eql_ok = true;
     bool dec_ok = true;
 
-    while (true) {
-      if (!(std::cin >> x)) {
-        std::cerr << "Input error\n";
-        return 1;
-      }
-
-      if (x == 0) {
-        break;
-      }
-
+    while (true) 
+    {
       if (eql_ok) {
         if (x == prev) {
           if (eql_len == std::numeric_limits< size_t >::max()) {
@@ -53,6 +49,10 @@ namespace sokolova {
         if (eql_ok && eql_len > eql_max_len) {
           eql_max_len = eql_len;
         }
+      }
+       if (!(std::cin >> x)) {
+        std::cerr << "Input error\n";
+        return error;
       }
 
       if (dec_ok) {
@@ -77,20 +77,20 @@ namespace sokolova {
     if (eql_ok) {
       std::cout << eql_max_len << std::endl;
     } else {
-      std::cerr << "Overflow error in EQL-SEQ\n";
+      std::cerr << "Overflow error in EQL-SEQ";
     }
 
     if (dec_ok) {
       std::cout << dec_max_len << std::endl;
     } else {
-      std::cerr << "Overflow error in MON-DEC\n";
+      std::cerr << "Overflow error in MON-DEC" << std::endl;
     }
 
     if (!eql_ok || !dec_ok) {
-      return 2;
+      return impossible_calculate;
     }
 
-    return 0;
+    return success;
   }
 
 }
