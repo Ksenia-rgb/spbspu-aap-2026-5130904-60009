@@ -17,21 +17,11 @@ namespace berezin
     void scale(double factor) override;
 
   private:
-    struct coordinates_t
-    {
-      long double x;
-      long double y;
-    };
+    point_t first_;
+    point_t second_;
+    point_t third_;
 
-    coordinates_t anchor_;
-    coordinates_t first_edge_;
-    coordinates_t second_edge_;
-
-    long double calculateArea() const noexcept;
-    coordinates_t getCentroidOffset() const noexcept;
-    rectangle_t makeFrameAt(const coordinates_t& anchor) const;
-    void moveAnchor(const coordinates_t& anchor);
-    void checkGeometry() const;
+    point_t getCentroid() const noexcept;
   };
 }
 

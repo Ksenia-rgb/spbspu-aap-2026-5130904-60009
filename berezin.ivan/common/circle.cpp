@@ -5,7 +5,7 @@
 namespace berezin
 {
   constexpr double diameter_factor = 2.0;
-  const long double pi = std::acos(-1.0L);
+  const double pi = std::acos(-1.0);
 }
 
 berezin::Circle::Circle(double radius, const point_t& pos):
@@ -52,6 +52,5 @@ void berezin::Circle::scale(double factor)
 
 double berezin::Circle::checkedArea(double radius)
 {
-  const long double radius_squared = static_cast< long double >(radius) * radius;
-  return detail::checkedPositiveDouble(radius_squared * pi);
+  return detail::checkedPositiveResult(pi * radius * radius);
 }
