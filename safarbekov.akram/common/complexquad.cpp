@@ -35,7 +35,7 @@ double safarbekov::Complexquad::getArea() const
 {
   const double first = std::abs(orient(center_, vertices_[1], vertices_[2]));
   const double second = std::abs(orient(center_, vertices_[3], vertices_[0]));
-  return (first + second) / 2.0;
+  return (first + second) / 2;
 }
 
 safarbekov::rectangle_t safarbekov::Complexquad::getFrameRect() const
@@ -51,7 +51,7 @@ safarbekov::rectangle_t safarbekov::Complexquad::getFrameRect() const
     min_y = std::min(min_y, vertices_[i].y);
     max_y = std::max(max_y, vertices_[i].y);
   }
-  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
+  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2, (min_y + max_y) / 2}};
 }
 
 void safarbekov::Complexquad::move(const point_t& pos)

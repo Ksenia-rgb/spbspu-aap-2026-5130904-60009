@@ -21,7 +21,7 @@ safarbekov::Regular::Regular(const point_t& center, const point_t& vertex, std::
 safarbekov::Regular::Regular(const point_t& center, double radius, std::size_t n):
   center_(center),
   radius_(radius),
-  angle_(pi / 2.0),
+  angle_(pi / 2),
   n_(n)
 {
   checkState();
@@ -30,12 +30,12 @@ safarbekov::Regular::Regular(const point_t& center, double radius, std::size_t n
 double safarbekov::Regular::getArea() const
 {
   const double n = static_cast< double >(n_);
-  return 0.5 * n * std::sin(2.0 * pi / n) * radius_ * radius_;
+  return n * std::sin(2 * pi / n) * radius_ * radius_ / 2;
 }
 
 safarbekov::rectangle_t safarbekov::Regular::getFrameRect() const
 {
-  const double step = 2.0 * pi / static_cast< double >(n_);
+  const double step = 2 * pi / static_cast< double >(n_);
   double min_x = center_.x + radius_ * std::cos(angle_);
   double max_x = min_x;
   double min_y = center_.y + radius_ * std::sin(angle_);
@@ -50,7 +50,7 @@ safarbekov::rectangle_t safarbekov::Regular::getFrameRect() const
     min_y = std::min(min_y, y);
     max_y = std::max(max_y, y);
   }
-  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
+  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2, (min_y + max_y) / 2}};
 }
 
 void safarbekov::Regular::move(const point_t& pos)

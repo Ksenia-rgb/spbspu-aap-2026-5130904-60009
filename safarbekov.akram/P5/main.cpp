@@ -15,6 +15,22 @@ namespace safarbekov
 {
   constexpr std::size_t shape_count = 5;
 
+  constexpr point_t first_rectangle_center = {0.0, 0.0};
+  constexpr double first_rectangle_width = 4.0;
+  constexpr double first_rectangle_height = 2.0;
+  constexpr point_t second_rectangle_bottom_left = {1.0, 1.0};
+  constexpr point_t second_rectangle_top_right = {5.0, 4.0};
+  constexpr point_t quad_a = {8.0, 0.0};
+  constexpr point_t quad_b = {12.0, 4.0};
+  constexpr point_t quad_c = {12.0, 0.0};
+  constexpr point_t quad_d = {8.0, 4.0};
+  constexpr point_t hexagon_center = {-5.0, -5.0};
+  constexpr point_t hexagon_vertex = {-5.0, -3.0};
+  constexpr std::size_t hexagon_corners = 6;
+  constexpr point_t pentagon_center = {-5.0, 5.0};
+  constexpr double pentagon_radius = 3.0;
+  constexpr std::size_t pentagon_corners = 5;
+
   static void scaleAboutPoint(Shape* const* shapes, const point_t& pivot, double factor)
   {
     for (std::size_t i = 0; i < shape_count; ++i)
@@ -22,9 +38,9 @@ namespace safarbekov
       const point_t before = shapes[i]->getFrameRect().pos;
       shapes[i]->scale(factor);
       const point_t after = shapes[i]->getFrameRect().pos;
-      const double targetX = pivot.x + factor * (before.x - pivot.x);
-      const double targetY = pivot.y + factor * (before.y - pivot.y);
-      shapes[i]->move(targetX - after.x, targetY - after.y);
+      const double target_x = pivot.x + factor * (before.x - pivot.x);
+      const double target_y = pivot.y + factor * (before.y - pivot.y);
+      shapes[i]->move(target_x - after.x, target_y - after.y);
     }
   }
 
@@ -47,20 +63,20 @@ namespace safarbekov
       const double area = shapes[i]->getArea();
       const rectangle_t frame = shapes[i]->getFrameRect();
       total_area += area;
-      min_x = std::min(min_x, frame.pos.x - frame.width / 2.0);
-      max_x = std::max(max_x, frame.pos.x + frame.width / 2.0);
-      min_y = std::min(min_y, frame.pos.y - frame.height / 2.0);
-      max_y = std::max(max_y, frame.pos.y + frame.height / 2.0);
+      min_x = std::min(min_x, frame.pos.x - frame.width / 2);
+      max_x = std::max(max_x, frame.pos.x + frame.width / 2);
+      min_y = std::min(min_y, frame.pos.y - frame.height / 2);
+      max_y = std::max(max_y, frame.pos.y + frame.height / 2);
       output << names[i] << ":\n";
       output << "  area: " << area << '\n';
       output << "  frame: ";
       printFrame(output, frame);
     }
-    const rectangle_t totalFrame = {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
-    validation::checkFrame(totalFrame);
+    const rectangle_t total_frame = {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2, (min_y + max_y) / 2}};
+    validation::checkFrame(total_frame);
     output << "Total area: " << total_area << '\n';
     output << "Total frame: ";
-    printFrame(output, totalFrame);
+    printFrame(output, total_frame);
   }
 }
 
@@ -68,12 +84,13 @@ int main()
 {
   try
   {
-    safarbekov::Rectangle rect1(safarbekov::point_t{0.0, 0.0}, 4.0, 2.0);
-    safarbekov::Rectangle rect2(safarbekov::point_t{1.0, 1.0}, safarbekov::point_t{5.0, 4.0});
-    safarbekov::Complexquad quad(safarbekov::point_t{8.0, 0.0}, safarbekov::point_t{12.0, 4.0},
-        safarbekov::point_t{12.0, 0.0}, safarbekov::point_t{8.0, 4.0});
-    safarbekov::Regular hexagon(safarbekov::point_t{-5.0, -5.0}, safarbekov::point_t{-5.0, -3.0}, 6);
-    safarbekov::Regular pentagon(safarbekov::point_t{-5.0, 5.0}, 3.0, 5);
+    safarbekov::Rectangle rect1(
+        safarbekov::first_rectangle_center, safarbekov::first_rectangle_width, safarbekov::first_rectangle_height);
+    safarbekov::Rectangle rect2(safarbekov::second_rectangle_bottom_left, safarbekov::second_rectangle_top_right);
+    safarbekov::Complexquad quad(safarbekov::quad_a, safarbekov::quad_b, safarbekov::quad_c, safarbekov::quad_d);
+    safarbekov::Regular hexagon(safarbekov::hexagon_center, safarbekov::hexagon_vertex, safarbekov::hexagon_corners);
+    safarbekov::Regular pentagon(
+        safarbekov::pentagon_center, safarbekov::pentagon_radius, safarbekov::pentagon_corners);
 
     safarbekov::Shape* shapes[safarbekov::shape_count] = {&rect1, &rect2, &quad, &hexagon, &pentagon};
     const char* names[safarbekov::shape_count]
@@ -82,7 +99,7 @@ int main()
     std::cout << std::fixed << std::setprecision(3);
     safarbekov::printReport(std::cout, "Before scaling", names, shapes);
 
-    safarbekov::point_t pivot{0.0, 0.0};
+    safarbekov::point_t pivot = {0.0, 0.0};
     double factor = 0.0;
     std::cout << "Enter scaling point (x y) and factor: ";
     if (!(std::cin >> pivot.x >> pivot.y >> factor))

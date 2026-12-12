@@ -42,11 +42,11 @@ void safarbekov::validation::checkFrame(const rectangle_t& frame)
   checkPoint(frame.pos);
   checkPositive(frame.width, "frame width must be finite and positive");
   checkPositive(frame.height, "frame height must be finite and positive");
-  const double halfWidth = frame.width / 2.0;
-  const double halfHeight = frame.height / 2.0;
-  const bool edgesFinite = std::isfinite(frame.pos.x - halfWidth) && std::isfinite(frame.pos.x + halfWidth)
-      && std::isfinite(frame.pos.y - halfHeight) && std::isfinite(frame.pos.y + halfHeight);
-  if (!edgesFinite || !std::isfinite(frame.width * frame.height))
+  const double half_width = frame.width / 2;
+  const double half_height = frame.height / 2;
+  const bool edges_finite = std::isfinite(frame.pos.x - half_width) && std::isfinite(frame.pos.x + half_width)
+      && std::isfinite(frame.pos.y - half_height) && std::isfinite(frame.pos.y + half_height);
+  if (!edges_finite || !std::isfinite(frame.width * frame.height))
   {
     throw std::range_error("shape is too large");
   }

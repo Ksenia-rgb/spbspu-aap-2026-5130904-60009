@@ -8,7 +8,7 @@ safarbekov::Rectangle::Rectangle(const point_t& pos, double width, double height
 }
 
 safarbekov::Rectangle::Rectangle(const point_t& bottom_left, const point_t& top_right):
-  Rectangle(point_t{(bottom_left.x + top_right.x) / 2.0, (bottom_left.y + top_right.y) / 2.0}, top_right.x - bottom_left.x,
+  Rectangle({(bottom_left.x + top_right.x) / 2, (bottom_left.y + top_right.y) / 2}, top_right.x - bottom_left.x,
       top_right.y - bottom_left.y)
 {}
 
