@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <cstddef>
+#include <exception>
 #include <iomanip>
 #include <iostream>
 #include <limits>
@@ -13,6 +14,10 @@
 
 namespace safarbekov
 {
+  constexpr int success_code = 0;
+  constexpr int invalid_input_code = 1;
+  constexpr int internal_error_code = 2;
+  constexpr int output_precision = 3;
   constexpr std::size_t shape_count = 5;
 
   constexpr point_t first_rectangle_center = {0.0, 0.0};
@@ -31,16 +36,33 @@ namespace safarbekov
   constexpr double pentagon_radius = 3.0;
   constexpr std::size_t pentagon_corners = 5;
 
-  static void scaleAboutPoint(Shape* const* shapes, const point_t& pivot, double factor)
+  using shape_array_t = Shape* [shape_count];
+  using name_array_t = const char* [shape_count];
+
+  static void readScalingParameters(std::istream& input, point_t& pivot, double& factor)
   {
-    for (std::size_t i = 0; i < shape_count; ++i)
+    if (!(input >> pivot.x >> pivot.y >> factor))
     {
-      const point_t before = shapes[i]->getFrameRect().pos;
-      shapes[i]->scale(factor);
-      const point_t after = shapes[i]->getFrameRect().pos;
+      if (input.bad())
+      {
+        throw std::runtime_error("cannot read scaling parameters");
+      }
+      throw std::invalid_argument("expected scaling point x y and a scale factor");
+    }
+    validation::checkPoint(pivot);
+    validation::checkScaleFactor(factor);
+  }
+
+  static void scaleAboutPoint(const shape_array_t& shapes, const point_t& pivot, double factor)
+  {
+    for (Shape* shape : shapes)
+    {
+      const point_t before = shape->getFrameRect().pos;
+      shape->scale(factor);
+      const point_t after = shape->getFrameRect().pos;
       const double target_x = pivot.x + factor * (before.x - pivot.x);
       const double target_y = pivot.y + factor * (before.y - pivot.y);
-      shapes[i]->move(target_x - after.x, target_y - after.y);
+      shape->move(target_x - after.x, target_y - after.y);
     }
   }
 
@@ -50,7 +72,8 @@ namespace safarbekov
     output << "width " << frame.width << ", height " << frame.height << '\n';
   }
 
-  static void printReport(std::ostream& output, const char* heading, const char* const* names, Shape* const* shapes)
+  static void printReport(
+      std::ostream& output, const char* heading, const name_array_t& names, const shape_array_t& shapes)
   {
     double total_area = 0.0;
     double min_x = std::numeric_limits< double >::max();
@@ -77,6 +100,41 @@ namespace safarbekov
     output << "Total area: " << total_area << '\n';
     output << "Total frame: ";
     printFrame(output, total_frame);
+    output.flush();
+    if (!output)
+    {
+      throw std::runtime_error("cannot write shape parameters");
+    }
+  }
+
+  static void runLab(std::istream& input, std::ostream& output)
+  {
+    Rectangle rect1(first_rectangle_center, first_rectangle_width, first_rectangle_height);
+    Rectangle rect2(second_rectangle_bottom_left, second_rectangle_top_right);
+    Complexquad quad(quad_a, quad_b, quad_c, quad_d);
+    Regular hexagon(hexagon_center, hexagon_vertex, hexagon_corners);
+    Regular pentagon(pentagon_center, pentagon_radius, pentagon_corners);
+
+    const shape_array_t shapes = {&rect1, &rect2, &quad, &hexagon, &pentagon};
+    const name_array_t names
+        = {"Rectangle (center, size)", "Rectangle (corners)", "Complexquad", "Regular (vertex)", "Regular (radius)"};
+
+    output << std::fixed << std::setprecision(output_precision);
+    printReport(output, "Before scaling", names, shapes);
+
+    point_t pivot = {0.0, 0.0};
+    double factor = 0.0;
+    output << "Enter scaling point (x y) and factor: ";
+    readScalingParameters(input, pivot, factor);
+
+    scaleAboutPoint(shapes, pivot, factor);
+    printReport(output, "After scaling", names, shapes);
+  }
+
+  static int reportError(const std::exception& error, int code)
+  {
+    std::cerr << "Error: " << error.what() << '\n';
+    return code;
   }
 }
 
@@ -84,39 +142,19 @@ int main()
 {
   try
   {
-    safarbekov::Rectangle rect1(
-        safarbekov::first_rectangle_center, safarbekov::first_rectangle_width, safarbekov::first_rectangle_height);
-    safarbekov::Rectangle rect2(safarbekov::second_rectangle_bottom_left, safarbekov::second_rectangle_top_right);
-    safarbekov::Complexquad quad(safarbekov::quad_a, safarbekov::quad_b, safarbekov::quad_c, safarbekov::quad_d);
-    safarbekov::Regular hexagon(safarbekov::hexagon_center, safarbekov::hexagon_vertex, safarbekov::hexagon_corners);
-    safarbekov::Regular pentagon(
-        safarbekov::pentagon_center, safarbekov::pentagon_radius, safarbekov::pentagon_corners);
-
-    safarbekov::Shape* shapes[safarbekov::shape_count] = {&rect1, &rect2, &quad, &hexagon, &pentagon};
-    const char* names[safarbekov::shape_count]
-        = {"Rectangle (center, size)", "Rectangle (corners)", "Complexquad", "Regular (vertex)", "Regular (radius)"};
-
-    std::cout << std::fixed << std::setprecision(3);
-    safarbekov::printReport(std::cout, "Before scaling", names, shapes);
-
-    safarbekov::point_t pivot = {0.0, 0.0};
-    double factor = 0.0;
-    std::cout << "Enter scaling point (x y) and factor: ";
-    if (!(std::cin >> pivot.x >> pivot.y >> factor))
-    {
-      std::cerr << "Error: invalid input\n";
-      return 1;
-    }
-    safarbekov::validation::checkPoint(pivot);
-    safarbekov::validation::checkScaleFactor(factor);
-
-    safarbekov::scaleAboutPoint(shapes, pivot, factor);
-    safarbekov::printReport(std::cout, "After scaling", names, shapes);
+    safarbekov::runLab(std::cin, std::cout);
+  }
+  catch (const std::invalid_argument& error)
+  {
+    return safarbekov::reportError(error, safarbekov::invalid_input_code);
+  }
+  catch (const std::range_error& error)
+  {
+    return safarbekov::reportError(error, safarbekov::invalid_input_code);
   }
   catch (const std::exception& error)
   {
-    std::cerr << "Error: " << error.what() << '\n';
-    return 1;
+    return safarbekov::reportError(error, safarbekov::internal_error_code);
   }
-  return 0;
+  return safarbekov::success_code;
 }
