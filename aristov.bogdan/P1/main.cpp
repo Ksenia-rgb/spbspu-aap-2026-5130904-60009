@@ -1,3 +1,4 @@
+#include <cstddef>
 #include <iostream>
 #include <limits>
 
@@ -20,7 +21,7 @@ namespace aristov
     int max = 0;
     int second = 0;
     int prev = 0;
-    int sign_changes = 0;
+    std::size_t sign_changes = 0;
 
     bool has_value = false;
     bool has_second = false;
@@ -37,7 +38,7 @@ namespace aristov
       {
         if ((prev > 0 && x < 0) || (prev < 0 && x > 0))
         {
-          if (sign_changes == std::numeric_limits< int >::max())
+          if (sign_changes == std::numeric_limits< std::size_t >::max())
           {
             std::cerr << "Counter overflow\n";
             return COUNTER_OVERFLOW;
