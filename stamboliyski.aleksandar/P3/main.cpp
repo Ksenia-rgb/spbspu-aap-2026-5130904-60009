@@ -24,7 +24,7 @@ namespace stamboliyski
       }
     }
   }
-  int sedelementmodeone(const size_t rows, const size_t cols, int arr[])
+  int sedelementmodeone(const size_t rows, const size_t cols, int const arr[])
   {
     int countsedl = 0;
     for (size_t i = 0; i < rows; i++)
@@ -59,8 +59,7 @@ namespace stamboliyski
     }
     return countsedl;
   }
-  //
-  int sedelementmodetwo(size_t rows, size_t cols, int *p)
+  int sedelementmodetwo(size_t rows, size_t cols, int * const p)
   {
     int countsedl = 0;
     for (size_t i = 0; i < rows; i++)
@@ -95,7 +94,7 @@ namespace stamboliyski
     }
     return countsedl;
   }
-  int equalcolumnnumone(const size_t rows, const size_t cols, int arr[])
+  int equalcolumnnumone(const size_t rows, const size_t cols, int const arr[])
   {
     int colnum = 0;
     int max_len = 0;
@@ -121,8 +120,7 @@ namespace stamboliyski
     }
     return colnum;
   }
-  // TO BE DONE
-  int equalcolumnnumtwo(const size_t rows, const size_t cols, int *p)
+  int equalcolumnnumtwo(const size_t rows, const size_t cols, int * const p)
   {
     int colnum = 0;
     int max_len = 0;
