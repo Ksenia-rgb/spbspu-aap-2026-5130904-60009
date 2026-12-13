@@ -59,7 +59,7 @@ namespace stamboliyski
     }
     return countsedl;
   }
-  int sedelementmodetwo(size_t rows, size_t cols, int * const p)
+  int sedelementmodetwo(size_t rows, size_t cols, int const * const p)
   {
     int countsedl = 0;
     for (size_t i = 0; i < rows; i++)
@@ -120,7 +120,7 @@ namespace stamboliyski
     }
     return colnum;
   }
-  int equalcolumnnumtwo(const size_t rows, const size_t cols, int * const p)
+  int equalcolumnnumtwo(const size_t rows, const size_t cols, int const * const p)
   {
     int colnum = 0;
     int max_len = 0;
