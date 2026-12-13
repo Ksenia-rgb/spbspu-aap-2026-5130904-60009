@@ -6,11 +6,12 @@ namespace stamboliyski
 {
   void inputn_str(char *&arr, size_t &sizecount) noexcept
   {
-    char temparr[51];
+    const size_t set_arr_size = 51;
+    char temparr[set_arr_size];
     std::cin >> temparr;
     sizecount = 0;
     size_t check = 0;
-    for (size_t i = 0; i < 51; i++)
+    for (size_t i = 0; i < set_arr_size; i++)
     {
       if (temparr[i] == '\0')
       {
@@ -66,10 +67,11 @@ namespace stamboliyski
   void task_dgt_snd(char *arr_one, char *arr_two, const size_t size_two, char *&numarr)
   {
     const char *nums = {"0123456789"};
+    const size_t size_nums_array = 10;
     size_t count = 0;
     for (size_t i = 0; i < size_two; i++)
     {
-      for (size_t j = 0; j < 10; j++)
+      for (size_t j = 0; j < size_nums_array; j++)
       {
         if (arr_two[i] == nums[j])
         {
@@ -87,7 +89,7 @@ namespace stamboliyski
       size_t index = 0;
       for (size_t i = 0; i < size_two; i++)
       {
-        for (size_t j = 0; j < 10; j++)
+        for (size_t j = 0; j < size_nums_array; j++)
         {
           if (arr_two[i] == nums[j])
           {
