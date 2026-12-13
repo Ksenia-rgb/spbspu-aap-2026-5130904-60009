@@ -1,116 +1,152 @@
-#include<iostream>
-#include<stdexcept>
-#include<cstdlib>
+#include <iostream>
+#include <stdexcept>
+#include <cstdlib>
 
 namespace stamboliyski
 {
-  void inputn_str(char *& arr, size_t& sizecount)
+  void inputn_str(char *&arr, size_t &sizecount) noexcept
   {
     char temparr[51];
     std::cin >> temparr;
     sizecount = 0;
     size_t check = 0;
-    for(size_t i = 0; i<=51; i++)
+    for (size_t i = 0; i < 51; i++)
     {
-      if(temparr[i]=='\0')
+      if (temparr[i] == '\0')
       {
         check = 1;
       }
-      if(check == 0)
+      if (check == 0)
       {
         sizecount++;
       }
     }
-    if(sizecount > 50)
-    {
-      throw std::bad_alloc();
-    }
-    arr = (char*)malloc(sizecount);
-    for(size_t i = 0; i<sizecount; i++)
+    arr = (char *)malloc(sizecount + 1);
+    for (size_t i = 0; i < sizecount; i++)
     {
       arr[i] = temparr[i];
     }
+    arr[sizecount] = '\0';
   }
 
-  void popin(char * arr, size_t& index, char character)
+  void popin(char *&arr, size_t &index, char character)
   {
     arr[index] = character;
     index++;
   }
 
-  void task_uni_two(char * arr_one, const size_t size_one, char* arr_two, const size_t size_two)
+  void task_uni_two(char *arr_one, const size_t size_one, char *arr_two, const size_t size_two, char *&bigar)
   {
     size_t higher = size_one;
-    if(size_two > higher)
+    if (size_two > higher)
     {
       higher = size_two;
     }
-    char * biggar = (char*)malloc(size_one + size_two + 1);
-    size_t index = 0;
-    for(size_t i = 0; i < higher; i++)
+    bigar = (char *)malloc(size_one + size_two + 1);
+    if (bigar == nullptr)
     {
-      if(size_one > i)
+      throw std::bad_alloc();
+    }
+    size_t index = 0;
+    for (size_t i = 0; i < higher; i++)
+    {
+      if (size_one > i)
       {
-        popin(biggar, index, arr_one[i]);
+        popin(bigar, index, arr_one[i]);
       }
-      if(size_two > i)
+      if (size_two > i)
       {
-        popin(biggar, index, arr_two[i]);
+        popin(bigar, index, arr_two[i]);
       }
     }
-    std::cout<<biggar<<"\n";
-    free(biggar);
+    bigar[size_one + size_two] = '\0';
+    std::cout << bigar << "\n";
   }
 
-  void task_dgt_snd(char * arr_one, const size_t size_one, char* arr_two, const size_t size_two)
+  void task_dgt_snd(char *arr_one, char *arr_two, const size_t size_two, char *&numarr)
   {
-    const char * nums = {"0123456789"};
+    const char *nums = {"0123456789"};
     size_t count = 0;
-    for(size_t i = 0; i<size_two; i++)
+    for (size_t i = 0; i < size_two; i++)
     {
-      for(size_t j = 0; j < 10; j++)
+      for (size_t j = 0; j < 10; j++)
       {
-        if(arr_two[i] == nums[j])
+        if (arr_two[i] == nums[j])
         {
           count++;
         }
       }
     }
-    char * numarr = (char*)malloc(count + 1);
-    size_t index = 0;
-    for(size_t i = 0; i<size_two; i++)
+    if (count > 0)
     {
-      for(size_t j = 0; j < 10; j++)
+      numarr = (char *)malloc(count + 1);
+      if (numarr == nullptr)
       {
-        if(arr_two[i] == nums[j])
+        throw std::bad_alloc();
+      }
+      size_t index = 0;
+      for (size_t i = 0; i < size_two; i++)
+      {
+        for (size_t j = 0; j < 10; j++)
         {
-          popin(numarr, index, arr_two[i]);
+          if (arr_two[i] == nums[j])
+          {
+            popin(numarr, index, arr_two[i]);
+          }
         }
       }
+      numarr[count] = '\0';
+      std::cout << arr_one << numarr << "\n";
     }
-    std::cout<<arr_one<<numarr<<"\n";
-    free(numarr);
+    else
+    {
+      std::cout << arr_one << "\n";
+    }
   }
 }
 
 int main()
 {
-  char * str_one;
+  const int bad_aloc_err = 1;
+  char *str_one = nullptr;
   size_t size_one = 0;
-  char * str_two;
+  char *str_two = nullptr;
   size_t size_two = 0;
-  try
-  {
   stamboliyski::inputn_str(str_one, size_one);
   stamboliyski::inputn_str(str_two, size_two);
-  }
-  catch(const std::bad_alloc& c)
+  std::cout << str_one << "\n"
+            << str_two << "\n";
+  char *bigarr = nullptr;
+  char *numarr = nullptr;
+  bool bad_alloc_check = false;
+  try
   {
-    std::cerr<<"Memory problems ig?\n";
-    return 1;
+    stamboliyski::task_uni_two(str_one, size_one, str_two, size_two, bigarr);
   }
-  stamboliyski::task_uni_two(str_one, size_one, str_two, size_two);
-  stamboliyski::task_dgt_snd(str_one, size_one, str_two, size_two);
+  catch (const std::bad_alloc &e)
+  {
+    std::cerr << "Bad alloc at task uni two \n";
+    bad_alloc_check = true;
+  }
+  try
+  {
+    stamboliyski::task_dgt_snd(str_one, str_two, size_two, numarr);
+  }
+  catch (const std::bad_alloc &e)
+  {
+    std::cerr << "Bad alloc at dgt snd \n";
+    bad_alloc_check = true;
+  }
+  if (bad_alloc_check == true)
+  {
+    free(bigarr);
+    free(numarr);
+    free(str_one);
+    free(str_two);
+    return bad_aloc_err;
+  }
+  free(bigarr);
+  free(numarr);
   free(str_one);
   free(str_two);
   return 0;
