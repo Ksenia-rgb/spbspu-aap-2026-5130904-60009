@@ -2,83 +2,109 @@
 #include <fstream>
 #include <stdexcept>
 
-#define MATRIX_SIZE 100
-
 namespace stamboliyski
 {
-  void matrixdeleter(int **matrix, size_t rows)
+  void fillmatrixarray(int matrix[], std::ifstream &input, size_t rows, size_t cols)
   {
-    for (size_t i = 0; i < rows; i++)
+    for (size_t i = 0; i < rows * cols; i++)
     {
-      delete[] matrix[i];
-    }
-    delete[] matrix;
-  }
-  int sedelementmodeone(const size_t rows, const size_t cols, int arr[MATRIX_SIZE][MATRIX_SIZE])
-  {
-    int countsedl = 0;
-    for (size_t i = 0; i < rows; i++)
-    {
-      int snc = 0;
-      bool check = true;
-      for (size_t j = 0; j < cols; j++)
+      if (!(input >> matrix[i]))
       {
-        if (arr[i][j] < arr[i][snc])
-        {
-          snc = j;
-        }
-      }
-      for (size_t j = 0; j < rows; j++)
-      {
-        if (arr[i][snc] < arr[j][snc])
-        {
-          check = false;
-        }
-      }
-      if (check == true)
-      {
-        countsedl++;
+        throw std::invalid_argument("invalid input into matrix");
       }
     }
-    return countsedl;
   }
-  int sedelementmodetwo(size_t rows, size_t cols, int **p)
+  void fillmatrix(int *const matrix, std::ifstream &input, size_t rows, size_t cols)
+  {
+    for (size_t i = 0; i < rows * cols; i++)
+    {
+      if (!(input >> matrix[i]))
+      {
+        throw std::invalid_argument("invalid input into matrix");
+      }
+    }
+  }
+  int sedelementmodeone(const size_t rows, const size_t cols, int arr[])
   {
     int countsedl = 0;
     for (size_t i = 0; i < rows; i++)
     {
-      int snc = 0;
-      bool check = true;
+      int row_min = arr[i * cols];
+      for (size_t j = 1; j < cols; j++)
+      {
+        if (arr[i * cols + j] < row_min)
+        {
+          row_min = arr[i * cols + j];
+        }
+      }
       for (size_t j = 0; j < cols; j++)
       {
-        if (p[i][j] < p[i][snc])
+        if (arr[i * cols + j] == row_min)
         {
-          snc = j;
+          bool is_col_max = true;
+          for (size_t k = 0; k < rows; k++)
+          {
+            if (arr[k * cols + j] > row_min)
+            {
+              is_col_max = false;
+              break;
+            }
+          }
+          if (is_col_max)
+          {
+            countsedl++;
+          }
         }
-      }
-      for (size_t j = 0; j < rows; j++)
-      {
-        if (p[i][snc] < p[j][snc])
-        {
-          check = false;
-        }
-      }
-      if (check == true)
-      {
-        countsedl++;
       }
     }
     return countsedl;
   }
-  int equalcolumnnumone(const size_t rows, const size_t cols, int arr[MATRIX_SIZE][MATRIX_SIZE])
+  //
+  int sedelementmodetwo(size_t rows, size_t cols, int *p)
+  {
+    int countsedl = 0;
+    for (size_t i = 0; i < rows; i++)
+    {
+      int row_min = p[i * cols];
+      for (size_t j = 1; j < cols; j++)
+      {
+        if (p[i * cols + j] < row_min)
+        {
+          row_min = p[i * cols + j];
+        }
+      }
+      for (size_t j = 0; j < cols; j++)
+      {
+        if (p[i * cols + j] == row_min)
+        {
+          bool is_col_max = true;
+          for (size_t k = 0; k < rows; k++)
+          {
+            if (p[k * cols + j] > row_min)
+            {
+              is_col_max = false;
+              break;
+            }
+          }
+          if (is_col_max)
+          {
+            countsedl++;
+          }
+        }
+      }
+    }
+    return countsedl;
+  }
+  int equalcolumnnumone(const size_t rows, const size_t cols, int arr[])
   {
     int colnum = 0;
+    int max_len = 0;
     for (size_t i = 0; i < cols; i++)
     {
       int contnum = 1;
       for (size_t j = 0; j < rows; j++)
       {
-        if (j != 0 && arr[j][i] == arr[j - 1][i])
+        if (j != 0 && arr[j * cols + i] == arr[(j - 1) * cols + i])
         {
           contnum++;
         }
@@ -86,23 +112,26 @@ namespace stamboliyski
         {
           contnum = 1;
         }
-        if (contnum > colnum)
+        if (contnum > max_len)
         {
-          colnum = contnum;
+          max_len = contnum;
+          colnum = i + 1;
         }
       }
     }
     return colnum;
   }
-  int equalcolumnnumtwo(const size_t rows, const size_t cols, int **p)
+  // TO BE DONE
+  int equalcolumnnumtwo(const size_t rows, const size_t cols, int *p)
   {
     int colnum = 0;
+    int max_len = 0;
     for (size_t i = 0; i < cols; i++)
     {
       int contnum = 1;
       for (size_t j = 0; j < rows; j++)
       {
-        if (j != 0 && p[j][i] == p[j - 1][i])
+        if (j != 0 && p[j * cols + i] == p[(j - 1) * cols + i])
         {
           contnum++;
         }
@@ -110,9 +139,10 @@ namespace stamboliyski
         {
           contnum = 1;
         }
-        if (contnum > colnum)
+        if (contnum > max_len)
         {
-          colnum = contnum;
+          max_len = contnum;
+          colnum = i + 1;
         }
       }
     }
@@ -122,7 +152,14 @@ namespace stamboliyski
 
 int main(int argc, char **argv)
 {
-  if (argc != 4)
+  const int error_ret_zero = 0;
+  const int error_ret_one = 1;
+  const int error_ret_two = 2;
+  const int argc_check_value = 4;
+  const char check_char_val_one = '1';
+  const char check_char_val_two = '2';
+  const size_t matrix_size = 10000;
+  if (argc != argc_check_value)
   {
     std::cerr << "Invalid number of arguments\n";
     return 1;
@@ -132,7 +169,7 @@ int main(int argc, char **argv)
   const char *const mode = argv[1];
   try
   {
-    if (mode[0] != '1' && mode[0] != '2')
+    if ((mode[0] != check_char_val_one && mode[0] != check_char_val_two) || mode[1] != '\0')
     {
       throw std::invalid_argument("Invalid mode");
     }
@@ -140,7 +177,7 @@ int main(int argc, char **argv)
   catch (const std::invalid_argument &e)
   {
     std::cerr << "Invalid mode\n";
-    return 1;
+    return error_ret_one;
   }
   const char *const inputpath = argv[2];
   const char *const outputpath = argv[3];
@@ -155,7 +192,7 @@ int main(int argc, char **argv)
   catch (const std::invalid_argument &e)
   {
     std::cerr << "Input did not open\n";
-    return 1;
+    return error_ret_one;
   }
   try
   {
@@ -163,28 +200,22 @@ int main(int argc, char **argv)
     {
       throw std::invalid_argument("invalid row/col input");
     }
+    if (rows * cols > matrix_size)
+    {
+      throw std::invalid_argument("invalid row/col input");
+    }
   }
   catch (const std::invalid_argument &e)
   {
     std::cerr << "Invalid cow/rol input\n";
-    return 2;
+    return error_ret_two;
   }
-
-  if (mode[0] == '1')
+  if (mode[0] == check_char_val_one)
   {
-    int matrix[MATRIX_SIZE][MATRIX_SIZE];
+    int matrix[matrix_size];
     try
     {
-      for (size_t i = 0; i < rows; i++)
-      {
-        for (size_t j = 0; j < cols; j++)
-        {
-          if (!(input >> matrix[i][j]))
-          {
-            throw std::invalid_argument("invalid input into matrix");
-          }
-        }
-      }
+      stamboliyski::fillmatrixarray(matrix, input, rows, cols);
     }
     catch (const std::invalid_argument &e)
     {
@@ -203,46 +234,34 @@ int main(int argc, char **argv)
     catch (const std::invalid_argument &e)
     {
       std::cerr << "Output did not open";
-      return 1;
+      return error_ret_one;
     }
     output << stamboliyski::sedelementmodeone(rows, cols, matrix) << "\n";
-    output << stamboliyski::equalcolumnnumone(rows, cols, matrix);
+    output << stamboliyski::equalcolumnnumone(rows, cols, matrix) << "\n";
     output.close();
   }
-  if (mode[0] == '2')
+  if (mode[0] == check_char_val_two)
   {
-    int **const matrix = new int *[rows]();
+    int *matrix = nullptr;
     try
     {
-      for (size_t i = 0; i < rows; i++)
-      {
-        matrix[i] = new int[cols];
-      }
+      matrix = new int[rows * cols]();
     }
     catch (const std::bad_alloc &e)
     {
-      stamboliyski::matrixdeleter(matrix, rows);
+      delete[] matrix;
       std::cerr << "Bad alloc at matrix creation";
-      return 2;
+      return error_ret_two;
     }
     try
     {
-      for (size_t i = 0; i < rows; i++)
-      {
-        for (size_t j = 0; j < cols; j++)
-        {
-          if (!(input >> matrix[i][j]))
-          {
-            throw std::invalid_argument("invalid input into matrix");
-          }
-        }
-      }
+      stamboliyski::fillmatrix(matrix, input, rows, cols);
     }
     catch (const std::invalid_argument &e)
     {
-      stamboliyski::matrixdeleter(matrix, rows);
+      delete[] matrix;
       std::cerr << "Invalid input into matrix";
-      return 2;
+      return error_ret_two;
     }
     input.close();
     std::ofstream output(outputpath);
@@ -255,14 +274,14 @@ int main(int argc, char **argv)
     }
     catch (const std::invalid_argument &e)
     {
-      stamboliyski::matrixdeleter(matrix, rows);
+      delete[] matrix;
       std::cerr << "Output did not open";
-      return 1;
+      return error_ret_one;
     }
     output << stamboliyski::sedelementmodetwo(rows, cols, matrix) << "\n";
-    output << stamboliyski::equalcolumnnumtwo(rows, cols, matrix);
+    output << stamboliyski::equalcolumnnumtwo(rows, cols, matrix) << "\n";
     output.close();
-    stamboliyski::matrixdeleter(matrix, rows);
+    delete[] matrix;
   }
-  return 0;
+  return error_ret_zero;
 }
