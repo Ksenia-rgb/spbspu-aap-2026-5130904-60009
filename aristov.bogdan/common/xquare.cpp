@@ -50,3 +50,8 @@ namespace aristov
     diagonal_ *= coefficient;
   }
 }
+
+aristov::Shape* aristov::Xquare::clone() const
+{
+  return new Xquare(diagonal_, position_);
+}

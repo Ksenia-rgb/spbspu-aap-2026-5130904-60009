@@ -51,3 +51,8 @@ namespace aristov
     radius_ *= coefficient;
   }
 }
+
+aristov::Shape* aristov::Circle::clone() const
+{
+  return new Circle(radius_, position_);
+}

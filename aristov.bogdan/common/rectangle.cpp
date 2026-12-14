@@ -47,3 +47,8 @@ namespace aristov
     height_ *= coefficient;
   }
 }
+
+aristov::Shape* aristov::Rectangle::clone() const
+{
+  return new Rectangle(width_, height_, position_);
+}
