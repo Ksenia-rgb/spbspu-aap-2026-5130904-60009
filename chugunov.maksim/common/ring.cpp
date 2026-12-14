@@ -3,7 +3,7 @@
 
 namespace chugunov {
   namespace {
-    const double PI = 3.14159265358979323846;
+    const double PI = 3.14;
   }
 
   Ring::Ring(point_t pos, double outer, double inner):
@@ -12,7 +12,7 @@ namespace chugunov {
     inner_(inner)
   {
     if (inner <= 0.0 || outer <= inner) {
-      throw std::invalid_argument("need 0 < in < out");
+      throw std::invalid_argument("need 0 < inner < outer");
     }
   }
 
@@ -40,9 +40,14 @@ namespace chugunov {
   void Ring::scale(double k)
   {
     if (k <= 0.0) {
-      throw std::invalid_argument("scale need to be pos");
+      throw std::invalid_argument("scale must be pos");
     }
     outer_ *= k;
     inner_ *= k;
+  }
+
+  Shape *Ring::clone() const
+  {
+    return new Ring(*this);
   }
 }

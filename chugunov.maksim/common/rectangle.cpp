@@ -8,7 +8,7 @@ namespace chugunov {
     height_(height)
   {
     if (width <= 0.0 || height <= 0.0) {
-      throw std::invalid_argument("rectangle side need to be pos");
+      throw std::invalid_argument("sides must be pos");
     }
   }
 
@@ -36,9 +36,14 @@ namespace chugunov {
   void Rectangle::scale(double k)
   {
     if (k <= 0.0) {
-      throw std::invalid_argument("scale need to be pos");
+      throw std::invalid_argument("scale must be pos");
     }
     width_ *= k;
     height_ *= k;
+  }
+
+  Shape *Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 }
