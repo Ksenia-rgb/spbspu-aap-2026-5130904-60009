@@ -29,6 +29,10 @@ rectangle_t savkin::Concave::getFrameRect() const
 
   return {maxX - minX, maxY - minY, {minX + (maxX - minX) / 2.0, minY + (maxY - minY) / 2.0}};
 }
+savkin::Shape* savkin::Concave::duplicate() const
+{
+  return new Concave(*this);
+}
 
 void savkin::Concave::move(point_t pos)
 {

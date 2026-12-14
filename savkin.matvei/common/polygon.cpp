@@ -15,7 +15,19 @@ savkin::Polygon::Polygon(const point_t* points, size_t count):
     throw std::invalid_argument("Количество точек должно быть >= 3");
   }
 }
-
+savkin::Shape* savkin::Polygon::duplicate() const
+{
+  point_t* pointed = new point_t[count_];
+  if (pointed == nullptr)
+  {
+    throw std::invalid_argument("Массив точек - нулевой указатель");
+  }
+  for (size_t i = 0; i < count_; i++)
+  {
+    pointed[i] = points_[i];
+  }
+  return new Polygon(pointed, count_);
+}
 double savkin::Polygon::getArea() const
 {
   double area = 0;

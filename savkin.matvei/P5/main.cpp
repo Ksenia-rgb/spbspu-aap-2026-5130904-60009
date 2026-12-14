@@ -1,11 +1,15 @@
 #include <iostream>
 #include <limits>
 #include <stdexcept>
-#include "../common/rectangle.hpp"
-#include "../common/concave.hpp"
-#include "../common/polygon.hpp"
+#include "rectangle.hpp"
+#include "concave.hpp"
+#include "polygon.hpp"
 namespace savkin
 {
+
+  constexpr int success_code = 0;
+  constexpr int invalid_arg_code = 1;
+  constexpr int internal_error_code = 2;
   static void labRun(std::ostream& output)
   {
     Rectangle rectangle(4.0, 2.0, {1.0, 1.0});
@@ -61,7 +65,7 @@ int main()
   catch (const std::invalid_argument& error)
   {
     std::cerr << error.what();
-    return 1;
+    return savkin::invalid_arg_code;
   }
-  return 0;
+  return savkin::success_code;
 }
