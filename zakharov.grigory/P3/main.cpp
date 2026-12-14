@@ -7,8 +7,7 @@ namespace zakharov
 {
   const size_t MAX_FIXED = 10000;
 
-  // Читает размерности матрицы
-  bool readSize(std::istream & in, size_t & rows, size_t & cols)
+  bool readSize(std::istream &in, size_t &rows, size_t &cols)
   {
     int r = 0, c = 0;
     if (!(in >> r >> c) || r < 0 || c < 0)
@@ -20,8 +19,7 @@ namespace zakharov
     return true;
   }
 
-  // Читает count элементов в уже выделенный массив (стек или new[])
-  bool readElements(std::istream & in, int * data, size_t count)
+  bool readElements(std::istream &in, int *data, size_t count)
   {
     for (size_t i = 0; i < count; ++i)
     {
@@ -33,9 +31,7 @@ namespace zakharov
     return true;
   }
 
-  // Вариант 3 [CNT-LOC-MAX]: количество элементов, строго больших всех соседей (8 соседей),
-  // не лежащих на границе матрицы
-  size_t countLocalMax(const int * a, size_t rows, size_t cols)
+  size_t countLocalMax(const int *a, size_t rows, size_t cols)
   {
     size_t count = 0;
     if (rows < 3 || cols < 3)
@@ -68,9 +64,7 @@ namespace zakharov
     return count;
   }
 
-  // Вариант 19 [LWR-TRI-MTX]: является ли матрица нижней треугольной.
-  // Матрица обрезается до максимального квадрата (левый верхний угол)
-  bool isLowerTriangular(const int * a, size_t rows, size_t cols)
+  bool isLowerTriangular(const int *a, size_t rows, size_t cols)
   {
     size_t n = (rows < cols) ? rows : cols;
     if (n == 0)
@@ -90,15 +84,14 @@ namespace zakharov
     return true;
   }
 
-  // Общая обработка для обоих способов хранения
-  void process(const int * a, size_t rows, size_t cols, std::ostream & out)
+  void process(const int *a, size_t rows, size_t cols, std::ostream &out)
   {
     out << countLocalMax(a, rows, cols) << '\n';
     out << std::boolalpha << isLowerTriangular(a, rows, cols) << '\n';
   }
 }
 
-int main(int argc, char ** argv)
+int main(int argc, char **argv)
 {
   if (argc != 4)
   {
@@ -151,7 +144,7 @@ int main(int argc, char ** argv)
   }
   else
   {
-    int * data = nullptr;
+    int *data = nullptr;
     try
     {
       data = new int[count];
