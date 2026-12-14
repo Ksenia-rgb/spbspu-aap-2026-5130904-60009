@@ -1,12 +1,13 @@
 #ifndef ELLIPSE_HPP
 #define ELLIPSE_HPP
 
-#include "shape.hpp"
+#include <shape.hpp>
 
 class Ellipse final: public Shape
 {
 public:
   Ellipse(double radiusX, double radiusY, point_t center);
+  Ellipse* clone() const override;
   double getArea() const override;
   rectangle_t getFrameRect() const override;
   void move(point_t position) override;

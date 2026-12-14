@@ -1,4 +1,4 @@
-#include "concave.hpp"
+#include <concave.hpp>
 
 #include <algorithm>
 #include <cmath>
@@ -42,6 +42,11 @@ Concave::Concave(point_t first, point_t second, point_t third, point_t fourth):
       break;
     }
   }
+}
+
+Concave* Concave::clone() const
+{
+  return new Concave(*this);
 }
 
 double Concave::getArea() const

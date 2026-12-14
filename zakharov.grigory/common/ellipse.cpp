@@ -1,4 +1,4 @@
-#include "ellipse.hpp"
+#include <ellipse.hpp>
 
 #include <cmath>
 #include <stdexcept>
@@ -13,6 +13,11 @@ Ellipse::Ellipse(double radiusX, double radiusY, point_t center):
   {
     throw std::invalid_argument("Ellipse radii and center must be finite; radii must be positive");
   }
+}
+
+Ellipse* Ellipse::clone() const
+{
+  return new Ellipse(*this);
 }
 
 double Ellipse::getArea() const

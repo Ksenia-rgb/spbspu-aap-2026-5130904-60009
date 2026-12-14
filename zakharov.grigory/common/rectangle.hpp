@@ -1,12 +1,13 @@
 #ifndef RECTANGLE_HPP
 #define RECTANGLE_HPP
 
-#include "shape.hpp"
+#include <shape.hpp>
 
 class Rectangle final: public Shape
 {
 public:
   Rectangle(double width, double height, point_t center);
+  Rectangle* clone() const override;
   double getArea() const override;
   rectangle_t getFrameRect() const override;
   void move(point_t position) override;

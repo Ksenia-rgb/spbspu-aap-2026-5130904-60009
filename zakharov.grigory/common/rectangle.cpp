@@ -1,4 +1,4 @@
-#include "rectangle.hpp"
+#include <rectangle.hpp>
 
 #include <cmath>
 #include <stdexcept>
@@ -13,6 +13,11 @@ Rectangle::Rectangle(double width, double height, point_t center):
   {
     throw std::invalid_argument("Rectangle dimensions and center must be finite; dimensions must be positive");
   }
+}
+
+Rectangle* Rectangle::clone() const
+{
+  return new Rectangle(*this);
 }
 
 double Rectangle::getArea() const
