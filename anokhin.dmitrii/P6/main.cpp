@@ -16,7 +16,7 @@ namespace anokhin
     std::size_t n = 1;
     while (n < k && std::fabs(term) > err)
     {
-      term = -term * x * x / ((2.0 * static_cast<double>(n)) * (2.0 * static_cast<double>(n) + 1.0));
+      term = -term * x * x / ((2.0 * static_cast< double >(n)) * (2.0 * static_cast< double >(n) + 1.0));
       sum += term;
       ++n;
     }
