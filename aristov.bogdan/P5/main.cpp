@@ -1,6 +1,6 @@
-#include "rectangle.hpp"
-#include "xquare.hpp"
-#include "circle.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/xquare.hpp"
+#include "../common/circle.hpp"
 
 #include <algorithm>
 #include <array>
