@@ -45,4 +45,9 @@ namespace shulzhenko
     frame_.width *= factor;
     frame_.height *= factor;
   }
+
+  Shape *Ellipse::clone() const
+  {
+    return new Ellipse(*this);
+  }
 }

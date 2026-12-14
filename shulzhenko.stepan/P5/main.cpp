@@ -6,10 +6,15 @@
 #include "../common/concave.hpp"
 #include "../common/ellipse.hpp"
 #include "../common/rectangle.hpp"
+#include "../common/shape-utils.hpp"
 #include "../common/shape.hpp"
 
 namespace shulzhenko
 {
+  constexpr int invalid_input = 1;
+  constexpr int internal_error = 2;
+  constexpr const char *error_prefix = "Error: ";
+
   constexpr double rect1_width = 4.0;
   constexpr double rect1_height = 2.0;
   constexpr point_t rect1_center = {0.0, 0.0};
@@ -36,51 +41,10 @@ namespace shulzhenko
   constexpr point_t concave2_p3 = {6.0, 0.0};
   constexpr point_t concave2_p4 = {6.0, 4.0};
 
-  void printFrame(std::ostream &out, const rectangle_t &frame)
-  {
-    out << "frame: center (" << frame.pos.x << ", " << frame.pos.y << ")";
-    out << ", width " << frame.width << ", height " << frame.height;
-  }
-
   void printState(std::ostream &out, const char *label, const Shape &shape)
   {
     out << label << ":\n";
-    out << "  area: " << shape.getArea() << '\n';
-    out << "  ";
-    printFrame(out, shape.getFrameRect());
-    out << '\n';
-  }
-
-  void readParameters(std::istream &in, point_t &pivot, double &factor)
-  {
-    if (!(in >> pivot.x >> pivot.y >> factor))
-    {
-      throw std::invalid_argument("Expected 3 numbers: x, y, factor");
-    }
-
-    char extra = 0;
-    if (in >> extra)
-    {
-      throw std::invalid_argument("Unexpected characters after input");
-    }
-
-    if (factor <= 0.0)
-    {
-      throw std::invalid_argument("Scale factor must be positive");
-    }
-  }
-
-  void scaleShape(Shape &shape, const point_t &pivot, double factor)
-  {
-    const point_t before = shape.getFrameRect().pos;
-    shape.move(pivot);
-    const point_t after = shape.getFrameRect().pos;
-
-    const double dx = (before.x - after.x) * factor;
-    const double dy = (before.y - after.y) * factor;
-
-    shape.scale(factor);
-    shape.move(dx, dy);
+    printShape(out, shape);
   }
 
   int run()
@@ -101,7 +65,7 @@ namespace shulzhenko
     std::cout << '\n';
 
     point_t pivot = {0.0, 0.0};
-    double factor = 1.0;
+    double factor = 0.0;
     readParameters(std::cin, pivot, factor);
 
     scaleShape(rectangle1, pivot, factor);
@@ -128,9 +92,14 @@ int main()
   {
     return shulzhenko::run();
   }
+  catch (const std::invalid_argument &e)
+  {
+    std::cerr << shulzhenko::error_prefix << e.what() << '\n';
+    return shulzhenko::invalid_input;
+  }
   catch (const std::exception &e)
   {
-    std::cerr << "Error: " << e.what() << '\n';
-    return 1;
+    std::cerr << shulzhenko::error_prefix << e.what() << '\n';
+    return shulzhenko::internal_error;
   }
 }

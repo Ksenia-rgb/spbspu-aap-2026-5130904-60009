@@ -42,4 +42,9 @@ namespace shulzhenko
     frame_.width *= factor;
     frame_.height *= factor;
   }
+
+  Shape *Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
 }
