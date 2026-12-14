@@ -1,6 +1,7 @@
 #include <iostream>
 
-namespace zakharov {
+namespace zakharov 
+{
   struct SeqStats
   {
     size_t count = 0;
@@ -23,8 +24,7 @@ namespace zakharov {
         return true;
       }
       ++s.count;
-
-      // MON-INC
+      
       if (s.count > 1 && cur >= prev)
       {
         ++curInc;
