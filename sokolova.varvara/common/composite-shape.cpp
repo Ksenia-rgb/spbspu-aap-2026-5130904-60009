@@ -1,6 +1,5 @@
 #include "composite-shape.hpp"
 #include <stdexcept>
-#include <utility>
 
 sokolova::CompositeShape::CompositeShape(const CompositeShape &other)
 {
@@ -167,8 +166,13 @@ bool sokolova::CompositeShape::empty() const noexcept
 
 void sokolova::CompositeShape::swap(CompositeShape &other) noexcept
 {
-  std::swap(items_, other.items_);
-  std::swap(size_, other.size_);
+  Shape **const old_items = items_;
+  const std::size_t old_size = size_;
+
+  items_ = other.items_;
+  size_ = other.size_;
+  other.items_ = old_items;
+  other.size_ = old_size;
 }
 
 void sokolova::CompositeShape::checkIndex(std::size_t index) const
