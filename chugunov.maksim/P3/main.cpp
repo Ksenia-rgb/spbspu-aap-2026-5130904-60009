@@ -9,6 +9,7 @@ namespace chugunov {
   const char MODE_FIXED = '1';
   const char MODE_DYNAMIC = '2';
   const int ERROR_CODE = 1;
+  const int SUCCESSFULL_CODE = 0;
 
   size_t countNoEqual(const int *data, size_t rows, size_t cols)
   {
@@ -134,5 +135,5 @@ int main(int argc, char *const *argv)
     std::cerr << "invalid in/output\n";
     return chugunov::ERROR_CODE;
   }
-  return 0;
+  return SUCCESSFULL_CODE;
 }
