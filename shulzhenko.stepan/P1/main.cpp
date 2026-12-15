@@ -8,6 +8,7 @@ namespace shulzhenko
   constexpr int impossible_calculate = 2;
   constexpr int max_count = std::numeric_limits< int >::max();
 
+
   int laba()
   {
     int last = 0, cur = 0, next = 0;
@@ -49,6 +50,11 @@ namespace shulzhenko
         inq_seq += 1;
       }
     }
+
+
+    std::cout << inq_seq << std::endl;
+    std::cout << grt_lss << std::endl;
+    return 0;
 
     if (next != 0 || std::cin.fail())
     {
