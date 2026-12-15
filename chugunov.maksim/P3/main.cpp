@@ -135,5 +135,5 @@ int main(int argc, char *const *argv)
     std::cerr << "invalid in/output\n";
     return chugunov::ERROR_CODE;
   }
-  return SUCCESSFULL_CODE;
+  return chugunov::SUCCESSFULL_CODE;
 }
