@@ -125,7 +125,7 @@ int main(int argc, char **argv)
     std::cerr << "Invalid row/col input\n";
     return error_ret_one;
   }
-  if (rows == 0 || cols == 0)
+  if ((rows == 0 && cols > 0) || (rows > 0 && cols == 0))
   {
     std::cerr << "Invalid row/col input\n";
     return error_ret_one;
