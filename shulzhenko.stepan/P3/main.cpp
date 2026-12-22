@@ -117,6 +117,19 @@ namespace shulzhenko
     return min_sum;
   }
 
+  bool processMatrix(std::istream &input, std::ostream &output, int *matrix, std::size_t rows, std::size_t cols)
+  {
+    if (!readElements(input, matrix, rows * cols))
+    {
+      return false;
+    }
+
+    output << notSameElements(matrix, rows, cols) << '\n';
+    output << minSum(matrix, rows, cols) << '\n';
+
+    return output.good();
+  }
+
   bool run(std::istream &input, std::ostream &output, char mode)
   {
     std::size_t rows = 0;
@@ -128,8 +141,6 @@ namespace shulzhenko
     }
 
     const std::size_t total = rows * cols;
-    long long int result1 = 0;
-    long long int result2 = 0;
 
     if (mode == fixedMemory)
     {
@@ -140,43 +151,25 @@ namespace shulzhenko
 
       int matrix[max_size];
 
-      if (!readElements(input, matrix, total))
+      return processMatrix(input, output, matrix, rows, cols);
+    }
+
+    int *matrix = nullptr;
+
+    if (total > 0)
+    {
+      matrix = new int[total];
+
+      if (matrix == nullptr)
       {
         return false;
       }
-
-      result1 = notSameElements(matrix, rows, cols);
-      result2 = minSum(matrix, rows, cols);
-    }
-    else if (mode == dynamicMemory)
-    {
-      int *matrix = nullptr;
-
-      if (total > 0)
-      {
-        matrix = new int[total];
-
-        if (matrix == nullptr)
-        {
-          return false;
-        }
-
-        if (!readElements(input, matrix, total))
-        {
-          delete[] matrix;
-          return false;
-        }
-      }
-
-      result1 = notSameElements(matrix, rows, cols);
-      result2 = minSum(matrix, rows, cols);
-      delete[] matrix;
     }
 
-    output << result1 << '\n';
-    output << result2 << '\n';
+    const bool is_processed = processMatrix(input, output, matrix, rows, cols);
+    delete[] matrix;
 
-    return output.good();
+    return is_processed;
   }
 
   int laba(int argc, char **argv)
