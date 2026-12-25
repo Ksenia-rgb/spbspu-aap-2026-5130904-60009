@@ -63,7 +63,7 @@ int korchevskii::readLine(char** line) noexcept
     ++length;
   }
 
-  if (!std::cin && (std::cin.bad() || !std::cin.eof() || (length == 0))) {
+  if (!std::cin || length == 0) {
     std::free(buffer);
     return inputError;
   }
