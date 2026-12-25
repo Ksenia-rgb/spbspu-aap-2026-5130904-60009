@@ -2,80 +2,71 @@
 #include <fstream>
 #include <iostream>
 #include <limits>
+#include <new>
 
 namespace korchevskii {
-  const int maxFixedElements = 10000;
-  const int fixedArrayMode = 1;
-  const int dynamicArrayMode = 2;
+  constexpr std::size_t max_fixed_elements = 10000;
+  constexpr int fixed_array_mode = 1;
+  constexpr int dynamic_array_mode = 2;
+  constexpr int expected_args_count = 4;
+
+  namespace exit_code {
+    constexpr int success = 0;
+    constexpr int argument_error = 1;
+    constexpr int processing_error = 2;
+  }
 
   bool parseMode(const char* text, int& mode)
   {
     if ((text[0] == '1') && (text[1] == '\0')) {
-      mode = fixedArrayMode;
+      mode = fixed_array_mode;
       return true;
     }
     if ((text[0] == '2') && (text[1] == '\0')) {
-      mode = dynamicArrayMode;
+      mode = dynamic_array_mode;
       return true;
     }
     return false;
   }
 
-  bool pathsAreEqual(const char* firstPath, const char* secondPath)
+  bool readDimensions(std::istream& input, std::size_t& rows, std::size_t& columns, std::size_t& element_count)
   {
-    while ((*firstPath != '\0') && (*firstPath == *secondPath)) {
-      ++firstPath;
-      ++secondPath;
-    }
-    return *firstPath == *secondPath;
-  }
-
-  bool readDimensions(std::istream& input, std::size_t& rows, std::size_t& columns,
-      std::size_t& elementCount)
-  {
-    long long inputRows = 0;
-    long long inputColumns = 0;
-    if (!(input >> inputRows >> inputColumns)) {
+    long long input_rows = 0;
+    long long input_columns = 0;
+    if (!(input >> input_rows >> input_columns)) {
       return false;
     }
-    if ((inputRows < 0) || (inputColumns < 0)) {
+    if ((input_rows < 0) || (input_columns < 0)) {
       return false;
     }
-    if ((static_cast<unsigned long long>(inputRows) >
-        std::numeric_limits<std::size_t>::max()) ||
-        (static_cast<unsigned long long>(inputColumns) >
-        std::numeric_limits<std::size_t>::max())) {
+    if ((static_cast< unsigned long long >(input_rows) > std::numeric_limits< std::size_t >::max())
+        || (static_cast< unsigned long long >(input_columns) > std::numeric_limits< std::size_t >::max())) {
       return false;
     }
-    rows = static_cast<std::size_t>(inputRows);
-    columns = static_cast<std::size_t>(inputColumns);
+    rows = static_cast< std::size_t >(input_rows);
+    columns = static_cast< std::size_t >(input_columns);
     if ((rows == 0) != (columns == 0)) {
       return false;
     }
-    if ((columns != 0) &&
-        (rows > (std::numeric_limits<std::size_t>::max() / columns))) {
+    if ((columns != 0) && (rows > (std::numeric_limits< std::size_t >::max() / columns))) {
       return false;
     }
-    elementCount = rows * columns;
+    element_count = rows * columns;
     return true;
   }
 
-  bool readElements(std::istream& input, std::size_t rows, std::size_t columns,
-      int** matrix)
+  bool readElements(std::istream& input, int* values, std::size_t element_count)
   {
-    for (std::size_t row = 0; row < rows; ++row) {
-      for (std::size_t column = 0; column < columns; ++column) {
-        if (!(input >> matrix[row][column])) {
-          return false;
-        }
+    for (std::size_t i = 0; i < element_count; ++i) {
+      if (!(input >> values[i])) {
+        return false;
       }
     }
     input >> std::ws;
     return input.eof() && !input.bad();
   }
 
-  std::size_t countLocalMax(const int* const* values, std::size_t rows,
-      std::size_t columns)
+  std::size_t countLocalMax(const int* values, std::size_t rows, std::size_t columns)
   {
     std::size_t count = 0;
     if ((rows < 3) || (columns < 3)) {
@@ -83,23 +74,19 @@ namespace korchevskii {
     }
     for (std::size_t row = 1; row < (rows - 1); ++row) {
       for (std::size_t column = 1; column < (columns - 1); ++column) {
-        const int value = values[row][column];
-        bool isLocalMaximum = true;
-        for (int rowOffset = -1; rowOffset <= 1; ++rowOffset) {
-          for (int columnOffset = -1; columnOffset <= 1; ++columnOffset) {
-            if ((rowOffset == 0) && (columnOffset == 0)) {
+        const int value = values[row * columns + column];
+        bool is_local_maximum = true;
+        for (std::size_t neighbor_row = row - 1; neighbor_row <= row + 1; ++neighbor_row) {
+          for (std::size_t neighbor_column = column - 1; neighbor_column <= column + 1; ++neighbor_column) {
+            if ((neighbor_row == row) && (neighbor_column == column)) {
               continue;
             }
-            const std::size_t neighborRow = static_cast<std::size_t>(
-                static_cast<long long>(row) + rowOffset);
-            const std::size_t neighborColumn = static_cast<std::size_t>(
-                static_cast<long long>(column) + columnOffset);
-            if (value <= values[neighborRow][neighborColumn]) {
-              isLocalMaximum = false;
+            if (value <= values[neighbor_row * columns + neighbor_column]) {
+              is_local_maximum = false;
             }
           }
         }
-        if (isLocalMaximum) {
+        if (is_local_maximum) {
           ++count;
         }
       }
@@ -107,160 +94,128 @@ namespace korchevskii {
     return count;
   }
 
-  long long minSumOnMainDiagonals(const int* const* values, std::size_t rows,
-      std::size_t columns)
+  long long minSumOnMainDiagonals(const int* values, std::size_t rows, std::size_t columns)
   {
-    bool hasDiagonal = false;
-    long long minSum = 0;
-    for (std::size_t startColumn = 0; startColumn < columns; ++startColumn) {
+    bool has_diagonal = false;
+    long long min_sum = 0;
+    for (std::size_t start_column = 0; start_column < columns; ++start_column) {
       long long sum = 0;
       std::size_t row = 0;
-      std::size_t column = startColumn;
+      std::size_t column = start_column;
       while (row < rows) {
-        sum += values[row][column];
+        sum += values[row * columns + column];
         ++row;
         if (column == 0) {
           break;
         }
         --column;
       }
-      if ((!hasDiagonal) || (sum < minSum)) {
-        minSum = sum;
-        hasDiagonal = true;
+      if ((!has_diagonal) || (sum < min_sum)) {
+        min_sum = sum;
+        has_diagonal = true;
       }
     }
-    for (std::size_t startRow = 1; startRow < rows; ++startRow) {
+    for (std::size_t start_row = 1; start_row < rows; ++start_row) {
       long long sum = 0;
-      std::size_t row = startRow;
+      std::size_t row = start_row;
       std::size_t column = columns - 1;
       while (row < rows) {
-        sum += values[row][column];
+        sum += values[row * columns + column];
         ++row;
         if (column == 0) {
           break;
         }
         --column;
       }
-      if ((!hasDiagonal) || (sum < minSum)) {
-        minSum = sum;
-        hasDiagonal = true;
+      if ((!has_diagonal) || (sum < min_sum)) {
+        min_sum = sum;
+        has_diagonal = true;
       }
     }
-    return hasDiagonal ? minSum : 0;
+    return has_diagonal ? min_sum : 0;
   }
 
-  bool processMatrix(std::istream& input, std::ostream& output, std::size_t rows,
-      std::size_t columns, int** values)
+  bool processMatrix(
+      std::istream& input, int* values, std::size_t rows, std::size_t columns, std::size_t& count, long long& min_sum)
   {
-    if (!readElements(input, rows, columns, values)) {
+    if (!readElements(input, values, rows * columns)) {
       std::cerr << "Error: the input file does not contain a valid matrix.\n";
       return false;
     }
-    output << countLocalMax(values, rows, columns) << '\n';
-    output << minSumOnMainDiagonals(values, rows, columns) << '\n';
-    output.flush();
-    if (!output.good()) {
-      std::cerr << "Error: cannot write to the output file.\n";
-      return false;
-    }
+    count = countLocalMax(values, rows, columns);
+    min_sum = minSumOnMainDiagonals(values, rows, columns);
     return true;
   }
 
-  int** allocateMatrix(std::size_t rows, std::size_t columns,
-      std::size_t elementCount)
-  {
-    if (elementCount == 0) {
-      return nullptr;
-    }
-    const std::size_t maxSize = std::numeric_limits<std::size_t>::max();
-    if ((rows > (maxSize / sizeof(int*))) ||
-        (elementCount > (maxSize / sizeof(int)))) {
-      return nullptr;
-    }
-    int* elements = nullptr;
-    int** matrix = nullptr;
-    try {
-      elements = new int[elementCount];
-      matrix = new int*[rows];
-    } catch (...) {
-      delete[] matrix;
-      delete[] elements;
-      return nullptr;
-    }
-    for (std::size_t row = 0; row < rows; ++row) {
-      matrix[row] = elements + (row * columns);
-    }
-    return matrix;
-  }
-
-  void deleteValues(int** matrix)
-  {
-    if (matrix != nullptr) {
-      delete[] matrix[0];
-      delete[] matrix;
-    }
-  }
-
-  bool run(std::istream& input, std::ostream& output, int mode)
+  bool run(std::istream& input, int mode, std::size_t& count, long long& min_sum)
   {
     std::size_t rows = 0;
     std::size_t columns = 0;
-    std::size_t elementCount = 0;
-    if (!readDimensions(input, rows, columns, elementCount)) {
+    std::size_t element_count = 0;
+    if (!readDimensions(input, rows, columns, element_count)) {
       std::cerr << "Error: the input file does not contain valid dimensions.\n";
       return false;
     }
-    if ((mode == fixedArrayMode) &&
-        (elementCount > static_cast<std::size_t>(maxFixedElements))) {
-      std::cerr << "Error: a fixed array can contain at most 10000 elements.\n";
+    if (mode == fixed_array_mode) {
+      if (element_count > max_fixed_elements) {
+        std::cerr << "Error: a fixed array can contain at most " << max_fixed_elements << " elements.\n";
+        return false;
+      }
+      int elements[max_fixed_elements] = {};
+      return processMatrix(input, elements, rows, columns, count, min_sum);
+    }
+    if (element_count > std::numeric_limits< std::size_t >::max() / sizeof(int)) {
+      std::cerr << "Error: the matrix is too large.\n";
       return false;
     }
-    if (mode == fixedArrayMode) {
-      int elements[maxFixedElements] = {};
-      int* matrix[maxFixedElements] = {};
-      for (std::size_t row = 0; row < rows; ++row) {
-        matrix[row] = elements + (row * columns);
-      }
-      return processMatrix(input, output, rows, columns, matrix);
-    }
-    int** matrix = allocateMatrix(rows, columns, elementCount);
-    if ((elementCount != 0) && (matrix == nullptr)) {
+    int* elements = nullptr;
+    try {
+      elements = new int[element_count];
+    } catch (const std::bad_alloc&) {
       std::cerr << "Error: not enough memory to store the matrix.\n";
       return false;
     }
-    const bool result = processMatrix(input, output, rows, columns, matrix);
-    deleteValues(matrix);
+    const bool result = processMatrix(input, elements, rows, columns, count, min_sum);
+    delete[] elements;
     return result;
   }
 }
 
 int main(int argc, char* argv[])
 {
-  if (argc != 4) {
+  if (argc != korchevskii::expected_args_count) {
     std::cerr << "Error: expected a mode, an input file, and an output file.\n";
-    return 1;
+    return korchevskii::exit_code::argument_error;
   }
-  const char* modeText = argv[1];
-  const char* inputPath = argv[2];
-  const char* outputPath = argv[3];
-  if (korchevskii::pathsAreEqual(inputPath, outputPath)) {
-    std::cerr << "Error: input and output files must have different paths.\n";
-    return 1;
-  }
+  const char* const mode_text = argv[1];
+  const char* const input_path = argv[2];
+  const char* const output_path = argv[3];
   int mode = 0;
-  if (!korchevskii::parseMode(modeText, mode)) {
+  if (!korchevskii::parseMode(mode_text, mode)) {
     std::cerr << "Error: mode must be 1 (fixed array) or 2 (dynamic array).\n";
-    return 1;
+    return korchevskii::exit_code::argument_error;
   }
-  std::ifstream input{inputPath};
+  std::ifstream input{input_path};
   if (!input) {
     std::cerr << "Error: cannot open the input file.\n";
-    return 1;
+    return korchevskii::exit_code::argument_error;
   }
-  std::ofstream output{outputPath};
+  std::size_t count = 0;
+  long long min_sum = 0;
+  if (!korchevskii::run(input, mode, count, min_sum)) {
+    return korchevskii::exit_code::processing_error;
+  }
+  input.close();
+  std::ofstream output{output_path};
   if (!output) {
     std::cerr << "Error: cannot open the output file.\n";
-    return 1;
+    return korchevskii::exit_code::argument_error;
   }
-  return korchevskii::run(input, output, mode) ? 0 : 2;
+  output << count << '\n' << min_sum << '\n';
+  output.close();
+  if (!output) {
+    std::cerr << "Error: cannot write to the output file.\n";
+    return korchevskii::exit_code::processing_error;
+  }
+  return korchevskii::exit_code::success;
 }
