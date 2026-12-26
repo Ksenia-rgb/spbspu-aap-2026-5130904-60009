@@ -10,9 +10,26 @@ namespace savkin
   constexpr int success_code = 0;
   constexpr int invalid_arg_code = 1;
   constexpr int internal_error_code = 2;
+
+  void printShape(std::ostream& output, Shape& shape)
+  {
+    rectangle_t rect = shape.getFrameRect();
+    output << shape.getArea() << ' ';
+    output << rect.width << ' ' << rect.height << ' ';
+    output << rect.pos.x << ' ' << rect.pos.y << '\n';
+  }
+  void scaleShape(Shape& s, point_t m, double k)
+  {
+    rectangle_t frame = s.getFrameRect();
+    point_t c = frame.pos;
+    point_t newC = {m.x + k * (c.x - m.x), m.y + k * (c.y - m.y)};
+
+    s.move(newC);
+    s.scale(k);
+  }
   void labRun(std::ostream& output)
   {
-    const point_t* points = new point_t[4];
+    point_t* points = new point_t[4];
     points[0] = {0.0, 0.0};
     points[1] = {4.0, 0.0};
     points[2] = {4.0, 4.0};
@@ -51,22 +68,6 @@ namespace savkin
       delete[] points;
       throw e;
     }
-  }
-  void printShape(std::ostream& output, const Shape& shape)
-  {
-    rectangle_t rect = shape.getFrameRect();
-    output << shape.getArea() << ' ';
-    output << rect.width << ' ' << rect.height << ' ';
-    output << rect.pos.x << ' ' << rect.pos.y << '\n';
-  }
-  void scaleShape(Shape& s, point_t m, double k)
-  {
-    rectangle_t frame = s.getFrameRect();
-    point_t c = frame.pos;
-    point_t newC = {m.x + k * (c.x - m.x), m.y + k * (c.y - m.y)};
-
-    s.move(newC);
-    s.scale(k);
   }
 }
 

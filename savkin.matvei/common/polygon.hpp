@@ -18,8 +18,9 @@ namespace savkin
     Shape* duplicate() const override;
 
   private:
-    size_t count_;
+
     point_t* points_;
+    size_t count_;
     point_t getCenter() const;
   };
 }

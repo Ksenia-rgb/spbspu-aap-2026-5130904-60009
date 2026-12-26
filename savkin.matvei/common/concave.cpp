@@ -21,7 +21,7 @@ double savkin::Concave::getArea() const
   return std::abs(area) / 2.0;
 }
 
-savkin::rectangle_t savkin::Concave::getFrameRect() const
+savkin::rectangle_t savkin::Concave::getFrameRect() const noexcept
 {
   double minX = std::min(std::min(p1_.x, p2_.x), std::min(p3_.x, p4_.x));
   double maxX = std::max(std::max(p1_.x, p2_.x), std::max(p3_.x, p4_.x));
