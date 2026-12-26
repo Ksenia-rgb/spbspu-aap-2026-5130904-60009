@@ -24,7 +24,7 @@ namespace savkin
   }
   void scaleShapes(CompositeShape shapes, point_t m, double k)
   {
-    for (size_t i = 1; i < shapes.size(); i++)
+    for (size_t i = 0; i < shapes.size(); i++)
     {
       scaleShape(shapes.at(i), m, k);
     }
@@ -91,7 +91,7 @@ namespace savkin
       {
         throw std::invalid_argument("Неправильный коэффициент масштабирования");
       }
-      scaleShapes(shapes, m, k);
+      scaleShapes(composite, m, k);
       printCompositeShape(output, composite);
     }
     catch (const std::exception& e)
