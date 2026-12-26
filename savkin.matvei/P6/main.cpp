@@ -12,6 +12,16 @@ namespace savkin
   constexpr int success_code = 0;
   constexpr int invalid_arg_code = 1;
   constexpr int internal_error_code = 2;
+
+  void scaleShape(Shape& s, point_t m, double k)
+  {
+    rectangle_t frame = s.getFrameRect();
+    point_t c = frame.pos;
+    point_t newC = {m.x + k * (c.x - m.x), m.y + k * (c.y - m.y)};
+
+    s.move(newC);
+    s.scale(k);
+  }
   void scaleShapes(CompositeShape shapes, point_t m, double k)
   {
     for (size_t i = 1; i < shapes.size(); i++)
@@ -19,13 +29,22 @@ namespace savkin
       scaleShape(shapes.at(i), m, k);
     }
   }
+  void printShape(std::ostream& output, Shape& shape)
+  {
+    rectangle_t rect = shape.getFrameRect();
+
+    output << "Форма: ";
+    output << shape.getArea() << ' ';
+    output << rect.width << ' ' << rect.height << ' ';
+    output << rect.pos.x << ' ' << rect.pos.y << '\n';
+  }
   void printCompositeShape(std::ostream& output, CompositeShape shapes)
   {
     Shape& first = shapes.at(0);
     printShape(output, first);
     rectangle_t rect = first.getFrameRect();
     rect.height += rect.pos.y;
-    double area = shapes.getArea();
+    double area = shapes.at(0).getArea();
     for (size_t i = 1; i < shapes.size(); i++)
     {
       Shape& next = shapes.at(i);
@@ -41,24 +60,6 @@ namespace savkin
     output << area << ' ';
     output << rect.width - rect.pos.x << ' ' << rect.height - rect.pos.y << ' ';
     output << rect.pos.x << ' ' << rect.pos.y << '\n';
-  }
-  void printShape(std::ostream& output, Shape& shape)
-  {
-    rectangle_t rect = shape.getFrameRect();
-
-    output << "Форма: ";
-    output << shape.getArea() << ' ';
-    output << rect.width << ' ' << rect.height << ' ';
-    output << rect.pos.x << ' ' << rect.pos.y << '\n';
-  }
-  void scaleShape(Shape& s, point_t m, double k)
-  {
-    rectangle_t frame = s.getFrameRect();
-    point_t c = frame.pos;
-    point_t newC = {m.x + k * (c.x - m.x), m.y + k * (c.y - m.y)};
-
-    s.move(newC);
-    s.scale(k);
   }
   void labRun(std::ostream& output)
   {
@@ -90,7 +91,7 @@ namespace savkin
       {
         throw std::invalid_argument("Неправильный коэффициент масштабирования");
       }
-      scaleShapesAroundPoint(shapes, m, k);
+      scaleShapes(shapes, m, k);
       printCompositeShape(output, composite);
     }
     catch (const std::exception& e)
