@@ -95,7 +95,7 @@ void savkin::Polygon::scale(double factor)
   {
     throw std::invalid_argument("Фактор должен быть > 0");
   }
-  point_t c = getCenter();
+  point_t center = getCenter();
   for (size_t i = 0; i < count_; ++i)
   {
     points_[i].x = center.x + (points_[i].x - center.x) * factor;

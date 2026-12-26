@@ -1,6 +1,7 @@
 #ifndef CONCAVE_HPP
 #define CONCAVE_HPP
 
+#include <cstddef>
 #include "shape.hpp"
 namespace savkin
 {

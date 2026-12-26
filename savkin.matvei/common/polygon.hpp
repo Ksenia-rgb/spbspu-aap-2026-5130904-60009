@@ -18,7 +18,7 @@ namespace savkin
 
   private:
     size_t count_;
-    point_t* points_;
+    const point_t* points_;
     point_t getCenter() const;
   };
 }

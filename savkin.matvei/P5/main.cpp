@@ -10,7 +10,7 @@ namespace savkin
   constexpr int success_code = 0;
   constexpr int invalid_arg_code = 1;
   constexpr int internal_error_code = 2;
-  static void labRun(std::ostream& output)
+  void labRun(std::ostream& output)
   {
     Rectangle rectangle(4.0, 2.0, {1.0, 1.0});
     Concave conc({0.0, 0.0}, {4.0, 0.0}, {0.0, 4.0}, {1.0, 1.0});
@@ -38,14 +38,14 @@ namespace savkin
     printShape(output, conc);
     printShape(output, poly);
   }
-  static void printShape(std::ostream& output, const Shape shape)
+  void printShape(std::ostream& output, const Shape& shape)
   {
     rectangle_t rect = shape.getFrameRect();
     output << shape.getArea() << ' ';
     output << rect.width << ' ' << rect.height << ' ';
     output << rect.pos.x << ' ' << rect.pos.y << '\n';
   }
-  void scaleShape(Shape s, point_t m, double k)
+  void scaleShape(Shape& s, point_t m, double k)
   {
     rectangle_t frame = s.getFrameRect();
     point_t c = frame.pos;
@@ -55,7 +55,7 @@ namespace savkin
     s.scale(k);
   }
 }
-}
+
 int main()
 {
   try

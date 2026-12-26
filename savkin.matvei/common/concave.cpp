@@ -12,7 +12,8 @@ savkin::Concave::Concave(const point_t& p1, const point_t& p2, const point_t& p3
 double savkin::Concave::getArea() const
 {
   double area = 0;
-  for (int i = 0; i < 4; ++i)
+  point_t points[] = {p1_, p2_, p3_, p4_};
+  z for (int i = 0; i < 4; ++i)
   {
     int j = (i + 1) % 4;
     area += (points[i].x * points[j].y - points[j].x * points[i].y);
@@ -20,7 +21,7 @@ double savkin::Concave::getArea() const
   return std::abs(area) / 2.0;
 }
 
-rectangle_t savkin::Concave::getFrameRect() const
+savkin::rectangle_t savkin::Concave::getFrameRect() const
 {
   double minX = std::min({p1_.x, p2_.x, p3_.x, p4_.x});
   double maxX = std::max({p1_.x, p2_.x, p3_.x, p4_.x});
@@ -34,7 +35,7 @@ savkin::Shape* savkin::Concave::duplicate() const
   return new Concave(*this);
 }
 
-void savkin::Concave::move(point_t pos)
+void savkin::Concave::move(const point_t& pos)
 {
   move(pos.x - p4_.x, pos.y - p4_.y);
 }
