@@ -12,31 +12,45 @@ namespace savkin
   constexpr int internal_error_code = 2;
   void labRun(std::ostream& output)
   {
-    Rectangle rectangle(4.0, 2.0, {1.0, 1.0});
-    Concave conc({0.0, 0.0}, {4.0, 0.0}, {0.0, 4.0}, {1.0, 1.0});
-    Polygon poly({{0.0, 0.0}, {4.0, 0.0}, {4.0, 4.0}, {0.0, 4.0}});
-    printShape(output, rectangle);
-    printShape(output, conc);
-    printShape(output, poly);
-    double px, py, k;
-    output << "Введите точку относительно которой маштабирование: " << '\n';
-    if (!(std::cin >> px >> py))
+    const point_t* points = new point_t[4];
+    points[0] = {0.0, 0.0};
+    points[1] = {4.0, 0.0};
+    points[2] = {4.0, 4.0};
+    points[3] = {0.0, 4.0};
+    try
     {
-      throw std::invalid_argument("Неправильный ввод координат");
-    }
+      Rectangle rectangle(4.0, 2.0, {1.0, 1.0});
+      Concave conc({0.0, 0.0}, {4.0, 0.0}, {0.0, 4.0}, {1.0, 1.0});
+      Polygon poly(points, 4);
 
-    std::cout << "Введите коэффициент масштабирования: ";
-    if (!(std::cin >> k) || k < 0)
+      printShape(output, rectangle);
+      printShape(output, conc);
+      printShape(output, poly);
+      double px, py, k;
+      output << "Введите точку относительно которой маштабирование: " << '\n';
+      if (!(std::cin >> px >> py))
+      {
+        throw std::invalid_argument("Неправильный ввод координат");
+      }
+
+      std::cout << "Введите коэффициент масштабирования: ";
+      if (!(std::cin >> k) || k < 0)
+      {
+        throw std::invalid_argument("Неправильный коэффициент масштабирования");
+      }
+
+      scaleShape(rectangle, {px, py}, k);
+      scaleShape(conc, {px, py}, k);
+      scaleShape(poly, {px, py}, k);
+      printShape(output, rectangle);
+      printShape(output, conc);
+      printShape(output, poly);
+    }
+    catch (const std::exception& e)
     {
-      throw std::invalid_argument("Неправильный коэффициент масштабирования");
+      delete[] points;
+      throw e;
     }
-
-    scaleShape(rectangle, {px, py}, k);
-    scaleShape(conc, {px, py}, k);
-    scaleShape(poly, {px, py}, k);
-    printShape(output, rectangle);
-    printShape(output, conc);
-    printShape(output, poly);
   }
   void printShape(std::ostream& output, const Shape& shape)
   {

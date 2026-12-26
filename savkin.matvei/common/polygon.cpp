@@ -2,7 +2,7 @@
 #include <stdexcept>
 #include "polygon.hpp"
 
-savkin::Polygon::Polygon(const point_t* points, size_t count):
+savkin::Polygon::Polygon(point_t* points, size_t count):
   points_(points),
   count_(count)
 {

@@ -13,7 +13,7 @@ double savkin::Concave::getArea() const
 {
   double area = 0;
   point_t points[] = {p1_, p2_, p3_, p4_};
-  z for (int i = 0; i < 4; ++i)
+  for (int i = 0; i < 4; ++i)
   {
     int j = (i + 1) % 4;
     area += (points[i].x * points[j].y - points[j].x * points[i].y);
@@ -23,10 +23,10 @@ double savkin::Concave::getArea() const
 
 savkin::rectangle_t savkin::Concave::getFrameRect() const
 {
-  double minX = std::min({p1_.x, p2_.x, p3_.x, p4_.x});
-  double maxX = std::max({p1_.x, p2_.x, p3_.x, p4_.x});
-  double minY = std::min({p1_.y, p2_.y, p3_.y, p4_.y});
-  double maxY = std::max({p1_.y, p2_.y, p3_.y, p4_.y});
+  double minX = std::min(std::min(p1_.x, p2_.x), std::min(p3_.x, p4_.x));
+  double maxX = std::max(std::max(p1_.x, p2_.x), std::max(p3_.x, p4_.x));
+  double minY = std::min(std::min(p1_.y, p2_.y), std::min(p3_.y, p4_.y));
+  double maxY = std::max(std::max(p1_.y, p2_.y), std::max(p3_.y, p4_.y));
 
   return {maxX - minX, maxY - minY, {minX + (maxX - minX) / 2.0, minY + (maxY - minY) / 2.0}};
 }

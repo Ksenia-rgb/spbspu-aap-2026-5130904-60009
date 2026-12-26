@@ -14,7 +14,7 @@ namespace savkin
   constexpr int internal_error_code = 2;
   void labRun(std::ostream& output)
   {
-    const point_t* points = new point_t[4];
+    point_t* points = new point_t[4];
     points[0] = {0.0, 0.0};
     points[1] = {4.0, 0.0};
     points[2] = {4.0, 4.0};

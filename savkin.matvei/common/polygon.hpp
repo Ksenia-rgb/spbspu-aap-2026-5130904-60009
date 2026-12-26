@@ -1,13 +1,14 @@
 #ifndef POLYGON_HPP
 #define POLYGON_HPP
 
+#include <cstddef>
 #include "shape.hpp"
 namespace savkin
 {
   class Polygon final: public Shape
   {
   public:
-    Polygon(const point_t* points, size_t count);
+    Polygon(point_t* points, size_t count);
 
     double getArea() const override;
     rectangle_t getFrameRect() const noexcept override;
@@ -18,7 +19,7 @@ namespace savkin
 
   private:
     size_t count_;
-    const point_t* points_;
+    point_t* points_;
     point_t getCenter() const;
   };
 }
