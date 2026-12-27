@@ -18,16 +18,7 @@ savkin::Polygon::Polygon(point_t* points, size_t count):
 }
 savkin::Shape* savkin::Polygon::duplicate() const
 {
-  const point_t* pointed = new point_t[count_];
-  if (pointed == nullptr)
-  {
-    throw std::invalid_argument("Массив точек - нулевой указатель");
-  }
-  for (size_t i = 0; i < count_; i++)
-  {
-    pointed[i] = points_[i];
-  }
-  return new Polygon(pointed, count_);
+  return new Polygon(points_, count_);
 }
 double savkin::Polygon::getArea() const
 {
