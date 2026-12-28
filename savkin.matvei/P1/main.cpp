@@ -2,7 +2,6 @@
 #include <stdexcept>
 
 void parseIn();
-void cleanup();
 
 int main()
 {
