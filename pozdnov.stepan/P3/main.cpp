@@ -138,10 +138,10 @@ int main(int argc, char ** argv)
   }
   const size_t size = static_cast< size_t >(rows * cols);
 
-  int fixedSource[pozdnov::MAX_SIZE];
-  int fixedResult[pozdnov::MAX_SIZE];
-  int * source = fixedSource;
-  int * result = fixedResult;
+  int fixed_source[pozdnov::MAX_SIZE];
+  int fixed_result[pozdnov::MAX_SIZE];
+  int * source = fixed_source;
+  int * result = fixed_result;
   int * dynamic = nullptr;
 
   if (num[0] == '1')
