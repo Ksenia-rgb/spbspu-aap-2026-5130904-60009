@@ -17,7 +17,10 @@ double savkin::Rectangle::getArea() const
 {
   return width_ * height_;
 }
-
+savkin::Shape* savkin::Rectangle::duplicate() const
+{
+  return new Rectangle(*this);
+}
 savkin::rectangle_t savkin::Rectangle::getFrameRect() const noexcept
 {
   return {width_, height_, pos_};

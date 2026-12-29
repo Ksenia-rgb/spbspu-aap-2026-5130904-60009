@@ -1,6 +1,7 @@
 #ifndef CONCAVE_HPP
 #define CONCAVE_HPP
 
+#include <cstddef>
 #include "shape.hpp"
 namespace savkin
 {
@@ -14,6 +15,7 @@ namespace savkin
     void move(const point_t& pos) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
+    Shape* duplicate() const override;
 
   private:
     point_t p1_;

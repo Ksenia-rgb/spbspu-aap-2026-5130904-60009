@@ -1,7 +1,7 @@
 #include <cmath>
 #include <stdexcept>
 #include "concave.hpp"
-
+constexpr double con_magic_two = 2.0;
 savkin::Concave::Concave(const point_t& p1, const point_t& p2, const point_t& p3, const point_t& p4):
   p1_(p1),
   p2_(p2),
@@ -12,25 +12,31 @@ savkin::Concave::Concave(const point_t& p1, const point_t& p2, const point_t& p3
 double savkin::Concave::getArea() const
 {
   double area = 0;
+  const point_t points[] = {p1_, p2_, p3_, p4_};
   for (int i = 0; i < 4; ++i)
   {
-    int j = (i + 1) % 4;
+    const int j = (i + 1) % 4;
     area += (points[i].x * points[j].y - points[j].x * points[i].y);
   }
-  return std::abs(area) / 2.0;
+  return std::abs(area) / con_magic_two;
 }
 
-rectangle_t savkin::Concave::getFrameRect() const
+savkin::rectangle_t savkin::Concave::getFrameRect() const noexcept
 {
-  double minX = std::min({p1_.x, p2_.x, p3_.x, p4_.x});
-  double maxX = std::max({p1_.x, p2_.x, p3_.x, p4_.x});
-  double minY = std::min({p1_.y, p2_.y, p3_.y, p4_.y});
-  double maxY = std::max({p1_.y, p2_.y, p3_.y, p4_.y});
+  const double min_x = std::min(std::min(p1_.x, p2_.x), std::min(p3_.x, p4_.x));
+  const double max_x = std::max(std::max(p1_.x, p2_.x), std::max(p3_.x, p4_.x));
+  const double min_y = std::min(std::min(p1_.y, p2_.y), std::min(p3_.y, p4_.y));
+  const double max_y = std::max(std::max(p1_.y, p2_.y), std::max(p3_.y, p4_.y));
 
-  return {maxX - minX, maxY - minY, {minX + (maxX - minX) / 2.0, minY + (maxY - minY) / 2.0}};
+  return {
+      max_x - min_x, max_y - min_y, {min_x + (max_x - min_x) / con_magic_two, min_y + (max_y - min_y) / con_magic_two}};
+}
+savkin::Shape* savkin::Concave::duplicate() const
+{
+  return new Concave(*this);
 }
 
-void savkin::Concave::move(point_t pos)
+void savkin::Concave::move(const point_t& pos)
 {
   move(pos.x - p4_.x, pos.y - p4_.y);
 }
