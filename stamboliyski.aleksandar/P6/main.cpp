@@ -168,19 +168,19 @@ namespace stamboliyski
 int main()
 {
   size_t arr_size = 2;
-  CompositeShape **comp_shapes = nullptr;
+  stamboliyski::CompositeShape **comp_shapes = nullptr;
 
   try
   {
-    comp_shapes = new CompositeShape *[arr_size]
-    { new CompositeShape(), new CompositeShape() };
+    comp_shapes = new stamboliyski::CompositeShape *[arr_size]
+    { new stamboliyski::CompositeShape(), new stamboliyski::CompositeShape() };
 
-    comp_shapes[0]->append(Rectangle(5.0, 7.0, 3.0, 3.0));
-    comp_shapes[0]->append(Xquare(9.0, -4.0, 6.0));
-    comp_shapes[0]->preappend(Rubber(2.0, 5.0, 2.0, -5.0, 3.0, -6.0));
+    comp_shapes[0]->append(stamboliyski::Rectangle(5.0, 7.0, 3.0, 3.0));
+    comp_shapes[0]->append(stamboliyski::Xquare(9.0, -4.0, 6.0));
+    comp_shapes[0]->preappend(stamboliyski::Rubber(2.0, 5.0, 2.0, -5.0, 3.0, -6.0));
 
-    comp_shapes[1]->append(Rectangle(4.0, 2.0, 0.0, 0.0));
-    comp_shapes[1]->append(Xquare(3.0, 10.0, -2.0));
+    comp_shapes[1]->append(stamboliyski::Rectangle(4.0, 2.0, 0.0, 0.0));
+    comp_shapes[1]->append(stamboliyski::Xquare(3.0, 10.0, -2.0));
 
     std::cout << "before scaling\n";
     stamboliyski::printShapeInfo(comp_shapes, arr_size);
@@ -189,7 +189,7 @@ int main()
     std::cout << "big rectangle:\n";
     stamboliyski::rectanglePrinter(stamboliyski::borderRectAll(comp_shapes, arr_size));
 
-    point_t scale_point{0, 0};
+    stamboliyski::point_t scale_point{0, 0};
     double scale_coef = 1;
 
     std::cout << "\nEnter scale point (x y) and scale coefficient: ";
@@ -245,52 +245,4 @@ int main()
   delete[] comp_shapes;
 
   return 0;
-  /*
-  size_t arr_size = 3;
-  Shape **shapes = new Shape *[arr_size]
-  {
-    new Rectangle(5, 7, 3, 3),
-        new Xquare(9, -4, 6),
-        new Rubber(2, 5, 2, -5, 3, -6)
-  };
-  double scale_coef = 1;
-  point_t scale_point{0, 0};
-  stamboliyski::printShapeInfo(shapes, arr_size);
-  try
-  {
-    if (!(std::cin >> scale_point.x))
-    {
-      throw std::invalid_argument("Invalid argument in scale point x");
-    }
-    if (!(std::cin >> scale_point.y))
-    {
-      throw std::invalid_argument("Invalid argument in scale point y");
-    }
-    if (!(std::cin >> scale_coef))
-    {
-      throw std::invalid_argument("Invalid argument in scale coeficient");
-    }
-    if (scale_coef <= 0)
-    {
-      throw std::invalid_argument("Scale coef cannot be 0 or <0");
-    }
-  }
-  catch (const std::invalid_argument &e)
-  {
-    std::cerr << "Invalid arg: " << e.what() << '\n';
-    for (size_t i = 0; i < arr_size; ++i)
-    {
-      delete shapes[i];
-    }
-    delete[] shapes;
-    return 1;
-  }
-  stamboliyski::scaleAll(shapes, arr_size, scale_point, scale_coef);
-  stamboliyski::printShapeInfo(shapes, arr_size);
-  for (size_t i = 0; i < arr_size; ++i)
-  {
-    delete shapes[i];
-  }
-  delete[] shapes;
-  return 0;*/
 }

@@ -2,7 +2,7 @@
 
 #include <stdexcept>
 
-CompositeShape::CompositeShape(const CompositeShape &comp_shape)
+stamboliyski::CompositeShape::CompositeShape(const CompositeShape &comp_shape)
 {
   size_ = comp_shape.size_;
   if (comp_shape.size_ != 0)
@@ -18,7 +18,7 @@ CompositeShape::CompositeShape(const CompositeShape &comp_shape)
     shapes_ = nullptr;
   }
 }
-CompositeShape::CompositeShape(CompositeShape &&comp_shape) noexcept
+stamboliyski::CompositeShape::CompositeShape(CompositeShape &&comp_shape) noexcept
 {
   size_ = comp_shape.size_;
   if (comp_shape.size_ != 0)
@@ -32,11 +32,11 @@ CompositeShape::CompositeShape(CompositeShape &&comp_shape) noexcept
   comp_shape.shapes_ = nullptr;
   comp_shape.size_ = 0;
 }
-CompositeShape::~CompositeShape() noexcept
+stamboliyski::CompositeShape::~CompositeShape() noexcept
 {
   compShapeDeleter();
 }
-CompositeShape &CompositeShape::operator=(const CompositeShape &comp_shape)
+stamboliyski::CompositeShape &stamboliyski::CompositeShape::operator=(const CompositeShape &comp_shape)
 {
   if (this != &comp_shape)
   {
@@ -46,7 +46,7 @@ CompositeShape &CompositeShape::operator=(const CompositeShape &comp_shape)
   }
   return *this;
 }
-CompositeShape &CompositeShape::operator=(CompositeShape &&comp_shape) noexcept
+stamboliyski::CompositeShape &stamboliyski::CompositeShape::operator=(CompositeShape &&comp_shape) noexcept
 {
   if (this != &comp_shape)
   {
@@ -56,15 +56,15 @@ CompositeShape &CompositeShape::operator=(CompositeShape &&comp_shape) noexcept
   return *this;
 }
 
-void CompositeShape::preappend(const Shape &shape)
+void stamboliyski::CompositeShape::preappend(const Shape &shape)
 {
   add(0, shape);
 }
-void CompositeShape::append(const Shape &shape)
+void stamboliyski::CompositeShape::append(const Shape &shape)
 {
   add(size_, shape);
 }
-void CompositeShape::add(size_t index, const Shape &shape)
+void stamboliyski::CompositeShape::add(size_t index, const Shape &shape)
 {
   if (index < 0 || index > size_)
   {
@@ -78,23 +78,23 @@ void CompositeShape::add(size_t index, const Shape &shape)
   shapes_[index] = shape.clone();
   size_++;
 }
-Shape &CompositeShape::first()
+stamboliyski::Shape &stamboliyski::CompositeShape::first()
 {
   return at(0);
 }
-const Shape &CompositeShape::first() const
+const stamboliyski::Shape &stamboliyski::CompositeShape::first() const
 {
   return at(0);
 }
-Shape &CompositeShape::last()
+stamboliyski::Shape &stamboliyski::CompositeShape::last()
 {
   return at(size_ - 1);
 }
-const Shape &CompositeShape::last() const
+const stamboliyski::Shape &stamboliyski::CompositeShape::last() const
 {
   return at(size_ - 1);
 }
-Shape &CompositeShape::at(size_t index)
+stamboliyski::Shape &stamboliyski::CompositeShape::at(size_t index)
 {
   if (index < 0 || index > size_)
   {
@@ -102,7 +102,7 @@ Shape &CompositeShape::at(size_t index)
   }
   return get(index);
 }
-const Shape &CompositeShape::at(size_t index) const
+const stamboliyski::Shape &stamboliyski::CompositeShape::at(size_t index) const
 {
   if (index < 0 || index > size_)
   {
@@ -110,21 +110,21 @@ const Shape &CompositeShape::at(size_t index) const
   }
   return get(index);
 }
-Shape &CompositeShape::get(std::size_t index) noexcept
+stamboliyski::Shape &stamboliyski::CompositeShape::get(std::size_t index) noexcept
 {
   if (index >= 0 && index < size_)
   {
     return *shapes_[index];
   }
 }
-const Shape &CompositeShape::get(std::size_t index) const noexcept
+const stamboliyski::Shape &stamboliyski::CompositeShape::get(std::size_t index) const noexcept
 {
   if (index >= 0 && index < size_)
   {
     return *shapes_[index];
   }
 }
-void CompositeShape::remove(size_t index)
+void stamboliyski::CompositeShape::remove(size_t index)
 {
   size_t cycle_modifier = 0;
   Shape **temp_shapes = new Shape *[size_ - 1]();
@@ -141,21 +141,21 @@ void CompositeShape::remove(size_t index)
   shapes_ = temp_shapes;
   size_--;
 }
-void CompositeShape::dropFirst() noexcept
+void stamboliyski::CompositeShape::dropFirst() noexcept
 {
   if (!empty())
   {
     remove(0);
   }
 }
-void CompositeShape::dropLast() noexcept
+void stamboliyski::CompositeShape::dropLast() noexcept
 {
   if (!empty())
   {
     remove(size_ - 1);
   }
 }
-void CompositeShape::clear() noexcept
+void stamboliyski::CompositeShape::clear() noexcept
 {
   if (!empty())
   {
@@ -166,11 +166,11 @@ void CompositeShape::clear() noexcept
     }
   }
 }
-size_t CompositeShape::size() const noexcept
+size_t stamboliyski::CompositeShape::size() const noexcept
 {
   return size_;
 }
-bool CompositeShape::empty() const noexcept
+bool stamboliyski::CompositeShape::empty() const noexcept
 {
   if (size_ == 0)
   {
@@ -182,7 +182,7 @@ bool CompositeShape::empty() const noexcept
   }
 }
 
-void CompositeShape::reserve(size_t extra_size)
+void stamboliyski::CompositeShape::reserve(size_t extra_size)
 {
   Shape **temp_shapes = new Shape *[size_ + extra_size]();
   for (size_t i = 0; i < size_; i++)
@@ -193,7 +193,7 @@ void CompositeShape::reserve(size_t extra_size)
   shapes_ = temp_shapes;
 }
 
-void CompositeShape::compShapeDeleter() noexcept
+void stamboliyski::CompositeShape::compShapeDeleter() noexcept
 {
   for (size_t i = 0; i < size_; i++)
   {
@@ -203,7 +203,7 @@ void CompositeShape::compShapeDeleter() noexcept
   shapes_ = nullptr;
   size_ = 0;
 }
-void CompositeShape::swapper(CompositeShape &swap) noexcept
+void stamboliyski::CompositeShape::swapper(CompositeShape &swap) noexcept
 {
   shapes_ = swap.shapes_;
   size_ = swap.size_;
@@ -211,7 +211,7 @@ void CompositeShape::swapper(CompositeShape &swap) noexcept
   swap.size_ = 0;
 }
 
-Shape **CompositeShape::shapes() const noexcept
+stamboliyski::Shape **stamboliyski::CompositeShape::shapes() const noexcept
 {
   return shapes_;
 }

@@ -1,27 +1,27 @@
 #include "rectangle.hpp"
 #include <iostream>
 
-Rectangle::Rectangle(double width, double height, double posX, double posY)
+stamboliyski::Rectangle::Rectangle(double width, double height, double posX, double posY)
 {
   rectangle_.width = width;
   rectangle_.height = height;
   rectangle_.pos.x = posX;
   rectangle_.pos.y = posY;
 }
-Shape *Rectangle::clone() const
+stamboliyski::Shape *stamboliyski::Rectangle::clone() const
 {
   Rectangle *r = new Rectangle(*this);
   return r;
 }
-double Rectangle::getArea() const
+double stamboliyski::Rectangle::getArea() const
 {
   return rectangle_.width * rectangle_.height;
 }
-rectangle_t Rectangle::getFrameRect() const
+stamboliyski::rectangle_t stamboliyski::Rectangle::getFrameRect() const
 {
   return rectangle_;
 }
-void Rectangle::move(double x, double y, int mode)
+void stamboliyski::Rectangle::move(double x, double y, int mode)
 {
   if (mode == 0)
   {
@@ -34,7 +34,7 @@ void Rectangle::move(double x, double y, int mode)
     rectangle_.pos.y += y;
   }
 }
-void Rectangle::scale(double scale)
+void stamboliyski::Rectangle::scale(double scale)
 {
   if (scale > 0)
   {

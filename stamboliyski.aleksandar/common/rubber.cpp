@@ -4,7 +4,7 @@
 
 #define PI 3.14
 
-Rubber::Rubber(double in_c_rad, double out_c_rad, double in_c_pX, double in_c_pY, double out_c_pX, double out_c_pY)
+stamboliyski::Rubber::Rubber(double in_c_rad, double out_c_rad, double in_c_pX, double in_c_pY, double out_c_pX, double out_c_pY)
 {
   if (in_c_rad <= 0 || out_c_rad <= 0)
   {
@@ -24,22 +24,22 @@ Rubber::Rubber(double in_c_rad, double out_c_rad, double in_c_pX, double in_c_pY
   out_circ_posX_ = out_c_pX;
   out_circ_posY_ = out_c_pY;
 }
-Shape *Rubber::clone() const
+stamboliyski::Shape *stamboliyski::Rubber::clone() const
 {
   Rubber *r = new Rubber(*this);
   return r;
 }
-double Rubber::getArea() const
+double stamboliyski::Rubber::getArea() const
 {
   return PI * out_circ_rad_ * out_circ_rad_ - PI * inn_circ_rad_ * inn_circ_rad_;
 }
-rectangle_t Rubber::getFrameRect() const
+stamboliyski::rectangle_t stamboliyski::Rubber::getFrameRect() const
 {
   double rec_side = out_circ_rad_ * 2;
   rectangle_t rect = {rec_side, rec_side, {out_circ_posX_, out_circ_posY_}};
   return rect;
 }
-void Rubber::move(double x, double y, int mode)
+void stamboliyski::Rubber::move(double x, double y, int mode)
 {
   if (mode == 0)
   {
@@ -58,7 +58,7 @@ void Rubber::move(double x, double y, int mode)
     out_circ_posY_ += y;
   }
 }
-void Rubber::scale(double scale)
+void stamboliyski::Rubber::scale(double scale)
 {
   double in_out_posX_difference = out_circ_posX_ - inn_circ_posX_;
   double in_out_posY_difference = out_circ_posY_ - inn_circ_posY_;
