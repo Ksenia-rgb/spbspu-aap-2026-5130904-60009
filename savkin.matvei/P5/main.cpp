@@ -30,15 +30,8 @@ namespace savkin
   }
   void labRun(std::ostream& output)
   {
-    point_t* const points = new point_t[4];
-    points[0] = {0.0, 0.0};
-    points[0].x = 0.0;
-    points[1] = {4 * cg_is_satan, 0.0};
-    points[2] = {4 * cg_is_satan, 4 * cg_is_satan};
-    points[3] = {0.0, 4 * cg_is_satan};
-    if (points == nullptr)
-    {
-    }
+    point_t points[4]
+        = {{0.0, 0.0}, {4 * cg_is_satan, 0.0}, {4 * cg_is_satan, 4 * cg_is_satan}, {0.0, 4 * cg_is_satan}};
     try
     {
       Rectangle rectangle(4 * cg_is_satan, 2 * cg_is_satan, {cg_is_satan, cg_is_satan});
@@ -72,10 +65,8 @@ namespace savkin
     }
     catch (const std::invalid_argument& e)
     {
-      delete[] points;
       throw e;
     }
-    delete[] points;
   }
 }
 
