@@ -104,21 +104,57 @@ namespace pozdnov
       to[i] = from[i];
     }
   }
+
+  const int SUCCESS_CODE = 0;
+  const int ARGUMENTS_ERROR_CODE = 1;
+  const int DATA_ERROR_CODE = 2;
+  const int ARGUMENTS_COUNT = 4;
+  const char FIXED_MODE = '1';
+  const char DYNAMIC_MODE = '2';
+  const long long MAX_ELEMENTS = 100000000;
+
+  int process(std::istream & input, const char * output_name, int * source, int * result, size_t rows, size_t cols)
+  {
+    const size_t size = rows * cols;
+    if (!readElements(input, source, size))
+    {
+      std::cerr << "Cannot read matrix elements\n";
+      return DATA_ERROR_CODE;
+    }
+
+    std::ofstream output(output_name);
+    if (!output)
+    {
+      std::cerr << "Cannot open output file\n";
+      return DATA_ERROR_CODE;
+    }
+
+    copy(source, result, size);
+    leftBottomClockwise(result, rows, cols);
+    writeMatrix(output, result, rows, cols);
+
+    copy(source, result, size);
+    leftTopCounter(result, rows, cols);
+    writeMatrix(output, result, rows, cols);
+
+    return SUCCESS_CODE;
+  }
 }
 
 int main(int argc, char ** argv)
 {
-  if (argc != 4)
+  if (argc != pozdnov::ARGUMENTS_COUNT)
   {
     std::cerr << "Wrong number of arguments\n";
-    return 1;
+    return pozdnov::ARGUMENTS_ERROR_CODE;
   }
 
   const char * const num = argv[1];
-  if ((num[0] != '1' && num[0] != '2') || num[1] != '\0')
+  const bool is_known_mode = num[0] == pozdnov::FIXED_MODE || num[0] == pozdnov::DYNAMIC_MODE;
+  if (!is_known_mode || num[1] != '\0')
   {
     std::cerr << "First parameter must be 1 or 2\n";
-    return 1;
+    return pozdnov::ARGUMENTS_ERROR_CODE;
   }
 
   std::ifstream input(argv[2]);
@@ -127,68 +163,40 @@ int main(int argc, char ** argv)
   if (!(input >> rows >> cols) || rows < 0 || cols < 0)
   {
     std::cerr << "Cannot read matrix size\n";
-    return 2;
+    return pozdnov::DATA_ERROR_CODE;
   }
 
-  const long long limit = 100000000;
+  const long long limit = pozdnov::MAX_ELEMENTS;
   if (rows > limit || cols > limit || (cols != 0 && rows > limit / cols))
   {
     std::cerr << "Matrix is too big\n";
-    return 2;
+    return pozdnov::DATA_ERROR_CODE;
   }
   const size_t size = static_cast< size_t >(rows * cols);
 
-  int fixed_source[pozdnov::MAX_SIZE];
-  int fixed_result[pozdnov::MAX_SIZE];
-  int * source = fixed_source;
-  int * result = fixed_result;
-  int * dynamic = nullptr;
-
-  if (num[0] == '1')
+  if (num[0] == pozdnov::FIXED_MODE)
   {
     if (size > pozdnov::MAX_SIZE)
     {
       std::cerr << "Matrix is too big\n";
-      return 2;
+      return pozdnov::DATA_ERROR_CODE;
     }
+    int source[pozdnov::MAX_SIZE];
+    int result[pozdnov::MAX_SIZE];
+    return pozdnov::process(input, argv[3], source, result, rows, cols);
   }
-  else
+
+  int * dynamic = nullptr;
+  try
   {
-    try
-    {
-      dynamic = new int[2 * size];
-    }
-    catch (...)
-    {
-      std::cerr << "Not enough memory\n";
-      return 2;
-    }
-    source = dynamic;
-    result = dynamic + size;
+    dynamic = new int[2 * size];
   }
-
-  if (!pozdnov::readElements(input, source, size))
+  catch (...)
   {
-    std::cerr << "Cannot read matrix elements\n";
-    delete[] dynamic;
-    return 2;
+    std::cerr << "Not enough memory\n";
+    return pozdnov::DATA_ERROR_CODE;
   }
-
-  std::ofstream output(argv[3]);
-  if (!output)
-  {
-    std::cerr << "Cannot open output file\n";
-    delete[] dynamic;
-    return 2;
-  }
-
-  pozdnov::copy(source, result, size);
-  pozdnov::leftBottomClockwise(result, rows, cols);
-  pozdnov::writeMatrix(output, result, rows, cols);
-
-  pozdnov::copy(source, result, size);
-  pozdnov::leftTopCounter(result, rows, cols);
-  pozdnov::writeMatrix(output, result, rows, cols);
-
+  const int code = pozdnov::process(input, argv[3], dynamic, dynamic + size, rows, cols);
   delete[] dynamic;
+  return code;
 }
