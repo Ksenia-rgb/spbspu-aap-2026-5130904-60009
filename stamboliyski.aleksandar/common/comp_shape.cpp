@@ -96,7 +96,7 @@ const stamboliyski::Shape &stamboliyski::CompositeShape::last() const
 }
 stamboliyski::Shape &stamboliyski::CompositeShape::at(size_t index)
 {
-  if (index < 0 || index > size_)
+  if (index > size_)
   {
     throw std::invalid_argument("invalid index");
   }
@@ -104,7 +104,7 @@ stamboliyski::Shape &stamboliyski::CompositeShape::at(size_t index)
 }
 const stamboliyski::Shape &stamboliyski::CompositeShape::at(size_t index) const
 {
-  if (index < 0 || index > size_)
+  if (index > size_)
   {
     throw std::invalid_argument("invalid index");
   }
@@ -112,14 +112,14 @@ const stamboliyski::Shape &stamboliyski::CompositeShape::at(size_t index) const
 }
 stamboliyski::Shape &stamboliyski::CompositeShape::get(std::size_t index) noexcept
 {
-  if (index >= 0 && index < size_)
+  if (index < size_)
   {
     return *shapes_[index];
   }
 }
 const stamboliyski::Shape &stamboliyski::CompositeShape::get(std::size_t index) const noexcept
 {
-  if (index >= 0 && index < size_)
+  if (index < size_)
   {
     return *shapes_[index];
   }
