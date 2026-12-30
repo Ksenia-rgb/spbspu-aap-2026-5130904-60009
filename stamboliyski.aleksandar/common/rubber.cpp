@@ -22,6 +22,11 @@ stamboliyski::Rubber::Rubber(double ic_rad, double oc_rad, double ic_px, double 
   out_circ_posx_ = oc_px;
   out_circ_posy_ = oc_py;
 }
+stamboliyski::Shape *stamboliyski::Rubber::clone() const
+{
+  Rubber *r = new Rubber(*this);
+  return r;
+}
 double stamboliyski::Rubber::getArea() const
 {
   return pi * out_circ_rad_ * out_circ_rad_ - pi * inn_circ_rad_ * inn_circ_rad_;

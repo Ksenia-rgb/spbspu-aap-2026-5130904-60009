@@ -14,6 +14,7 @@ namespace stamboliyski
   public:
     explicit Rectangle(double width, double height, double pos_x, double pos_y);
     ~Rectangle() override = default;
+    Shape *clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(double x, double y, int mode) override;

@@ -7,6 +7,11 @@ stamboliyski::Xquare::Xquare(double side, double pos_x, double pos_y)
   pos_x_ = pos_x;
   pos_y_ = pos_y;
 }
+stamboliyski::Shape *stamboliyski::Xquare::clone() const
+{
+  Xquare *x = new Xquare(*this);
+  return x;
+}
 double stamboliyski::Xquare::getArea() const
 {
   return side_ * side_;

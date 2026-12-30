@@ -15,6 +15,7 @@ namespace stamboliyski
   public:
     explicit Xquare(double side, double pos_x, double pos_y);
     ~Xquare() override = default;
+    Shape *clone() const;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(double x, double y, int mode) override;
