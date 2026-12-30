@@ -6,6 +6,8 @@
 namespace vezovsky
 {
 
+  const double pi = std::acos(-1.0);
+
   Circle::Circle(point_t pos, double radius):
     pos_(pos),
     radius_(radius)
@@ -16,9 +18,14 @@ namespace vezovsky
     }
   }
 
+  Shape* Circle::clone() const
+  {
+    return new Circle(*this);
+  }
+
   double Circle::getArea() const
   {
-    return M_PI * radius_ * radius_;
+    return pi * radius_ * radius_;
   }
 
   rectangle_t Circle::getFrameRect() const
