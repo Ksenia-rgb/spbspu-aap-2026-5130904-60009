@@ -1,4 +1,5 @@
 #include <iostream>
+#include <limits>
 
 namespace zakharov
 {
@@ -22,6 +23,10 @@ namespace zakharov
       if (cur == 0)
       {
         return true;
+      }
+      if (s.count == std::numeric_limits< size_t >::max())
+      {
+        return false;
       }
       ++s.count;
 
