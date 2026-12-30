@@ -18,16 +18,8 @@ namespace zakharov
   {
     int prev_prev = 0, prev = 0, cur = 0;
     size_t cur_inc = 0;
-    while (true)
+    while ((in >> cur) && cur != 0)
     {
-      if (!(in >> cur))
-      {
-        return false;
-      }
-      if (cur == 0)
-      {
-        return true;
-      }
       if (s.count == std::numeric_limits< size_t >::max())
       {
         return false;
@@ -54,6 +46,7 @@ namespace zakharov
       prev_prev = prev;
       prev = cur;
     }
+    return !in.fail();
   }
 }
 
