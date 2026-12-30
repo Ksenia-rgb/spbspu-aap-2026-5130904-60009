@@ -145,7 +145,7 @@ namespace stamboliyski
     }
   }
 
-  void scaleAll(Shape **shapes, size_t arr_size, point_t scale_point, double scale_coef)
+  void scaleAll(Shape **shapes, size_t arr_size, point_t scale_p, double scale_coef)
   {
 
     for (size_t i = 0; i < arr_size; i++)
@@ -153,7 +153,7 @@ namespace stamboliyski
       shapes[i]->scale(scale_coef);
       double x = shapes[i]->getFrameRect().pos.x;
       double y = shapes[i]->getFrameRect().pos.y;
-      shapes[i]->move(scale_point.x + scale_coef * (x - scale_point.x), scale_point.y + scale_coef * (y - scale_point.y), 0);
+      shapes[i]->move(scale_p.x + scale_coef * (x - scale_p.x), scale_p.y + scale_coef * (y - scale_p.y), 0);
     }
   }
   void scaleAll(CompositeShape **comp_shape, size_t arr_size, point_t scale_point, double scale_coef)
@@ -167,13 +167,18 @@ namespace stamboliyski
 
 int main()
 {
+  const int err_one = 1;
+  const int err_two = 2;
   size_t arr_size = 2;
   stamboliyski::CompositeShape **comp_shapes = nullptr;
 
   try
   {
     comp_shapes = new stamboliyski::CompositeShape *[arr_size]
-    { new stamboliyski::CompositeShape(), new stamboliyski::CompositeShape() };
+    {
+      new stamboliyski::CompositeShape(),
+          new stamboliyski::CompositeShape()
+    };
 
     comp_shapes[0]->append(stamboliyski::Rectangle(5.0, 7.0, 3.0, 3.0));
     comp_shapes[0]->append(stamboliyski::Xquare(9.0, -4.0, 6.0));
@@ -184,8 +189,8 @@ int main()
 
     std::cout << "before scaling\n";
     stamboliyski::printShapeInfo(comp_shapes, arr_size);
-    std::cout << "area of all Comp_Shapes: "
-              << stamboliyski::figureSumArea(comp_shapes, arr_size) << "\n";
+    std::cout << "area of all Comp_Shapes: ";
+    std::cout << stamboliyski::figureSumArea(comp_shapes, arr_size) << "\n";
     std::cout << "big rectangle:\n";
     stamboliyski::rectanglePrinter(stamboliyski::borderRectAll(comp_shapes, arr_size));
 
@@ -206,8 +211,8 @@ int main()
 
     std::cout << "\nafter scaling\n";
     stamboliyski::printShapeInfo(comp_shapes, arr_size);
-    std::cout << "area of all Comp_Shapes: "
-              << stamboliyski::figureSumArea(comp_shapes, arr_size) << "\n";
+    std::cout << "area of all Comp_Shapes: ";
+    std::cout << stamboliyski::figureSumArea(comp_shapes, arr_size) << "\n";
     std::cout << "Big rectangle:\n";
     stamboliyski::rectanglePrinter(stamboliyski::borderRectAll(comp_shapes, arr_size));
   }
@@ -222,7 +227,7 @@ int main()
       }
       delete[] comp_shapes;
     }
-    return 1;
+    return err_one;
   }
   catch (const std::bad_alloc &e)
   {
@@ -235,7 +240,7 @@ int main()
       }
       delete[] comp_shapes;
     }
-    return 2;
+    return err_two;
   }
 
   for (size_t i = 0; i < arr_size; ++i)

@@ -24,7 +24,7 @@ stamboliyski::Rubber::Rubber(double ic_rad, double oc_rad, double ic_px, double 
 }
 stamboliyski::Shape *stamboliyski::Rubber::clone() const
 {
-  Rubber *r = new Rubber(*this);
+  Rubber *const r = new Rubber(*this);
   return r;
 }
 double stamboliyski::Rubber::getArea() const
