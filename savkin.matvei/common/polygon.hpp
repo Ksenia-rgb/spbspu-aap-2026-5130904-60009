@@ -16,9 +16,7 @@ namespace savkin
     void move(double dx, double dy) override;
     void scale(double factor) override;
     Shape* duplicate() const override;
-
   private:
-
     point_t* points_;
     size_t count_;
     point_t getCenter() const;
