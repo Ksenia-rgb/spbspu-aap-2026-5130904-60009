@@ -12,10 +12,10 @@ namespace stamboliyski
 {
   void rectanglePrinter(rectangle_t r)
   {
-    std::cout << "rectangle height : " << r.height << "\n"
-              << "rectangle width : " << r.width << "\n"
-              << "rectangle pos x : " << r.pos.x << "\n"
-              << "rectangle pos y : " << r.pos.y << "\n";
+    std::cout << "rectangle height : " << r.height << "\n";
+    std::cout << "rectangle width : " << r.width << "\n";
+    std::cout << "rectangle pos x : " << r.pos.x << "\n";
+    std::cout << "rectangle pos y : " << r.pos.y << "\n";
   }
 
   double figureArea(const Shape *shape)
@@ -91,7 +91,7 @@ namespace stamboliyski
     return borderRectAll(comp_shape.shapes(), comp_shape.size());
   }
 
-    rectangle_t borderRectAll(CompositeShape **comp_shape, size_t arr_size)
+  rectangle_t borderRectAll(CompositeShape **comp_shape, size_t arr_size)
   {
     rectangle_t f_r = borderRect(*comp_shape[0]);
     point_t top{f_r.pos.x, f_r.pos.y + f_r.height / 2};
@@ -126,8 +126,8 @@ namespace stamboliyski
   {
     for (size_t i = 0; i < arr_size; i++)
     {
-      std::cout << "Shape " << i + 1 << " / " << arr_size << " :\n"
-                << "Shape area" << figureArea(shapes[i]) << "\n";
+      std::cout << "Shape " << i + 1 << " / " << arr_size << " :\n";
+      std::cout << "Shape area" << figureArea(shapes[i]) << "\n";
       rectanglePrinter(borderRect(shapes[i]));
     }
     std::cout << "Area of all shapes in collection : " << figureSumArea(shapes, arr_size) << "\n";
@@ -138,9 +138,9 @@ namespace stamboliyski
     std::cout << "Printing composite shapes and their subshapes\n";
     for (size_t i = 0; i < arr_size; i++)
     {
-      std::cout << "Composite_Shape " << i + 1 << " / " << arr_size << " :\n"
-                << "Size : " << comp_shape[i]->size() << "\n"
-                << "Shapes contained:\n";
+      std::cout << "Composite_Shape " << i + 1 << " / " << arr_size << " :\n";
+      std::cout << "Size : " << comp_shape[i]->size() << "\n";
+      std::cout << "Shapes contained:\n";
       printShapeInfo(comp_shape[i]->shapes(), comp_shape[i]->size());
     }
   }
