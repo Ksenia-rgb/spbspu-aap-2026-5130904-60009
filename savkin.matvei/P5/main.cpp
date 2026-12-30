@@ -30,7 +30,7 @@ namespace savkin
   }
   void labRun(std::ostream& output)
   {
-    point_t const* points = new point_t[4];
+    const point_t* points = new point_t[4];
     points[0] = {0.0, 0.0};
     points[1] = {4 * cg_is_satan, 0.0};
     points[2] = {4 * cg_is_satan, 4 * cg_is_satan};
