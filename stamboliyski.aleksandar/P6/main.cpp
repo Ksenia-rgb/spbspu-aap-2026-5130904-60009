@@ -1,12 +1,12 @@
 #include <iostream>
 #include <stdexcept>
 
-#include <base_types.hpp>
-#include <comp_shape.hpp>
-#include <rectangle.hpp>
-#include <rubber.hpp>
-#include <shape.hpp>
-#include <xquare.hpp>
+#include "../common/base_types.hpp"
+#include "../common/comp_shape.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/rubber.hpp"
+#include "../common/shape.hpp"
+#include "../common/xquare.hpp"
 
 namespace stamboliyski
 {
@@ -177,7 +177,7 @@ int main()
     comp_shapes = new stamboliyski::CompositeShape *[arr_size]
     {
       new stamboliyski::CompositeShape(),
-          new stamboliyski::CompositeShape()
+      new stamboliyski::CompositeShape()
     };
 
     comp_shapes[0]->append(stamboliyski::Rectangle(5.0, 7.0, 3.0, 3.0));

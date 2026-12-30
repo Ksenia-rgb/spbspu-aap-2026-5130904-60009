@@ -10,7 +10,7 @@ stamboliyski::Rectangle::Rectangle(double width, double height, double pos_x, do
 }
 stamboliyski::Shape *stamboliyski::Rectangle::clone() const
 {
-  Rectangle *r = new Rectangle(*this);
+  Rectangle *const r = new Rectangle(*this);
   return r;
 }
 double stamboliyski::Rectangle::getArea() const
