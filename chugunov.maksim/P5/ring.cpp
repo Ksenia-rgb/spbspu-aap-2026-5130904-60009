@@ -3,7 +3,8 @@
 
 namespace chugunov {
   namespace {
-    const double PI = 3.14159265358979323846;
+    constexpr double PI = 3.14;
+    constexpr double DIAMETER_FACTOR = 2.0;
   }
 
   Ring::Ring(point_t pos, double outer, double inner):
@@ -23,7 +24,7 @@ namespace chugunov {
 
   rectangle_t Ring::getFrameRect() const
   {
-    return {2.0 * outer_, 2.0 * outer_, pos_};
+    return {DIAMETER_FACTOR * outer_, DIAMETER_FACTOR * outer_, pos_};
   }
 
   void Ring::move(point_t p)

@@ -3,7 +3,8 @@
 
 namespace chugunov {
   namespace {
-    const double PI = 3.14159265358979323846;
+    constexpr double PI = 3.14;
+    constexpr double DIAMETER_FACTOR = 2.0;
   }
 
   Bubble::Bubble(point_t circle, double radius, point_t pos):
@@ -31,7 +32,7 @@ namespace chugunov {
 
   rectangle_t Bubble::getFrameRect() const
   {
-    return {2.0 * radius_, 2.0 * radius_, circle_};
+    return {DIAMETER_FACTOR * radius_, DIAMETER_FACTOR * radius_, circle_};
   }
 
   void Bubble::move(point_t p)
