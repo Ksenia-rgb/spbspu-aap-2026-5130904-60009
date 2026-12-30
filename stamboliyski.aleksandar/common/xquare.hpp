@@ -9,11 +9,11 @@ namespace stamboliyski
   {
   private:
     double side_;
-    double posX_;
-    double posY_;
+    double pos_x_;
+    double pos_y_;
 
   public:
-    explicit Xquare(double side, double posX, double posY);
+    explicit Xquare(double side, double pos_x, double pos_y);
     ~Xquare() override = default;
     Shape *clone() const;
     double getArea() const override;

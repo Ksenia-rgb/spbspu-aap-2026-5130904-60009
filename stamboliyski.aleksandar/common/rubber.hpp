@@ -2,6 +2,7 @@
 #define RUBBER_HPP
 
 #include "shape.hpp"
+
 namespace stamboliyski
 {
   class Rubber: public Shape
@@ -9,13 +10,14 @@ namespace stamboliyski
   private:
     double inn_circ_rad_;
     double out_circ_rad_;
-    double inn_circ_posX_;
-    double inn_circ_posY_;
-    double out_circ_posX_;
-    double out_circ_posY_;
+    double inn_circ_posx_;
+    double inn_circ_posy_;
+    double out_circ_posx_;
+    double out_circ_posy_;
+    static constexpr double pi = 3.1415;
 
   public:
-    explicit Rubber(double in_c_rad, double out_c_rad, double in_c_pX, double in_c_pY, double out_c_pX, double out_c_pY);
+    explicit Rubber(double ic_rad, double oc_rad, double ic_px, double ic_py, double oc_px, double oc_py);
     ~Rubber() override = default;
     Shape *clone() const;
     double getArea() const override;

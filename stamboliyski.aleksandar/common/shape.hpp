@@ -19,4 +19,5 @@ namespace stamboliyski
     Shape() = default;
   };
 }
+
 #endif

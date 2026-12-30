@@ -1,12 +1,12 @@
 #include "rectangle.hpp"
 #include <iostream>
 
-stamboliyski::Rectangle::Rectangle(double width, double height, double posX, double posY)
+stamboliyski::Rectangle::Rectangle(double width, double height, double pos_x, double pos_y)
 {
   rectangle_.width = width;
   rectangle_.height = height;
-  rectangle_.pos.x = posX;
-  rectangle_.pos.y = posY;
+  rectangle_.pos.x = pos_x;
+  rectangle_.pos.y = pos_y;
 }
 stamboliyski::Shape *stamboliyski::Rectangle::clone() const
 {

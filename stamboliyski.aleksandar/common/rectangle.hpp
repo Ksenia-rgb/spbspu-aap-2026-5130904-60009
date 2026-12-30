@@ -12,7 +12,7 @@ namespace stamboliyski
     rectangle_t rectangle_;
 
   public:
-    explicit Rectangle(double width, double height, double posX, double posY);
+    explicit Rectangle(double width, double height, double pos_x, double pos_y);
     ~Rectangle() override = default;
     Shape *clone() const override;
     double getArea() const override;
