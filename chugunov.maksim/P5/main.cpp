@@ -27,7 +27,7 @@ constexpr double RING_X = -3.0;
 constexpr double RING_Y = 0.0;
 constexpr double RING_OUTER_RADIUS = 5.0;
 constexpr double RING_INNER_RADIUS = 2.0;
-} // namespace
+}
 
 constexpr std::size_t SHAPES_COUNT = 3;
 constexpr int ERROR_CODE = 1;
@@ -82,7 +82,7 @@ void scaleAbout(Shape *const *const shapes, std::size_t count, point_t p,
     shapes[i]->move(k * (before.x - after.x), k * (before.y - after.y));
   }
 }
-} // namespace chugunov
+}
 
 int main() {
   using namespace chugunov;
