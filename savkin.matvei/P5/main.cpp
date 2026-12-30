@@ -92,12 +92,12 @@ int main()
   catch (const std::bad_alloc& error)
   {
     std::cerr << "Проблема с выделением памяти\n";
-    return internal_error_code;
+    return savkin::internal_error_code;
   }
   catch (...)
   {
     std::cerr << "Неожидаемое исключение\n";
-    return internal_error_code;
+    return savkin::internal_error_code;
   }
   return savkin::success_code;
 }
