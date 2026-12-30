@@ -3,8 +3,7 @@
 
 #include "shape.hpp"
 
-class Rectangle final: public Shape
-{
+class Rectangle final: public Shape {
 public:
   Rectangle(double width, double height, point_t center);
   double getArea() const override;

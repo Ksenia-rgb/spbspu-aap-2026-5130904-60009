@@ -3,26 +3,29 @@
 #include <cmath>
 #include <stdexcept>
 
-Ellipse::Ellipse(double radiusX, double radiusY, point_t center):
-  radiusX_(radiusX),
-  radiusY_(radiusY),
+namespace {
+  constexpr double TWO = 2.0;
+}
+
+Ellipse::Ellipse(double radius_x, double radius_y, point_t center):
+  radius_x_(radius_x),
+  radius_y_(radius_y),
   center_(center)
 {
-  if (!std::isfinite(radiusX_) || !std::isfinite(radiusY_) || radiusX_ <= 0.0 || radiusY_ <= 0.0
-      || !std::isfinite(center_.x) || !std::isfinite(center_.y))
-  {
+  if (!std::isfinite(radius_x_) || !std::isfinite(radius_y_) || radius_x_ <= 0.0 || radius_y_ <= 0.0
+      || !std::isfinite(center_.x) || !std::isfinite(center_.y)) {
     throw std::invalid_argument("Ellipse radii and center must be finite; radii must be positive");
   }
 }
 
 double Ellipse::getArea() const
 {
-  return std::acos(-1.0) * radiusX_ * radiusY_;
+  return std::acos(-1.0) * radius_x_ * radius_y_;
 }
 
 rectangle_t Ellipse::getFrameRect() const
 {
-  return {2.0 * radiusX_, 2.0 * radiusY_, center_};
+  return {TWO * radius_x_, TWO * radius_y_, center_};
 }
 
 void Ellipse::move(point_t position)
@@ -38,10 +41,9 @@ void Ellipse::move(double dx, double dy)
 
 void Ellipse::scale(double factor)
 {
-  if (!std::isfinite(factor) || factor <= 0.0)
-  {
+  if (!std::isfinite(factor) || factor <= 0.0) {
     throw std::invalid_argument("Scale factor must be finite and positive");
   }
-  radiusX_ *= factor;
-  radiusY_ *= factor;
+  radius_x_ *= factor;
+  radius_y_ *= factor;
 }

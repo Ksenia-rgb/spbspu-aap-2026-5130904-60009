@@ -9,8 +9,7 @@ Rectangle::Rectangle(double width, double height, point_t center):
   center_(center)
 {
   if (!std::isfinite(width_) || !std::isfinite(height_) || width_ <= 0.0 || height_ <= 0.0 || !std::isfinite(center_.x)
-      || !std::isfinite(center_.y))
-  {
+      || !std::isfinite(center_.y)) {
     throw std::invalid_argument("Rectangle dimensions and center must be finite; dimensions must be positive");
   }
 }
@@ -38,8 +37,7 @@ void Rectangle::move(double dx, double dy)
 
 void Rectangle::scale(double factor)
 {
-  if (!std::isfinite(factor) || factor <= 0.0)
-  {
+  if (!std::isfinite(factor) || factor <= 0.0) {
     throw std::invalid_argument("Scale factor must be finite and positive");
   }
   width_ *= factor;
