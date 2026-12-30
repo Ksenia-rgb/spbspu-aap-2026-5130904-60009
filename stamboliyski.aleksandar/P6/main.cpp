@@ -147,7 +147,6 @@ namespace stamboliyski
 
   void scaleAll(Shape **shapes, size_t arr_size, point_t scale_p, double scale_coef)
   {
-
     for (size_t i = 0; i < arr_size; i++)
     {
       shapes[i]->scale(scale_coef);
@@ -176,8 +175,7 @@ int main()
   {
     comp_shapes = new stamboliyski::CompositeShape *[arr_size]
     {
-      new stamboliyski::CompositeShape(),
-      new stamboliyski::CompositeShape()
+      new stamboliyski::CompositeShape(), new stamboliyski::CompositeShape()
     };
 
     const double one = 5;
