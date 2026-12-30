@@ -1,6 +1,8 @@
 #ifndef COMP_SHAPE_HPP
 #define COMP_SHAPE_HPP
 
+#include <cstddef>
+
 #include "shape.hpp"
 
 namespace stamboliyski
