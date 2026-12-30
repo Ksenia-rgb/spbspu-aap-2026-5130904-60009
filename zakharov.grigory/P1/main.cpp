@@ -3,6 +3,10 @@
 
 namespace zakharov
 {
+  constexpr int SUCCESS = 0;
+  constexpr int INPUT_ERROR = 1;
+  constexpr int EMPTY_SEQUENCE = 2;
+
   struct SeqStats
   {
     size_t count = 0;
@@ -59,17 +63,17 @@ int main()
   if (!zakharov::readAndProcess(std::cin, s))
   {
     std::cerr << "Error: input is not a sequence of integers\n";
-    return 1;
+    return zakharov::INPUT_ERROR;
   }
 
-  int code = 0;
+  int code = zakharov::SUCCESS;
 
   std::cout << s.max_inc_len << '\n';
 
   if (s.count == 0)
   {
     std::cerr << "Error: LOC-MAX cannot be calculated for an empty sequence\n";
-    code = 2;
+    code = zakharov::EMPTY_SEQUENCE;
   }
   else
   {
