@@ -25,7 +25,7 @@ namespace stamboliyski
   double figureArea(const CompositeShape &comp_shape)
   {
     double sum_area = 0;
-    size_t size = comp_shape.size();
+    const size_t size = comp_shape.size();
     for (size_t i = 0; i < size; i++)
     {
       sum_area += comp_shape.at(i).getArea();
@@ -58,14 +58,14 @@ namespace stamboliyski
   }
   rectangle_t borderRectAll(Shape **shapes, size_t arr_size)
   {
-    rectangle_t f_r = shapes[0]->getFrameRect();
+    const rectangle_t f_r = shapes[0]->getFrameRect();
     point_t top{f_r.pos.x, f_r.pos.y + f_r.height / 2};
     point_t bot{f_r.pos.x, f_r.pos.y - f_r.height / 2};
     point_t lft{f_r.pos.x - f_r.width / 2, f_r.pos.y};
     point_t right{f_r.pos.x + f_r.width / 2, f_r.pos.y};
     for (size_t i = 0; i < arr_size; i++)
     {
-      rectangle_t rect = shapes[i]->getFrameRect();
+      const rectangle_t rect = shapes[i]->getFrameRect();
       if (rect.pos.y + rect.height / 2 > top.y)
       {
         top.y = rect.pos.y + rect.height / 2;
@@ -93,14 +93,14 @@ namespace stamboliyski
 
   rectangle_t borderRectAll(CompositeShape **comp_shape, size_t arr_size)
   {
-    rectangle_t f_r = borderRect(*comp_shape[0]);
+    const rectangle_t f_r = borderRect(*comp_shape[0]);
     point_t top{f_r.pos.x, f_r.pos.y + f_r.height / 2};
     point_t bot{f_r.pos.x, f_r.pos.y - f_r.height / 2};
     point_t lft{f_r.pos.x - f_r.width / 2, f_r.pos.y};
     point_t right{f_r.pos.x + f_r.width / 2, f_r.pos.y};
     for (size_t i = 0; i < arr_size; i++)
     {
-      rectangle_t rect = borderRect(*comp_shape[i]);
+      const rectangle_t rect = borderRect(*comp_shape[i]);
       if (rect.pos.y + rect.height / 2 > top.y)
       {
         top.y = rect.pos.y + rect.height / 2;
@@ -151,8 +151,8 @@ namespace stamboliyski
     for (size_t i = 0; i < arr_size; i++)
     {
       shapes[i]->scale(scale_coef);
-      double x = shapes[i]->getFrameRect().pos.x;
-      double y = shapes[i]->getFrameRect().pos.y;
+      const double x = shapes[i]->getFrameRect().pos.x;
+      const double y = shapes[i]->getFrameRect().pos.y;
       shapes[i]->move(scale_p.x + scale_coef * (x - scale_p.x), scale_p.y + scale_coef * (y - scale_p.y), 0);
     }
   }
@@ -169,7 +169,7 @@ int main()
 {
   const int err_one = 1;
   const int err_two = 2;
-  size_t arr_size = 2;
+  const size_t arr_size = 2;
   stamboliyski::CompositeShape **comp_shapes = nullptr;
 
   try
@@ -180,12 +180,27 @@ int main()
       new stamboliyski::CompositeShape()
     };
 
-    comp_shapes[0]->append(stamboliyski::Rectangle(5.0, 7.0, 3.0, 3.0));
-    comp_shapes[0]->append(stamboliyski::Xquare(9.0, -4.0, 6.0));
-    comp_shapes[0]->preappend(stamboliyski::Rubber(2.0, 5.0, 2.0, -5.0, 3.0, -6.0));
+    const double one = 5;
+    const double two = 7;
+    const double three = 3;
+    const double four = 9;
+    const double five = -4;
+    const double six = 6;
+    const double seven = 2;
+    const double eight = 5;
+    const double nine = -5;
+    const double ten = 2;
+    const double eleven = -6;
+    const double twelve = 4;
+    const double nol = 0;
+    const double nolnol = 10;
 
-    comp_shapes[1]->append(stamboliyski::Rectangle(4.0, 2.0, 0.0, 0.0));
-    comp_shapes[1]->append(stamboliyski::Xquare(3.0, 10.0, -2.0));
+    comp_shapes[0]->append(stamboliyski::Rectangle(one, two, three, three));
+    comp_shapes[0]->append(stamboliyski::Xquare(four, five, six));
+    comp_shapes[0]->preappend(stamboliyski::Rubber(seven, eight, seven, nine, three, eleven));
+
+    comp_shapes[1]->append(stamboliyski::Rectangle(twelve, ten, nol, nol));
+    comp_shapes[1]->append(stamboliyski::Xquare(three, nolnol, ten));
 
     std::cout << "before scaling\n";
     stamboliyski::printShapeInfo(comp_shapes, arr_size);
