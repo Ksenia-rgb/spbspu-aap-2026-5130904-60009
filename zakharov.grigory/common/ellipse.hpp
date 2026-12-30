@@ -3,10 +3,9 @@
 
 #include <shape.hpp>
 
-class Ellipse final: public Shape
-{
+class Ellipse final: public Shape {
 public:
-  Ellipse(double radiusX, double radiusY, point_t center);
+  Ellipse(double radius_x, double radius_y, point_t center);
   Ellipse* clone() const override;
   double getArea() const override;
   rectangle_t getFrameRect() const override;
@@ -15,8 +14,8 @@ public:
   void scale(double factor) override;
 
 private:
-  double radiusX_;
-  double radiusY_;
+  double radius_x_;
+  double radius_y_;
   point_t center_;
 };
 

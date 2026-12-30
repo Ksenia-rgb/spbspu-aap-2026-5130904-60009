@@ -4,8 +4,7 @@
 #include <cstddef>
 #include <shape.hpp>
 
-struct scaling_t
-{
+struct scaling_t {
   point_t anchor;
   double factor;
 };

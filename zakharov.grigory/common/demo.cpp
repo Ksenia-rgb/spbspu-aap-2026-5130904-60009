@@ -5,8 +5,7 @@
 #include <stdexcept>
 #include <string>
 
-namespace
-{
+namespace {
   void printFrame(rectangle_t frame)
   {
     std::cout << "(width " << frame.width << ", height " << frame.height << ", center (" << frame.pos.x << ", "
@@ -19,13 +18,11 @@ scaling_t readScaling()
   std::cout << "Enter anchor point x y and scale factor: ";
   scaling_t input{};
   if (!(std::cin >> input.anchor.x >> input.anchor.y >> input.factor) || !std::isfinite(input.anchor.x)
-      || !std::isfinite(input.anchor.y) || !std::isfinite(input.factor) || input.factor <= 0.0)
-  {
+      || !std::isfinite(input.anchor.y) || !std::isfinite(input.factor) || input.factor <= 0.0) {
     throw std::invalid_argument("Expected finite coordinates and a positive scale factor");
   }
   std::string rest;
-  if (std::getline(std::cin, rest) && rest.find_first_not_of(" \t\r") != std::string::npos)
-  {
+  if (std::getline(std::cin, rest) && rest.find_first_not_of(" \t\r") != std::string::npos) {
     throw std::invalid_argument("Unexpected characters after scale factor");
   }
   return input;

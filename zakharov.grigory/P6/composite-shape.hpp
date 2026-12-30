@@ -4,8 +4,7 @@
 #include <cstddef>
 #include <shape.hpp>
 
-class CompositeShape final: public Shape
-{
+class CompositeShape final: public Shape {
 public:
   CompositeShape() noexcept = default;
   CompositeShape(const CompositeShape& other);

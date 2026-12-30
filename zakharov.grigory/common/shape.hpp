@@ -3,8 +3,7 @@
 
 #include <base-types.hpp>
 
-class Shape
-{
+class Shape {
 public:
   virtual Shape* clone() const = 0;
   virtual double getArea() const = 0;

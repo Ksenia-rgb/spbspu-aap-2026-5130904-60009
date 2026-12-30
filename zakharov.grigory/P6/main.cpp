@@ -7,8 +7,7 @@
 #include <rectangle.hpp>
 #include <shape-operations.hpp>
 
-namespace
-{
+namespace {
   CompositeShape makeComposite()
   {
     const rectangle_t rect = {6.0, 2.0, {-3.0, 1.0}};
@@ -25,8 +24,7 @@ namespace
 
   void printComposite(const CompositeShape& shapes)
   {
-    for (std::size_t i = 0; i < shapes.size(); ++i)
-    {
+    for (std::size_t i = 0; i < shapes.size(); ++i) {
       printShape(i + 1, shapes.at(i));
     }
     printTotals(shapes.getArea(), shapes.getFrameRect());
@@ -35,8 +33,7 @@ namespace
 
 int main()
 {
-  try
-  {
+  try {
     const CompositeShape original = makeComposite();
     std::cout << "Before scaling:\n";
     printComposite(original);
@@ -45,9 +42,7 @@ int main()
     scaleAround(scaled, input.anchor, input.factor);
     std::cout << "\nAfter scaling:\n";
     printComposite(scaled);
-  }
-  catch (const std::exception& error)
-  {
+  } catch (const std::exception& error) {
     std::cerr << "Error: " << error.what() << '\n';
     return 1;
   }

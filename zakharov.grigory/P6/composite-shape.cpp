@@ -10,8 +10,7 @@ CompositeShape::CompositeShape(const CompositeShape& other)
 {
   CompositeShape copy;
   copy.reserve(other.size());
-  for (std::size_t i = 0; i < other.size(); ++i)
-  {
+  for (std::size_t i = 0; i < other.size(); ++i) {
     copy.append(other.get(i));
   }
   swap(copy);
@@ -24,8 +23,7 @@ CompositeShape::CompositeShape(CompositeShape&& other) noexcept
 
 CompositeShape& CompositeShape::operator=(const CompositeShape& other)
 {
-  if (this != &other)
-  {
+  if (this != &other) {
     CompositeShape copy(other);
     swap(copy);
   }
@@ -34,8 +32,7 @@ CompositeShape& CompositeShape::operator=(const CompositeShape& other)
 
 CompositeShape& CompositeShape::operator=(CompositeShape&& other) noexcept
 {
-  if (this != &other)
-  {
+  if (this != &other) {
     CompositeShape moved(std::move(other));
     swap(moved);
   }
@@ -78,16 +75,14 @@ void CompositeShape::move(point_t position)
 
 void CompositeShape::move(double dx, double dy)
 {
-  for (std::size_t i = 0; i < size_; ++i)
-  {
+  for (std::size_t i = 0; i < size_; ++i) {
     shapes_[i]->move(dx, dy);
   }
 }
 
 void CompositeShape::scale(double factor)
 {
-  if (!std::isfinite(factor) || factor <= 0.0)
-  {
+  if (!std::isfinite(factor) || factor <= 0.0) {
     throw std::invalid_argument("Scale factor must be finite and positive");
   }
   scaleAll(shapes_, size_, getFrameRect().pos, factor);
@@ -105,21 +100,17 @@ void CompositeShape::append(const Shape& shape)
 
 void CompositeShape::add(std::size_t index, const Shape& shape)
 {
-  if (index > size_)
-  {
+  if (index > size_) {
     throw std::out_of_range("Invalid insertion index");
   }
   std::unique_ptr< Shape > copy(shape.clone());
-  if (size_ == capacity_)
-  {
-    if (capacity_ > std::numeric_limits< std::size_t >::max() / 2)
-    {
+  if (size_ == capacity_) {
+    if (capacity_ > std::numeric_limits< std::size_t >::max() / 2) {
       throw std::length_error("Too many shapes");
     }
     reserve(capacity_ == 0 ? 1 : capacity_ * 2);
   }
-  for (std::size_t i = size_; i > index; --i)
-  {
+  for (std::size_t i = size_; i > index; --i) {
     shapes_[i] = shapes_[i - 1];
   }
   shapes_[index] = copy.release();
@@ -148,8 +139,7 @@ const Shape& CompositeShape::last() const
 
 void CompositeShape::checkIndex(std::size_t index) const
 {
-  if (index >= size_)
-  {
+  if (index >= size_) {
     throw std::out_of_range("Shape index out of range");
   }
 }
@@ -178,13 +168,11 @@ const Shape& CompositeShape::get(std::size_t index) const noexcept
 
 bool CompositeShape::remove(std::size_t index) noexcept
 {
-  if (index >= size_)
-  {
+  if (index >= size_) {
     return false;
   }
   delete shapes_[index];
-  for (std::size_t i = index + 1; i < size_; ++i)
-  {
+  for (std::size_t i = index + 1; i < size_; ++i) {
     shapes_[i - 1] = shapes_[i];
   }
   shapes_[--size_] = nullptr;
@@ -203,8 +191,7 @@ bool CompositeShape::dropLast() noexcept
 
 void CompositeShape::clear() noexcept
 {
-  while (!empty())
-  {
+  while (!empty()) {
     dropLast();
   }
 }
@@ -222,8 +209,7 @@ bool CompositeShape::empty() const noexcept
 void CompositeShape::reallocate(std::size_t capacity)
 {
   Shape** const data = capacity == 0 ? nullptr : new Shape*[capacity];
-  for (std::size_t i = 0; i < size_; ++i)
-  {
+  for (std::size_t i = 0; i < size_; ++i) {
     data[i] = shapes_[i];
   }
   delete[] shapes_;
@@ -233,16 +219,14 @@ void CompositeShape::reallocate(std::size_t capacity)
 
 void CompositeShape::reserve(std::size_t capacity)
 {
-  if (capacity > capacity_)
-  {
+  if (capacity > capacity_) {
     reallocate(capacity);
   }
 }
 
 void CompositeShape::shrink()
 {
-  if (size_ < capacity_)
-  {
+  if (size_ < capacity_) {
     reallocate(size_);
   }
 }

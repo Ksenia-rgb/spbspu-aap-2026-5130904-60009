@@ -3,8 +3,7 @@
 
 #include <shape.hpp>
 
-class Concave final: public Shape
-{
+class Concave final: public Shape {
 public:
   Concave(point_t first, point_t second, point_t third, point_t fourth);
   Concave* clone() const override;
@@ -16,7 +15,7 @@ public:
 
 private:
   point_t vertices_[4];
-  int centerIndex_;
+  int center_index_;
 };
 
 #endif
