@@ -42,20 +42,20 @@ namespace zakharov
     {
       for (size_t j = 1; j + 1 < cols; ++j)
       {
-        int v = a[i * cols + j];
-        bool isMax = true;
-        for (size_t di = i - 1; di <= i + 1 && isMax; ++di)
+        const int v = a[i * cols + j];
+        bool is_max = true;
+        for (size_t di = i - 1; di <= i + 1 && is_max; ++di)
         {
           for (size_t dj = j - 1; dj <= j + 1; ++dj)
           {
             if ((di != i || dj != j) && a[di * cols + dj] >= v)
             {
-              isMax = false;
+              is_max = false;
               break;
             }
           }
         }
-        if (isMax)
+        if (is_max)
         {
           ++count;
         }
@@ -66,7 +66,7 @@ namespace zakharov
 
   bool isLowerTriangular(const int *a, size_t rows, size_t cols)
   {
-    size_t n = (rows < cols) ? rows : cols;
+    const size_t n = (rows < cols) ? rows : cols;
     if (n == 0)
     {
       return false;
