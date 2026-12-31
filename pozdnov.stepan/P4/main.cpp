@@ -5,9 +5,13 @@
 
 namespace pozdnov
 {
+  const int ERROR_CODE = 1;
+  const std::size_t INITIAL_CAPACITY = 16;
+  const std::size_t CAPACITY_GROWTH = 2;
+
   char * readLine(std::istream & in, std::size_t & size)
   {
-    std::size_t capacity = 16;
+    std::size_t capacity = INITIAL_CAPACITY;
     char * data = static_cast< char * >(std::malloc(capacity));
     if (!data)
     {
@@ -23,8 +27,8 @@ namespace pozdnov
     {
       if (size + 1 == capacity)
       {
-        capacity *= 2;
-        char * bigger = static_cast< char * >(std::realloc(data, capacity));
+        capacity *= CAPACITY_GROWTH;
+        char * const bigger = static_cast< char * >(std::realloc(data, capacity));
         if (!bigger)
         {
           std::free(data);
@@ -78,17 +82,17 @@ namespace pozdnov
 int main()
 {
   std::size_t size = 0;
-  char * line = pozdnov::readLine(std::cin, size);
+  char * const line = pozdnov::readLine(std::cin, size);
   if (!line)
   {
     std::cerr << "Not enough memory\n";
-    return 1;
+    return pozdnov::ERROR_CODE;
   }
   if (!std::cin && size == 0)
   {
     std::cerr << "Cannot read a line\n";
     std::free(line);
-    return 1;
+    return pozdnov::ERROR_CODE;
   }
 
   std::cout << pozdnov::hasSequentialSymbols(line) << '\n';
