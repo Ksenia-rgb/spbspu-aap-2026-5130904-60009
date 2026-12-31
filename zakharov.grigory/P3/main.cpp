@@ -6,6 +6,13 @@
 namespace zakharov
 {
   const size_t MAX_FIXED = 10000;
+  constexpr int SUCCESS = 0;
+  constexpr int ARGUMENT_ERROR = 1;
+  constexpr int FILE_ERROR = 2;
+  constexpr int EXPECTED_ARGC = 4;
+  constexpr char FIXED_MODE = '1';
+  constexpr char DYNAMIC_MODE = '2';
+  constexpr size_t MIN_NEIGHBORHOOD_SIZE = 3;
 
   bool readSize(std::istream &in, size_t &rows, size_t &cols)
   {
@@ -34,7 +41,7 @@ namespace zakharov
   size_t countLocalMax(const int *a, size_t rows, size_t cols)
   {
     size_t count = 0;
-    if (rows < 3 || cols < 3)
+    if (rows < MIN_NEIGHBORHOOD_SIZE || cols < MIN_NEIGHBORHOOD_SIZE)
     {
       return 0;
     }
@@ -93,30 +100,31 @@ namespace zakharov
 
 int main(int argc, char **argv)
 {
-  if (argc != 4)
+  if (argc != zakharov::EXPECTED_ARGC)
   {
     std::cerr << "Error: expected 3 arguments: num input output\n";
-    return 1;
+    return zakharov::ARGUMENT_ERROR;
   }
-  if (argv[1][0] == '\0' || argv[1][1] != '\0' || (argv[1][0] != '1' && argv[1][0] != '2'))
+  if (argv[1][0] == '\0' || argv[1][1] != '\0'
+      || (argv[1][0] != zakharov::FIXED_MODE && argv[1][0] != zakharov::DYNAMIC_MODE))
   {
     std::cerr << "Error: first parameter must be 1 or 2\n";
-    return 1;
+    return zakharov::ARGUMENT_ERROR;
   }
-  const int num = argv[1][0] - '0';
+  const char mode = argv[1][0];
 
   std::ifstream in(argv[2]);
   if (!in)
   {
     std::cerr << "Error: cannot open input file\n";
-    return 2;
+    return zakharov::FILE_ERROR;
   }
 
   size_t rows = 0, cols = 0;
   if (!zakharov::readSize(in, rows, cols))
   {
     std::cerr << "Error: input is not a matrix\n";
-    return 2;
+    return zakharov::FILE_ERROR;
   }
   const size_t count = rows * cols;
 
@@ -124,44 +132,43 @@ int main(int argc, char **argv)
   if (!out)
   {
     std::cerr << "Error: cannot open output file\n";
-    return 2;
+    return zakharov::FILE_ERROR;
   }
 
-  if (num == 1)
+  int buffer[zakharov::MAX_FIXED] = {};
+  int *dynamic_data = nullptr;
+  int *data = buffer;
+  if (mode == zakharov::FIXED_MODE)
   {
     if (count > zakharov::MAX_FIXED)
     {
       std::cerr << "Error: matrix is too big for a fixed-size array\n";
-      return 2;
+      return zakharov::FILE_ERROR;
     }
-    int buffer[zakharov::MAX_FIXED] = {};
-    if (!zakharov::readElements(in, buffer, count))
-    {
-      std::cerr << "Error: input is not a matrix\n";
-      return 2;
-    }
-    zakharov::process(buffer, rows, cols, out);
   }
   else
   {
-    int *data = nullptr;
     try
     {
-      data = new int[count];
+      dynamic_data = new int[count];
+      data = dynamic_data;
     }
     catch (const std::bad_alloc &)
     {
       std::cerr << "Error: not enough memory\n";
-      return 2;
+      return zakharov::FILE_ERROR;
     }
-    if (!zakharov::readElements(in, data, count))
-    {
-      delete[] data;
-      std::cerr << "Error: input is not a matrix\n";
-      return 2;
-    }
-    zakharov::process(data, rows, cols, out);
-    delete[] data;
   }
-  return 0;
+  const bool valid = zakharov::readElements(in, data, count);
+  if (valid)
+  {
+    zakharov::process(data, rows, cols, out);
+  }
+  delete[] dynamic_data;
+  if (!valid)
+  {
+    std::cerr << "Error: input is not a matrix\n";
+    return zakharov::FILE_ERROR;
+  }
+  return zakharov::SUCCESS;
 }
