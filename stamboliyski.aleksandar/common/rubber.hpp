@@ -19,6 +19,7 @@ namespace stamboliyski
   public:
     explicit Rubber(double ic_rad, double oc_rad, double ic_px, double ic_py, double oc_px, double oc_py);
     ~Rubber() override = default;
+    Shape *clone() const;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(double x, double y, int mode) override;
