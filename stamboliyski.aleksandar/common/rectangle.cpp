@@ -8,6 +8,11 @@ stamboliyski::Rectangle::Rectangle(double width, double height, double pos_x, do
   rectangle_.pos.x = pos_x;
   rectangle_.pos.y = pos_y;
 }
+stamboliyski::Shape *stamboliyski::Rectangle::clone() const
+{
+  Rectangle *const r = new Rectangle(*this);
+  return r;
+}
 double stamboliyski::Rectangle::getArea() const
 {
   return rectangle_.width * rectangle_.height;
