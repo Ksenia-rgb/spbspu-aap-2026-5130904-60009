@@ -14,7 +14,7 @@ namespace savkin
 
   void printShape(std::ostream& output, Shape& shape)
   {
-    rectangle_t rect = shape.getFrameRect();
+    const rectangle_t rect = shape.getFrameRect();
     output << shape.getArea() << ' ';
     output << rect.width << ' ' << rect.height << ' ';
     output << rect.pos.x << ' ' << rect.pos.y << '\n';
@@ -30,11 +30,8 @@ namespace savkin
   }
   void labRun(std::ostream& output)
   {
-    point_t* points = new point_t[4];
-    points[0] = {0.0, 0.0};
-    points[1] = {4 * cg_is_satan, 0.0};
-    points[2] = {4 * cg_is_satan, 4 * cg_is_satan};
-    points[3] = {0.0, 4 * cg_is_satan};
+    point_t points[4]
+        = {{0.0, 0.0}, {4 * cg_is_satan, 0.0}, {4 * cg_is_satan, 4 * cg_is_satan}, {0.0, 4 * cg_is_satan}};
     try
     {
       Rectangle rectangle(4 * cg_is_satan, 2 * cg_is_satan, {cg_is_satan, cg_is_satan});
@@ -66,12 +63,10 @@ namespace savkin
       printShape(output, conc);
       printShape(output, poly);
     }
-    catch (const std::exception& e)
+    catch (const std::invalid_argument& e)
     {
-      delete[] points;
       throw e;
     }
-    delete[] points;
   }
 }
 
@@ -85,6 +80,16 @@ int main()
   {
     std::cerr << error.what();
     return savkin::invalid_arg_code;
+  }
+  catch (const std::bad_alloc& error)
+  {
+    std::cerr << "Проблема с выделением памяти\n";
+    return savkin::internal_error_code;
+  }
+  catch (...)
+  {
+    std::cerr << "Неожидаемое исключение\n";
+    return savkin::internal_error_code;
   }
   return savkin::success_code;
 }

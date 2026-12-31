@@ -7,6 +7,7 @@ namespace sokolova {
   class Rectangle final: public Shape {
   public:
     Rectangle(const point_t &center, double width, double height);
+    Shape *clone() const override;
     double getArea() const noexcept override;
     rectangle_t getFrameRect() const noexcept override;
     void move(const point_t &pos) noexcept override;

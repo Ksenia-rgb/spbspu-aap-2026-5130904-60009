@@ -12,6 +12,11 @@ sokolova::Rectangle::Rectangle(const point_t &center, double width, double heigh
   }
 }
 
+sokolova::Shape *sokolova::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
+
 double sokolova::Rectangle::getArea() const noexcept
 {
   return width_ * height_;

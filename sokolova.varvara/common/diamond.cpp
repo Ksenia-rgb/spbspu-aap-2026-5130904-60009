@@ -12,6 +12,11 @@ sokolova::Diamond::Diamond(const point_t &center, double horizontal, double vert
   }
 }
 
+sokolova::Shape *sokolova::Diamond::clone() const
+{
+  return new Diamond(*this);
+}
+
 double sokolova::Diamond::getArea() const noexcept
 {
   constexpr double half = 0.5;

@@ -11,6 +11,11 @@ sokolova::Square::Square(const point_t &center, double side):
   }
 }
 
+sokolova::Shape *sokolova::Square::clone() const
+{
+  return new Square(*this);
+}
+
 double sokolova::Square::getArea() const noexcept
 {
   return side_ * side_;
