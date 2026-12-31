@@ -9,8 +9,7 @@
 #include "../common/shape.hpp"
 #include "../common/triangle.hpp"
 
-namespace skakov
-{
+namespace skakov {
   constexpr int success_code = 0;
   constexpr int error_code = 1;
   constexpr std::size_t shape_count = 6;
@@ -23,8 +22,7 @@ namespace skakov
     double right = frame.pos.x + frame.width * half;
     double bottom = frame.pos.y - frame.height * half;
     double top = frame.pos.y + frame.height * half;
-    for (std::size_t i = 1; i < count; ++i)
-    {
+    for (std::size_t i = 1; i < count; ++i) {
       frame = shapes[i]->getFrameRect();
       left = std::min(left, frame.pos.x - frame.width * half);
       right = std::max(right, frame.pos.x + frame.width * half);
@@ -43,8 +41,7 @@ namespace skakov
   {
     output << heading << '\n';
     double total_area = 0.0;
-    for (std::size_t i = 0; i < count; ++i)
-    {
+    for (std::size_t i = 0; i < count; ++i) {
       const double area = shapes[i]->getArea();
       output << area << ' ';
       printFrame(output, shapes[i]->getFrameRect());
@@ -58,8 +55,7 @@ namespace skakov
 
   void readScalingParameters(std::istream& input, point_t& pivot, double& factor)
   {
-    if (!(input >> pivot.x >> pivot.y >> factor))
-    {
+    if (!(input >> pivot.x >> pivot.y >> factor)) {
       throw std::invalid_argument("invalid scaling parameters");
     }
     checkPoint(pivot);
@@ -68,8 +64,7 @@ namespace skakov
 
   void scaleShapes(Shape* const* shapes, std::size_t count, const point_t& pivot, double factor)
   {
-    for (std::size_t i = 0; i < count; ++i)
-    {
+    for (std::size_t i = 0; i < count; ++i) {
       Shape* const shape = shapes[i];
       const point_t before = shape->getFrameRect().pos;
       shape->move(pivot);
@@ -117,12 +112,9 @@ namespace skakov
 
 int main()
 {
-  try
-  {
+  try {
     skakov::runLab(std::cin, std::cout);
-  }
-  catch (const std::exception& error)
-  {
+  } catch (const std::exception& error) {
     std::cerr << "Error: " << error.what() << '\n';
     return skakov::error_code;
   }

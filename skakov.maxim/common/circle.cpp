@@ -1,8 +1,7 @@
 #include "circle.hpp"
 #include "geometry.hpp"
 
-namespace skakov
-{
+namespace skakov {
   constexpr double pi = 3.14159265358979323846;
   constexpr double diameter_factor = 2.0;
 }

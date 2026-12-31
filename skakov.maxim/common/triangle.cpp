@@ -3,8 +3,7 @@
 #include <cmath>
 #include "geometry.hpp"
 
-namespace skakov
-{
+namespace skakov {
   constexpr double half = 0.5;
   constexpr double vertex_count = 3.0;
 

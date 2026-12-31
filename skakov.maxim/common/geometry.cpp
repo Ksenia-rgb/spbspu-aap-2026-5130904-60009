@@ -4,16 +4,14 @@
 
 void skakov::checkPoint(const point_t& point)
 {
-  if (!std::isfinite(point.x) || !std::isfinite(point.y))
-  {
+  if (!std::isfinite(point.x) || !std::isfinite(point.y)) {
     throw std::invalid_argument("point coordinates must be finite");
   }
 }
 
 void skakov::checkPositive(double value, const char* message)
 {
-  if (!std::isfinite(value) || value <= 0.0)
-  {
+  if (!std::isfinite(value) || value <= 0.0) {
     throw std::invalid_argument(message);
   }
 }
