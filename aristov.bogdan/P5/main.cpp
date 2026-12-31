@@ -3,10 +3,11 @@
 #include "../common/circle.hpp"
 
 #include <algorithm>
-#include <array>
 #include <cmath>
+#include <cstddef>
 #include <iomanip>
 #include <iostream>
+#include <stdexcept>
 
 namespace aristov
 {
@@ -24,9 +25,10 @@ namespace aristov
     constexpr double circle_x = -2.0;
     constexpr double circle_y = 1.0;
     constexpr std::size_t shape_count = 3;
+    constexpr int error_code = 1;
   }
 
-  void printShapes(const std::array< Shape*, shape_count >& shapes)
+  void printShapes(const Shape* const* shapes, std::size_t count)
   {
     double total_area = 0.0;
 
@@ -35,7 +37,7 @@ namespace aristov
     double min_y = 0.0;
     double max_y = 0.0;
 
-    for (std::size_t i = 0; i < shapes.size(); ++i)
+    for (std::size_t i = 0; i < count; ++i)
     {
       const double area = shapes[i]->getArea();
       const rectangle_t frame = shapes[i]->getFrameRect();
@@ -94,12 +96,12 @@ namespace aristov
       Xquare xquare(xquare_diagonal, {xquare_x, xquare_y});
       Circle circle(circle_radius, {circle_x, circle_y});
 
-      const std::array< Shape*, shape_count > shapes = {&rectangle, &xquare, &circle};
+      Shape* const shapes[shape_count] = {&rectangle, &xquare, &circle};
 
       std::cout << std::fixed << std::setprecision(2);
 
       std::cout << "Before scaling:\n";
-      printShapes(shapes);
+      printShapes(shapes, shape_count);
 
       point_t point = {};
       double coefficient = 0.0;
@@ -109,7 +111,7 @@ namespace aristov
       if (!(std::cin >> point.x >> point.y))
       {
         std::cerr << "Invalid point coordinates\n";
-        return 1;
+        return error_code;
       }
 
       std::cout << "Enter scaling coefficient: ";
@@ -117,13 +119,13 @@ namespace aristov
       if (!(std::cin >> coefficient) || !std::isfinite(coefficient) || coefficient <= 0.0)
       {
         std::cerr << "Invalid scaling coefficient\n";
-        return 1;
+        return error_code;
       }
 
       if (!std::isfinite(point.x) || !std::isfinite(point.y))
       {
         std::cerr << "Invalid point coordinates\n";
-        return 1;
+        return error_code;
       }
 
       for (Shape* const shape : shapes)
@@ -132,12 +134,12 @@ namespace aristov
       }
 
       std::cout << "\nAfter scaling:\n";
-      printShapes(shapes);
+      printShapes(shapes, shape_count);
     }
     catch (const std::exception& error)
     {
       std::cerr << error.what() << '\n';
-      return 1;
+      return error_code;
     }
 
     return 0;
