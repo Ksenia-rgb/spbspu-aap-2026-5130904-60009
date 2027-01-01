@@ -1,8 +1,8 @@
-#include "base-types.hpp"
-#include "bubble.hpp"
-#include "rectangle.hpp"
-#include "ring.hpp"
-#include "shape.hpp"
+#include "../common/base-types.hpp"
+#include "../common/bubble.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/ring.hpp"
+#include "../common/shape.hpp"
 #include <algorithm>
 #include <cstddef>
 #include <iostream>
